@@ -1,5 +1,25 @@
 # GitForge — Web Git Hosting Platform
 
+![Interactive GitForge prototype: repository tree, branch selector and file preview](docs/Showcase/images/code-browser.jpg)
+
+## Visual walkthrough
+
+**Start with the product, then inspect the engineering behind it.** This offline, interactive concept uses the current frontend's visual language and fictional repositories to demonstrate key V2 workflows. It is not a deployed service or a screenshot of the running Laravel application.
+
+| Repository dashboard | Pull request review |
+| :--- | :--- |
+| ![Repository dashboard](docs/Showcase/images/dashboard.jpg) | ![Pull request comparison and merge confirmation](docs/Showcase/images/pull-request-review.jpg) |
+| **Built-in repository checks** | **Personal access tokens** |
+| ![Built-in Actions check results](docs/Showcase/images/actions-checks.jpg) | ![Token management preview](docs/Showcase/images/access-tokens.jpg) |
+
+**Explore locally:** [Prototype instructions & all screens](docs/Showcase/README.md) · [Interactive HTML source](docs/Showcase/prototype/index.html) (download/clone the folder and open it locally; GitHub displays source, not a hosted app).
+
+### Design system
+
+![Actual GitForge light and dark color tokens](docs/Showcase/images/palette.svg)
+
+[Design system and component specification](docs/Showcase/DESIGN.md) · [SDLC and STLC evidence map](docs/Showcase/TRACEABILITY.md)
+
 GitForge is a self-hosted Git hosting platform built as a full-stack software-engineering portfolio project. It combines a Laravel API, React/TypeScript frontend, PostgreSQL persistence, managed bare Git repositories, and Git Smart HTTP transport.
 
 ## Release Status
@@ -12,7 +32,7 @@ GitForge is a self-hosted Git hosting platform built as a full-stack software-en
 
 Current original materials require prior written permission under [LICENSE](LICENSE). Existing release tags retain their historical contents and applicable terms.
 
-**SDLC milestones:** M0 through M7 Complete
+**V1.0.0 SDLC milestones:** M0 through M7 Complete (historical; see the V2 checklist above for current release verification).
 
 GitForge V1.0.0 is released as a GitHub portfolio/local-use project. It is designed to be cloned, inspected, run locally, tested, and evaluated, and it **does not require public hosting**.
 
