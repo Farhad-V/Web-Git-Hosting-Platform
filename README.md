@@ -1,10 +1,10 @@
 # GitForge — Web Git Hosting Platform
 
+![Interactive GitForge prototype: repository tree, branch selector and file preview](docs/Showcase/images/code-browser.jpg)
+
 ## Visual walkthrough
 
 **Start with the product, then inspect the engineering behind it.** This offline, interactive concept uses the current frontend's visual language and fictional repositories to demonstrate key V2 workflows. It is not a deployed service or a screenshot of the running Laravel application.
-
-![Interactive GitForge prototype: repository tree, branch selector and file preview](docs/Showcase/images/code-browser.jpg)
 
 | Repository dashboard | Pull request review |
 | :--- | :--- |
