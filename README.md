@@ -1,7 +1,5 @@
 # GitForge — Web Git Hosting Platform
 
-GitForge is a self-hosted Git hosting platform built as a full-stack software-engineering portfolio project. It combines a Laravel API, React/TypeScript frontend, PostgreSQL persistence, managed bare Git repositories, and Git Smart HTTP transport.
-
 ## Visual walkthrough
 
 **Start with the product, then inspect the engineering behind it.** This offline, interactive concept uses the current frontend's visual language and fictional repositories to demonstrate key V2 workflows. It is not a deployed service or a screenshot of the running Laravel application.
@@ -21,6 +19,8 @@ GitForge is a self-hosted Git hosting platform built as a full-stack software-en
 ![Actual GitForge light and dark color tokens](docs/Showcase/images/palette.svg)
 
 [Design system and component specification](docs/Showcase/DESIGN.md) · [SDLC and STLC evidence map](docs/Showcase/TRACEABILITY.md)
+
+GitForge is a self-hosted Git hosting platform built as a full-stack software-engineering portfolio project. It combines a Laravel API, React/TypeScript frontend, PostgreSQL persistence, managed bare Git repositories, and Git Smart HTTP transport.
 
 ## Release Status
 
