@@ -16,7 +16,13 @@ images.mkdir(exist_ok=True)
 def capture(page, name, target=None):
     if target:
         page.goto(url + "#" + target)
+    page.locator("main h1").first.wait_for(state="visible")
+    page.evaluate("window.scrollTo(0, 0)")
     page.wait_for_timeout(100)
+    assert page.evaluate("window.scrollY === 0"), f"{name}: screenshot must start at top"
+    heading = page.locator("main h1").first.bounding_box()
+    header = page.locator(".app-header").bounding_box()
+    assert heading and header and heading["y"] >= header["y"] + header["height"], f"{name}: heading obscured by sticky header"
     page.screenshot(path=str(images / f"{name}.jpg"), type="jpeg", quality=85, full_page=True, animations="disabled")
 
 with sync_playwright() as p:
@@ -26,12 +32,12 @@ with sync_playwright() as p:
     page.on("pageerror", lambda error: errors.append(str(error)))
     page.on("request", lambda request: external.append(request.url) if request.url.startswith(("http://", "https://")) else None)
     page.goto(url)
-    page.get_by_role("heading", name="Welcome, Alex Morgan").wait_for(state="visible")
+    page.get_by_role("heading", name="Welcome, Farhad Valizadegan").wait_for(state="visible")
     capture(page, "dashboard")
     page.get_by_role("searchbox", name="Search repositories").fill("atlas")
     assert page.locator(".repo-card").count() == 1
     page.get_by_role("searchbox", name="Search repositories").fill("")
-    page.get_by_role("link", name="alex-morgan/atlas-api").click()
+    page.get_by_role("link", name="farhad-valizadegan/atlas-api").click()
     page.get_by_text("# Atlas API", exact=False).wait_for(state="visible")
     capture(page, "code-browser")
     page.get_by_role("button", name="routes.ts").click()
@@ -78,13 +84,13 @@ with sync_playwright() as p:
     page.get_by_role("button", name="New repository").click()
     page.get_by_role("textbox", name="Repository name").fill("new-sample")
     page.get_by_role("button", name="Create", exact=True).click()
-    page.get_by_role("link", name="alex-morgan/new-sample").click()
+    page.get_by_role("link", name="farhad-valizadegan/new-sample").click()
     page.get_by_text("No commits yet", exact=True).wait_for(state="visible")
     page.get_by_role("button", name="Preview public visitor").click()
     page.get_by_role("heading", name="Repository unavailable").wait_for(state="visible")
     assert page.get_by_role("link", name="Settings").count() == 0
     page.get_by_role("link", name="Return to repositories").click()
-    page.get_by_role("link", name="alex-morgan/atlas-api").click()
+    page.get_by_role("link", name="farhad-valizadegan/atlas-api").click()
     page.goto(url + "#design")
     capture(page, "design-system-light")
     page.locator("#theme").click()

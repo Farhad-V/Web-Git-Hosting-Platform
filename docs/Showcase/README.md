@@ -1,6 +1,6 @@
 # GitForge visual and engineering showcase
 
-A source-informed, standalone interactive prototype of GitForge V2. All repositories, identities, code excerpts, timestamps, tokens and check results are fictional demonstration fixtures. No actual Git hosting, API, authorization or network communication takes place. For the real application, see the [repository setup and release status](../../README.md).
+A source-informed, standalone interactive prototype of GitForge V2. The demo owner uses the portfolio author’s name, Farhad Valizadegan. All sample repository activity, namespaces, other identities, code excerpts, timestamps, tokens and check results are fictional demonstration fixtures; no real contact details are included. No actual Git hosting, API, authorization or network communication takes place. For the real application, see the [repository setup and release status](../../README.md).
 
 ## Explore the prototype
 
