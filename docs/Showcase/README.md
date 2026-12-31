@@ -10,6 +10,8 @@ With access to the repository under its [license](../../LICENSE), open `docs/Sho
 - [Design system](DESIGN.md): source-derived light/dark palette, typography, UI patterns and component roles.
 - [SDLC and STLC traceability](TRACEABILITY.md): lifecycle deliverables, verification artifacts and release limitations.
 
+[Dark-mode architecture diagrams and source evidence](architecture/README.md)
+
 ## Screens from the interactive prototype
 
 | Dashboard | Repository explorer |

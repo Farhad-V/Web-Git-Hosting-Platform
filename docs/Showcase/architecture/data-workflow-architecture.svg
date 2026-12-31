@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="650" viewBox="0 0 1200 650" role="img" aria-labelledby="title description">
+<title id="title">Data and workflow architecture</title>
+<desc id="description">Git Smart HTTP request processing resolves the logical repository, selects the requested service, enforces public/private read or owner PAT write rules, then executes upload-pack or receive-pack on a controlled bare repository. Protocol output or safe errors are returned to the Git client.</desc>
+<defs><linearGradient id="background" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#0B1322"/><stop offset="1" stop-color="#172742"/></linearGradient><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="strokeWidth"><path d="M0 0L8 4 0 8Z" fill="#9EB6CF"/></marker></defs>
+<rect width="1200" height="650" rx="16" fill="url(#background)"/>
+<path d="M32 103H1168" stroke="#34506A" stroke-width="1"/>
+<text x="40" y="34" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="700" fill="#67E8F9">GITFORGE  /  03 / DATA &amp; WORKFLOW</text>
+<text x="40" y="73" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="30" font-weight="700" fill="#F3F7FC">Data and workflow architecture</text>
+<text x="40" y="94" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="400" fill="#A9BDD4">Git Smart HTTP · repository identity, authorization and native object flow</text>
+<path d="M 265 215 L 339 215" fill="none" stroke="#9EB6CF" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M 628 215 L 704 215" fill="none" stroke="#9EB6CF" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M 934 274 L 934 304 L 313 304 L 313 327" fill="none" stroke="#9EB6CF" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M 934 274 L 934 327" fill="none" stroke="#9EB6CF" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M 313 459 L 313 489" fill="none" stroke="#9EB6CF" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M 934 459 L 934 489" fill="none" stroke="#9EB6CF" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="35" y="151" width="230" height="128" rx="12" fill="#182B41" stroke="#93C5FD" stroke-opacity=".62" stroke-width="1.4"/><rect x="35" y="163" width="4" height="104" rx="2" fill="#93C5FD"/>
+<text x="52" y="178" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="700" fill="#93C5FD">01  REQUEST</text>
+<text x="52" y="207" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="20" font-weight="700" fill="#F3F7FC">Git client</text>
+<text x="52" y="233" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" fill="#A9BDD4">info/refs discovery</text>
+<text x="52" y="255" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" fill="#A9BDD4">Git RPC request</text>
+<rect x="339" y="151" width="289" height="128" rx="12" fill="#182B41" stroke="#C4B5FD" stroke-opacity=".62" stroke-width="1.4"/><rect x="339" y="163" width="4" height="104" rx="2" fill="#C4B5FD"/>
+<text x="356" y="178" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="700" fill="#C4B5FD">02  LOOKUP</text>
+<text x="356" y="207" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="20" font-weight="700" fill="#F3F7FC">Resolve repository</text>
+<text x="356" y="233" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" fill="#A9BDD4">Owner / repository name</text>
+<text x="356" y="255" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" fill="#A9BDD4">SQL identity + visibility</text>
+<rect x="704" y="151" width="461" height="128" rx="12" fill="#182B41" stroke="#FDA4AF" stroke-opacity=".62" stroke-width="1.4"/><rect x="704" y="163" width="4" height="104" rx="2" fill="#FDA4AF"/>
+<text x="721" y="178" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="700" fill="#FDA4AF">03  AUTHORIZATION</text>
+<text x="721" y="207" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="20" font-weight="700" fill="#F3F7FC">Service access rules</text>
+<text x="721" y="233" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" fill="#A9BDD4">Public read: anonymous or authenticated</text>
+<text x="721" y="255" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" fill="#A9BDD4">Private read / every write: owner + valid PAT</text>
+<rect x="72" y="327" width="482" height="132" rx="12" fill="#182B41" stroke="#67E8F9" stroke-opacity=".62" stroke-width="1.4"/><rect x="72" y="339" width="4" height="108" rx="2" fill="#67E8F9"/>
+<text x="89" y="354" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="700" fill="#67E8F9">04A  READ PATH</text>
+<text x="89" y="383" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="20" font-weight="700" fill="#F3F7FC">git-upload-pack</text>
+<text x="89" y="409" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" fill="#A9BDD4">Clone / fetch: read Git objects</text>
+<text x="89" y="431" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" fill="#A9BDD4">No repository ref mutation</text>
+<rect x="646" y="327" width="482" height="132" rx="12" fill="#182B41" stroke="#FCD34D" stroke-opacity=".62" stroke-width="1.4"/><rect x="646" y="339" width="4" height="108" rx="2" fill="#FCD34D"/>
+<text x="663" y="354" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="700" fill="#FCD34D">04B  WRITE PATH</text>
+<text x="663" y="383" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="20" font-weight="700" fill="#F3F7FC">git-receive-pack</text>
+<text x="663" y="409" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" fill="#A9BDD4">Push: validate owner and receive objects/refs</text>
+<text x="663" y="431" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" fill="#A9BDD4">Reject unauthorized or invalid service requests</text>
+<rect x="72" y="489" width="1056" height="112" rx="12" fill="#182B41" stroke="#86EFAC" stroke-opacity=".62" stroke-width="1.4"/><rect x="72" y="501" width="4" height="88" rx="2" fill="#86EFAC"/>
+<text x="89" y="516" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="700" fill="#86EFAC">05  NATIVE EXECUTION AND STORAGE</text>
+<text x="89" y="545" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="20" font-weight="700" fill="#F3F7FC">RepositoryStorageService + GitCommandRunner</text>
+<text x="89" y="571" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" fill="#A9BDD4">Resolve contained bare repo path · approved commands / bounded request · protocol result or safe error to Git client</text>
+<path d="M32 607H1168" stroke="#34506A"/>
+<text x="40" y="632" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="400" fill="#A9BDD4">Request flow: discovery and RPC are separate HTTP requests. PostgreSQL metadata is distinct from Git object storage.</text>
+</svg>
