@@ -2,7 +2,7 @@
 
 ![Repository and file browser prototype](docs/Showcase/images/code-browser.jpg)
 
-`PHP 8.4` `Laravel 12` `React 19` `TypeScript` `PostgreSQL 18` `Git Smart HTTP` `REST API` `Vite` `PHPUnit` `Vitest` `GitHub Actions`
+![Technology skills: PHP 8.4, Laravel 12, PostgreSQL 18, REST API, Git Smart HTTP, React 19, TypeScript, Vite, PHPUnit, Vitest, GitHub Actions](docs/Showcase/images/technology-skills.svg)
 
 *Interactive prototype with sample data, not a live Git service.* [Explore the prototype and all screens](docs/Showcase/README.md) · [Design system](docs/Showcase/DESIGN.md)
 
