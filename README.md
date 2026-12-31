@@ -38,7 +38,7 @@ V2.0.0 is tagged; [manual acceptance and recovery checks](docs/Releases/v2/RELEA
 
 ## Engineering documentation
 
-[Local setup](docs/LOCAL-SETUP.md) · [SDLC and documentation index](docs/README.md) · [Architecture and diagrams](docs/SDLC/04-system-design/README.md) · [SDLC/STLC traceability](docs/Showcase/TRACEABILITY.md) · [Release notes](docs/Releases/v2/v2.0.0.md)
+[Local setup](docs/LOCAL-SETUP.md) · [SDLC deliverables](docs/SDLC/DELIVERABLES.md) · [Documentation index](docs/README.md) · [Architecture and diagrams](docs/SDLC/04-system-design/README.md) · [SDLC/STLC traceability](docs/Showcase/TRACEABILITY.md) · [Release notes](docs/Releases/v2/v2.0.0.md)
 
 ## License
 
