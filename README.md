@@ -26,7 +26,13 @@ GitForge manages real Git repositories through a web interface and Smart HTTP. I
 
 A modular Laravel monolith simplifies deployment and testing; React/TypeScript supports a typed, interactive browser. PostgreSQL enforces metadata integrity, while native bare Git avoids duplicated repository state. Smart HTTP keeps ordinary Git clients compatible. Nginx/PHP-FPM serves the production-oriented package.
 
-[Technology choices and architecture decisions](docs/TECHNOLOGY-DECISIONS.md)
+[![System architecture — reference topology](docs/Showcase/architecture/system-architecture.svg)](docs/Showcase/architecture/system-architecture.svg)
+
+[![Software architecture — application components](docs/Showcase/architecture/software-architecture.svg)](docs/Showcase/architecture/software-architecture.svg)
+
+[![Data and workflow architecture — Git Smart HTTP](docs/Showcase/architecture/data-workflow-architecture.svg)](docs/Showcase/architecture/data-workflow-architecture.svg)
+
+[Diagram sources and evidence](docs/Showcase/architecture/README.md) · [Technology choices and architecture decisions](docs/TECHNOLOGY-DECISIONS.md)
 
 ## Quality and verification
 

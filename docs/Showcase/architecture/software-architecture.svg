@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="680" viewBox="0 0 1200 680" role="img" aria-labelledby="title description">
+<title id="title">Software architecture</title>
+<desc id="description">The browser API controllers use session authentication and RepositoryPolicy, then browser, workflow and token services. Git Git HTTP controller authenticates credentialed requests and enforces service-specific read/write authorization before calling GitSmartHttpService. Shared adapters and models provide safe storage and command execution, with a separate Actions job worker.</desc>
+<defs><linearGradient id="background" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#0B1322"/><stop offset="1" stop-color="#172742"/></linearGradient><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="strokeWidth"><path d="M0 0L8 4 0 8Z" fill="#9EB6CF"/></marker></defs>
+<rect width="1200" height="680" rx="16" fill="url(#background)"/>
+<path d="M32 103H1168" stroke="#34506A" stroke-width="1"/>
+<text x="40" y="34" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="700" fill="#67E8F9">GITFORGE  /  02 / SOFTWARE</text>
+<text x="40" y="73" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="30" font-weight="700" fill="#F3F7FC">Software architecture</text>
+<text x="40" y="94" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="400" fill="#A9BDD4">Logical modules and trust boundaries · one Laravel modular monolith</text>
+<rect x="24" y="118" width="1152" height="519" rx="16" fill="#102037" stroke="#6888A6" stroke-dasharray="7 6" stroke-width="1.3"/>
+<text x="38" y="141" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="700" fill="#A9BDD4">LARAVEL BACKEND · LOGICAL COMPONENTS</text>
+<path d="M 264 222 L 309 222" fill="none" stroke="#9EB6CF" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M 541 222 L 586 222" fill="none" stroke="#9EB6CF" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M 844 222 L 889 222" fill="none" stroke="#9EB6CF" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M 264 407 L 309 407" fill="none" stroke="#9EB6CF" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M 541 407 L 586 407" fill="none" stroke="#9EB6CF" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M 844 407 L 889 407" fill="none" stroke="#9EB6CF" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M 1022 492 L 1022 523" fill="none" stroke="#9EB6CF" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="40" y="158" width="224" height="142" rx="12" fill="#182B41" stroke="#93C5FD" stroke-opacity=".62" stroke-width="1.4"/><rect x="40" y="170" width="4" height="118" rx="2" fill="#93C5FD"/>
+<text x="57" y="185" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="700" fill="#93C5FD">01  WEB ENTRY</text>
+<text x="57" y="214" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="20" font-weight="700" fill="#F3F7FC">API controllers</text>
+<text x="57" y="240" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" fill="#A9BDD4">/api/v1 routes</text>
+<text x="57" y="262" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" fill="#A9BDD4">Request validation</text>
+<rect x="309" y="158" width="232" height="142" rx="12" fill="#182B41" stroke="#C4B5FD" stroke-opacity=".62" stroke-width="1.4"/><rect x="309" y="170" width="4" height="118" rx="2" fill="#C4B5FD"/>
+<text x="326" y="185" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="700" fill="#C4B5FD">02  AUTHORITY</text>
+<text x="326" y="214" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="700" fill="#F3F7FC">Web session policy</text>
+<text x="326" y="240" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" fill="#A9BDD4">RepositoryPolicy</text>
+<text x="326" y="262" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" fill="#A9BDD4">CSRF / ownership</text>
+<rect x="586" y="158" width="258" height="142" rx="12" fill="#182B41" stroke="#67E8F9" stroke-opacity=".62" stroke-width="1.4"/><rect x="586" y="170" width="4" height="118" rx="2" fill="#67E8F9"/>
+<text x="603" y="185" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="700" fill="#67E8F9">03  APPLICATION</text>
+<text x="603" y="214" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="19" font-weight="700" fill="#F3F7FC">Browser / workflows</text>
+<text x="603" y="240" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" fill="#A9BDD4">RepositoryBrowserService</text>
+<text x="603" y="262" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" fill="#A9BDD4">RepositoryWorkflowService</text>
+<text x="603" y="284" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" fill="#A9BDD4">PAT management</text>
+<rect x="40" y="340" width="224" height="152" rx="12" fill="#182B41" stroke="#FCD34D" stroke-opacity=".62" stroke-width="1.4"/><rect x="40" y="352" width="4" height="128" rx="2" fill="#FCD34D"/>
+<text x="57" y="367" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="700" fill="#FCD34D">01  GIT ENTRY</text>
+<text x="57" y="396" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="20" font-weight="700" fill="#F3F7FC">Git HTTP</text>
+<text x="57" y="422" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" fill="#A9BDD4">Controller · discovery</text>
+<text x="57" y="444" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" fill="#A9BDD4">Resolve owner/name</text>
+<rect x="309" y="340" width="232" height="152" rx="12" fill="#182B41" stroke="#FDA4AF" stroke-opacity=".62" stroke-width="1.4"/><rect x="309" y="352" width="4" height="128" rx="2" fill="#FDA4AF"/>
+<text x="326" y="367" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="700" fill="#FDA4AF">02  GIT AUTHORITY</text>
+<text x="326" y="396" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="700" fill="#F3F7FC">Credential / access</text>
+<text x="326" y="422" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" fill="#A9BDD4">Git credential verifier</text>
+<text x="326" y="444" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" fill="#A9BDD4">Public read / owner PAT</text>
+<text x="326" y="466" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" fill="#A9BDD4">Owner-only writes</text>
+<rect x="586" y="340" width="258" height="152" rx="12" fill="#182B41" stroke="#FCD34D" stroke-opacity=".62" stroke-width="1.4"/><rect x="586" y="352" width="4" height="128" rx="2" fill="#FCD34D"/>
+<text x="603" y="367" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="700" fill="#FCD34D">03  TRANSPORT</text>
+<text x="603" y="396" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="19" font-weight="700" fill="#F3F7FC">GitSmartHttpService</text>
+<text x="603" y="422" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" fill="#A9BDD4">upload-pack / receive-pack</text>
+<text x="603" y="444" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" fill="#A9BDD4">Bounded request body</text>
+<text x="603" y="466" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" fill="#A9BDD4">Protocol response</text>
+<rect x="889" y="158" width="266" height="334" rx="12" fill="#182B41" stroke="#86EFAC" stroke-opacity=".62" stroke-width="1.4"/><rect x="889" y="170" width="4" height="310" rx="2" fill="#86EFAC"/>
+<text x="906" y="185" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="700" fill="#86EFAC">SHARED ADAPTERS</text>
+<text x="906" y="214" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="700" fill="#F3F7FC">Storage and execution</text>
+<text x="906" y="240" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" fill="#A9BDD4">Eloquent metadata / jobs</text>
+<text x="906" y="262" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" fill="#A9BDD4">RepositoryStorageService</text>
+<text x="906" y="284" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" fill="#A9BDD4">GitCommandRunner</text>
+<text x="906" y="306" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" fill="#A9BDD4">Configured repo root</text>
+<text x="906" y="328" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" fill="#A9BDD4">Approved Git operations</text>
+<text x="906" y="350" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" fill="#A9BDD4">Timeout / safe arguments</text>
+<rect x="586" y="523" width="569" height="90" rx="12" fill="#182B41" stroke="#86EFAC" stroke-opacity=".62" stroke-width="1.4"/><rect x="586" y="535" width="4" height="66" rx="2" fill="#86EFAC"/>
+<text x="603" y="550" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="700" fill="#86EFAC">BACKGROUND JOB</text>
+<text x="603" y="579" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="20" font-weight="700" fill="#F3F7FC">RunRepositoryChecks</text>
+<text x="860" y="579" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" fill="#A9BDD4">Queued check · no scripts</text>
+<text x="40" y="610" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="400" fill="#A9BDD4">Repository access checks precede protected storage access.</text>
+<path d="M32 637H1168" stroke="#34506A"/>
+<text x="40" y="662" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="400" fill="#A9BDD4">Arrows show logical calls, not separately deployed services. Repository collaboration queues Actions through the database.</text>
+</svg>

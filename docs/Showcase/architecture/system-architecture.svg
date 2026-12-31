@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="650" viewBox="0 0 1200 650" role="img" aria-labelledby="title description">
+<title id="title">System architecture</title>
+<desc id="description">Browser and Git client use the reference Nginx entry. The Laravel modular application and its worker use PostgreSQL metadata/jobs and the controlled native Git process, which accesses managed bare repositories. Reference deployment, not a live service.</desc>
+<defs><linearGradient id="background" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#0B1322"/><stop offset="1" stop-color="#172742"/></linearGradient><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="strokeWidth"><path d="M0 0L8 4 0 8Z" fill="#9EB6CF"/></marker></defs>
+<rect width="1200" height="650" rx="16" fill="url(#background)"/>
+<path d="M32 103H1168" stroke="#34506A" stroke-width="1"/>
+<text x="40" y="34" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="700" fill="#67E8F9">GITFORGE  /  01 / SYSTEM</text>
+<text x="40" y="73" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="30" font-weight="700" fill="#F3F7FC">System architecture</text>
+<text x="40" y="94" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="400" fill="#A9BDD4">Reference runtime topology · implemented components · host acceptance not certified</text>
+<rect x="580" y="126" width="328" height="460" rx="16" fill="#102037" stroke="#6888A6" stroke-dasharray="7 6" stroke-width="1.3"/>
+<text x="594" y="149" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="700" fill="#A9BDD4">LARAVEL APPLICATION RUNTIME</text>
+<path d="M 265 235 L 321 235" fill="none" stroke="#9EB6CF" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M 265 420 L 293 420 L 293 345 L 321 345" fill="none" stroke="#9EB6CF" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M 535 270 L 594 270" fill="none" stroke="#9EB6CF" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M 888 225 L 943 225" fill="none" stroke="#9EB6CF" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M 888 352 L 928 352 L 928 361 L 943 361" fill="none" stroke="#9EB6CF" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M 888 486 L 919 486 L 919 398 L 943 398" fill="none" stroke="#9EB6CF" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M 1053 430 L 1053 459" fill="none" stroke="#9EB6CF" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="35" y="172" width="230" height="128" rx="12" fill="#182B41" stroke="#93C5FD" stroke-opacity=".62" stroke-width="1.4"/><rect x="35" y="184" width="4" height="104" rx="2" fill="#93C5FD"/>
+<text x="52" y="199" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="700" fill="#93C5FD">WEB CLIENT</text>
+<text x="52" y="228" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="20" font-weight="700" fill="#F3F7FC">Browser</text>
+<text x="52" y="254" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" fill="#A9BDD4">React / TypeScript SPA</text>
+<text x="52" y="276" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" fill="#A9BDD4">Session + CSRF</text>
+<rect x="35" y="355" width="230" height="128" rx="12" fill="#182B41" stroke="#FCD34D" stroke-opacity=".62" stroke-width="1.4"/><rect x="35" y="367" width="4" height="104" rx="2" fill="#FCD34D"/>
+<text x="52" y="382" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="700" fill="#FCD34D">GIT CLIENT</text>
+<text x="52" y="411" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="20" font-weight="700" fill="#F3F7FC">Git CLI</text>
+<text x="52" y="437" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" fill="#A9BDD4">Clone / fetch / push</text>
+<text x="52" y="459" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" fill="#A9BDD4">PAT for private/write</text>
+<rect x="321" y="194" width="214" height="220" rx="12" fill="#182B41" stroke="#67E8F9" stroke-opacity=".62" stroke-width="1.4"/><rect x="321" y="206" width="4" height="196" rx="2" fill="#67E8F9"/>
+<text x="338" y="221" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="700" fill="#67E8F9">EDGE · REFERENCE</text>
+<text x="338" y="250" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="20" font-weight="700" fill="#F3F7FC">Nginx</text>
+<text x="338" y="276" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" fill="#A9BDD4">Serves SPA assets</text>
+<text x="338" y="298" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" fill="#A9BDD4">Routes API + Git</text>
+<text x="338" y="320" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" fill="#A9BDD4">TLS ingress profile</text>
+<text x="338" y="342" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" fill="#A9BDD4">FastCGI to PHP-FPM</text>
+<rect x="594" y="163" width="294" height="218" rx="12" fill="#182B41" stroke="#C4B5FD" stroke-opacity=".62" stroke-width="1.4"/><rect x="594" y="175" width="4" height="194" rx="2" fill="#C4B5FD"/>
+<text x="611" y="190" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="700" fill="#C4B5FD">PHP-FPM · PHP 8.4</text>
+<text x="611" y="219" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="20" font-weight="700" fill="#F3F7FC">Laravel 12</text>
+<text x="611" y="245" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" fill="#A9BDD4">REST + Smart HTTP</text>
+<text x="611" y="267" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" fill="#A9BDD4">Auth / repo policies</text>
+<text x="611" y="289" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" fill="#A9BDD4">Browser + workflow services</text>
+<text x="611" y="311" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" fill="#A9BDD4">Metadata and Git orchestration</text>
+<rect x="594" y="423" width="294" height="138" rx="12" fill="#182B41" stroke="#86EFAC" stroke-opacity=".62" stroke-width="1.4"/><rect x="594" y="435" width="4" height="114" rx="2" fill="#86EFAC"/>
+<text x="611" y="450" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="700" fill="#86EFAC">QUEUE PROCESS</text>
+<text x="611" y="479" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="20" font-weight="700" fill="#F3F7FC">Actions worker</text>
+<text x="611" y="505" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" fill="#A9BDD4">Database-backed queue</text>
+<text x="611" y="527" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" fill="#A9BDD4">Built-in repository checks</text>
+<rect x="943" y="150" width="222" height="151" rx="12" fill="#182B41" stroke="#93C5FD" stroke-opacity=".62" stroke-width="1.4"/><rect x="943" y="162" width="4" height="127" rx="2" fill="#93C5FD"/>
+<text x="960" y="177" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="700" fill="#93C5FD">DURABLE METADATA</text>
+<text x="960" y="206" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="20" font-weight="700" fill="#F3F7FC">PostgreSQL 18</text>
+<text x="960" y="232" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" fill="#A9BDD4">Users, repos, PATs</text>
+<text x="960" y="254" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" fill="#A9BDD4">PRs, check runs, jobs</text>
+<rect x="943" y="321" width="222" height="109" rx="12" fill="#182B41" stroke="#FCD34D" stroke-opacity=".62" stroke-width="1.4"/><rect x="943" y="333" width="4" height="85" rx="2" fill="#FCD34D"/>
+<text x="960" y="348" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="700" fill="#FCD34D">CONTROLLED PROCESS</text>
+<text x="960" y="377" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="20" font-weight="700" fill="#F3F7FC">Native Git</text>
+<text x="960" y="403" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" fill="#A9BDD4">Structured arguments</text>
+<rect x="943" y="459" width="222" height="118" rx="12" fill="#182B41" stroke="#67E8F9" stroke-opacity=".62" stroke-width="1.4"/><rect x="943" y="471" width="4" height="94" rx="2" fill="#67E8F9"/>
+<text x="960" y="486" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="700" fill="#67E8F9">DURABLE GIT STATE</text>
+<text x="960" y="515" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="19" font-weight="700" fill="#F3F7FC">Bare repositories</text>
+<text x="960" y="541" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" fill="#A9BDD4">Refs, commits, objects</text>
+<text x="960" y="563" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" fill="#A9BDD4">Controlled repo root</text>
+<text x="293" y="224" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="400" fill="#A9BDD4">HTTP</text>
+<text x="564" y="258" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="400" fill="#A9BDD4">API/Git</text>
+<text x="916" y="213" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="400" fill="#A9BDD4">SQL</text>
+<path d="M32 607H1168" stroke="#34506A"/>
+<text x="40" y="632" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="400" fill="#A9BDD4">One application deployment boundary · SQL metadata and Git objects remain separate authorities.</text>
+</svg>
