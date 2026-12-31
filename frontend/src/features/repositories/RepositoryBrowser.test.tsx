@@ -381,6 +381,119 @@ describe(
       ).toBeInTheDocument()
     })
 
+    it('keeps file navigation, disabled submodules and branch resets consistent', async () => {
+      mockBrowsableRepository()
+
+      vi.mocked(getRepositoryBranches).mockResolvedValue({
+        data: [
+          {
+            name: 'main',
+            commit: commitHash,
+            committed_at: null,
+            subject: 'Initial repository content',
+          },
+          {
+            name: 'feature',
+            commit: commitHash,
+            committed_at: null,
+            subject: 'Feature branch',
+          },
+        ],
+        default_branch: 'main',
+      })
+      const objectId = 'abcdef0123456789abcdef0123456789abcdef01'
+      vi.mocked(getRepositoryTree).mockImplementation(async (_id, params) => {
+        const branch = params?.branch ?? 'main'
+        const path = params?.path ?? ''
+
+        if (branch === 'feature') {
+          return {
+            branch,
+            path,
+            data: [{
+              name: 'feature-only.txt',
+              path: 'feature-only.txt',
+              type: 'file',
+              mode: '100644',
+              object_id: objectId,
+              size: 12,
+            }],
+          }
+        }
+        if (path === 'docs') {
+          return {
+            branch,
+            path,
+            data: [{
+              name: 'notes.txt',
+              path: 'docs/notes.txt',
+              type: 'file',
+              mode: '100644',
+              object_id: objectId,
+              size: 1536,
+            }],
+          }
+        }
+        return {
+          branch,
+          path,
+          data: [
+            {
+              name: 'docs',
+              path: 'docs',
+              type: 'directory',
+              mode: '040000',
+              object_id: objectId,
+              size: null,
+            },
+            {
+              name: 'third-party',
+              path: 'third-party',
+              type: 'submodule',
+              mode: '160000',
+              object_id: objectId,
+              size: null,
+            },
+          ],
+        }
+      })
+      vi.mocked(getRepositoryBlob).mockResolvedValue({
+        branch: 'main',
+        data: {
+          path: 'docs/notes.txt',
+          size: 1536,
+          content: 'Synthetic documentation text',
+          encoding: 'utf-8',
+        },
+      })
+
+      renderBrowser()
+
+      expect(await screen.findByRole('button', { name: 'Submodule third-party' })).toBeDisabled()
+      expect(getRepositoryBlob).not.toHaveBeenCalled()
+
+      fireEvent.click(await screen.findByRole('button', { name: 'Open folder docs' }))
+      fireEvent.click(await screen.findByRole('button', { name: 'Open file docs/notes.txt' }))
+
+      expect(await screen.findByText('Synthetic documentation text', { exact: true })).toBeInTheDocument()
+      expect(screen.getByText('1.5 KB', { exact: true })).toBeInTheDocument()
+      expect(getRepositoryBlob).toHaveBeenCalledWith(36, { branch: 'main', path: 'docs/notes.txt' })
+
+      fireEvent.click(screen.getByRole('button', { name: 'Return to directory' }))
+      expect(screen.queryByText('Synthetic documentation text', { exact: true })).not.toBeInTheDocument()
+      expect(await screen.findByRole('button', { name: 'Open file docs/notes.txt' })).toBeInTheDocument()
+      fireEvent.click(screen.getByRole('button', { name: 'Open file docs/notes.txt' }))
+      expect(await screen.findByText('Synthetic documentation text', { exact: true })).toBeInTheDocument()
+
+      fireEvent.change(screen.getByLabelText('Repository branch'), { target: { value: 'feature' } })
+
+      expect(await screen.findByRole('button', { name: 'Open file feature-only.txt' })).toBeInTheDocument()
+      expect(screen.queryByText('Synthetic documentation text', { exact: true })).not.toBeInTheDocument()
+      expect(screen.queryByRole('button', { name: 'Open file docs/notes.txt' })).not.toBeInTheDocument()
+      expect(getRepositoryTree).toHaveBeenCalledWith(36, { branch: 'feature', path: '' })
+      expect(getRepositoryCommits).toHaveBeenCalledWith(36, { branch: 'feature', limit: 10 })
+    })
+
     it('renders repository-controlled values as text instead of executable HTML', async () => {
       const maliciousSubject =
         '<img src=x onerror="window.__gitforge_xss = true">'
