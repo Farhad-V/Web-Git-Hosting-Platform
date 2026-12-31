@@ -1,0 +1,84 @@
+@startuml
+title GitForge · UML component diagram
+caption Logical components in a single Laravel backend · dashed dependencies indicate required interfaces/components
+skinparam backgroundColor #0B1221
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontColor #E6EDF7
+skinparam defaultFontSize 15
+skinparam titleFontColor #F1F5F9
+skinparam titleFontSize 24
+skinparam captionFontColor #A8B6CB
+skinparam captionFontSize 13
+skinparam shadowing false
+skinparam ArrowColor #8AA3C4
+skinparam ArrowFontColor #C7D5E8
+skinparam ArrowFontSize 12
+skinparam componentStyle uml2
+skinparam component {
+ BackgroundColor #1C2C41
+ BorderColor #7BA7F1
+ FontColor #E6EDF7
+}
+skinparam package {
+ BackgroundColor #111E31
+ BorderColor #647E9D
+ FontColor #E6EDF7
+}
+skinparam interface {
+ BackgroundColor #123247
+ BorderColor #51D5F2
+ FontColor #A9E9F8
+}
+skinparam database {
+ BackgroundColor #163B31
+ BorderColor #63DAB3
+ FontColor #DAF9EC
+}
+skinparam folder {
+ BackgroundColor #392C20
+ BorderColor #F4B96C
+ FontColor #FFF1D8
+}
+left to right direction
+component "React SPA" as SPA #123247
+component "Git client" as CLI #123247
+package "Laravel 12 · modular monolith" {
+ interface "REST /api/v1" as REST
+ interface "Git Smart HTTP" as HTTP
+ component "API controllers" as API #173851
+ component "GitSmartHttpController\nRead/write authorization" as GHC #173851
+ component "Session / CSRF\nRepositoryPolicy" as Policy #30274C
+ component "GitCredentialAuthenticator\nPAT verification" as Auth #30274C
+ component "Repository browser\nand workflow services" as Workflow #223A39
+ component "GitSmartHttpService" as Transport #223A39
+ component "Eloquent models / queue" as Models #223A39
+ component "RunRepositoryChecks\nqueue job" as Job #30274C
+ component "RepositoryStorageService" as Storage #3A3025
+ component "GitCommandRunner" as Runner #3A3025
+}
+database "PostgreSQL" as DB
+component "System Git executable" as Git #3A3025
+folder "Managed bare repositories" as Repos
+SPA ..> REST
+CLI ..> HTTP
+REST -right- API
+HTTP -right- GHC
+API ..> Policy
+API ..> Workflow
+GHC ..> Auth
+GHC ..> Transport
+Policy ..> Models
+Auth ..> Models
+Workflow ..> Models
+Workflow ..> Storage
+Workflow ..> Runner
+Transport ..> Storage
+Transport ..> Runner
+Job ..> Models
+Job ..> Runner
+Job ..> Storage
+Models ..> DB
+Storage ..> Repos
+Runner ..> Git
+Git ..> Repos
+@enduml

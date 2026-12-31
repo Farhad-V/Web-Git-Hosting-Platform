@@ -1,0 +1,65 @@
+@startuml
+title GitForge · UML deployment diagram
+caption Reference Linux topology · configurations and CI smoke tested; live hosting not certified
+skinparam backgroundColor #0B1221
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontColor #E6EDF7
+skinparam defaultFontSize 16
+skinparam titleFontColor #F1F5F9
+skinparam titleFontSize 24
+skinparam captionFontColor #A8B6CB
+skinparam captionFontSize 13
+skinparam shadowing false
+skinparam ArrowColor #8AA3C4
+skinparam ArrowFontColor #C7D5E8
+skinparam ArrowFontSize 13
+skinparam nodesep 30
+skinparam ranksep 35
+skinparam node {
+ BackgroundColor #111E31
+ BorderColor #607998
+ FontColor #E6EDF7
+}
+skinparam artifact {
+ BackgroundColor #1B2C46
+ BorderColor #7BA7F1
+ FontColor #DCEAFF
+}
+skinparam database {
+ BackgroundColor #163B31
+ BorderColor #63DAB3
+ FontColor #DAF9EC
+}
+skinparam folder {
+ BackgroundColor #392C20
+ BorderColor #F4B96C
+ FontColor #FFF1D8
+}
+top to bottom direction
+node "Client workstation" as Client <<device>> #142635 {
+ node "Web browser" as Browser <<executionEnvironment>> #123247
+ node "Git CLI" as CLI <<executionEnvironment>> #123247
+}
+node "Linux reference host" as Host <<device>> {
+ node "Nginx · HTTPS" as Nginx <<executionEnvironment>> #173246
+ artifact "React SPA\nfrontend/dist" as SPA
+ node "PHP-FPM · PHP 8.4" as FPM <<executionEnvironment>> #282346 {
+  artifact "Laravel 12 API\nGit HTTP routes" as API #30274C
+ }
+ node "PHP CLI queue worker" as Worker <<executionEnvironment>> #282346 {
+  artifact "Built-in Actions checks" as Job #30274C
+ }
+ database "PostgreSQL 18" as DB
+ node "System Git" as Git <<executionEnvironment>> #332A20
+ folder "Managed bare repositories\nPersistent filesystem" as Repos
+}
+Browser --> Nginx : HTTPS
+CLI --> Nginx : Smart HTTP
+Nginx --> SPA : static files
+Nginx --> FPM : Unix socket
+API --> DB : SQL / queue
+Job --> DB : consume / result
+API --> Git : approved commands
+Job --> Git : read checks
+Git --> Repos : objects / refs
+@enduml
