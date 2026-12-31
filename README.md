@@ -2,6 +2,8 @@
 
 ![Repository and file browser prototype](docs/Showcase/images/code-browser.jpg)
 
+`PHP 8.4` `Laravel 12` `React 19` `TypeScript` `PostgreSQL 18` `Git Smart HTTP` `REST API` `Vite` `PHPUnit` `Vitest` `GitHub Actions`
+
 *Interactive prototype with sample data, not a live Git service.* [Explore the prototype and all screens](docs/Showcase/README.md) · [Design system](docs/Showcase/DESIGN.md)
 
 GitForge manages real Git repositories through a web interface and Smart HTTP. It uses an owner-centric repository permission model and does not require public hosting.
@@ -22,13 +24,13 @@ GitForge manages real Git repositories through a web interface and Smart HTTP. I
 
 ## Architecture
 
-**PHP 8.4 / Laravel 12 · React 19 / TypeScript · PostgreSQL 18 · native Git · Vite**
+A modular Laravel monolith simplifies deployment and testing; React/TypeScript supports a typed, interactive browser. PostgreSQL enforces metadata integrity, while native bare Git avoids duplicated repository state. Smart HTTP keeps ordinary Git clients compatible. Nginx/PHP-FPM serves the production-oriented package.
 
-The browser uses Laravel's REST API. Git clients use Smart HTTP; PostgreSQL holds platform metadata, while code lives in managed bare Git repositories. The production-oriented package uses Nginx/PHP-FPM.
+[Technology choices and architecture decisions](docs/TECHNOLOGY-DECISIONS.md)
 
 ## Quality and verification
 
-[Backend tests](backend/tests/Feature/Git/GitSmartHttpWriteEndToEndTest.php) cover Git Smart HTTP end-to-end flows, authorization and repository workflows. [Frontend CI](.github/workflows/frontend-ci.yml) runs Vitest, ESLint and build checks. [Backend CI](.github/workflows/backend-ci.yml) runs Laravel tests, migrations and dependency audit.
+Backend tests cover [Smart HTTP E2E](backend/tests/Feature/Git/GitSmartHttpWriteEndToEndTest.php), [authorization](backend/tests/Feature/Security/PrivateRepositoryConcealmentSecurityTest.php) and [repository workflows](backend/tests/Feature/Api/V1/RepositoryWorkflowTest.php). [Frontend CI](.github/workflows/frontend-ci.yml) runs Vitest, ESLint and build checks. [Backend CI](.github/workflows/backend-ci.yml) runs Laravel tests, migrations and dependency audit.
 
 The standalone prototype passed browser interaction and narrow-layout checks. [Test evidence and limitations](docs/Showcase/TRACEABILITY.md) · [CI runs](https://github.com/Farhad-V/Web-Git-Hosting-Platform/actions)
 
