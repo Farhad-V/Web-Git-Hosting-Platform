@@ -18,6 +18,10 @@ The current package is **v2.0.0**, with an annotated Git tag. Review the [V2 rel
 
 The detailed engineering files now live inside their related subject folders. Historical test totals and milestone statements describe their recorded versions, rather than the current development branch.
 
+## Architecture and technology
+
+[Technology choices and rationale](TECHNOLOGY-DECISIONS.md) · [Approved historical ADRs](SDLC/04-system-design/02-architecture-decisions.md)
+
 ## Operational guidance
 
 Start with the [project setup instructions](LOCAL-SETUP.md), [collaboration and Actions worker guide](SDLC/05-implementation/Features/repository-collaboration.md), [visual system](SDLC/05-implementation/Features/visual-system.md), and [deployment runbook](SDLC/07-deployment/04-deployment-runbook.md). Never store account passwords, personal access tokens, or environment secrets in documentation.
