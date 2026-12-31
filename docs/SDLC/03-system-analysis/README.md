@@ -2,6 +2,11 @@
 
 Analyze domains, workflows, state, data flow, failure behavior, and trust boundaries.
 
+## Core deliverables
+
+- [System analysis](Deliverables/01-Models/SYSTEM-ANALYSIS.md)
+- [Data flow and workflows](Deliverables/02-Workflows/DATA-FLOWS.md)
+
 ## Phase documents
 
 - [GitForge V1.0.0 System Analysis Plan](01-system-analysis-plan.md)
