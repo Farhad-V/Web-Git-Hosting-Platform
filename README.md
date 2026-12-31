@@ -26,13 +26,13 @@ GitForge manages real Git repositories through a web interface and Smart HTTP. I
 
 A modular Laravel monolith simplifies deployment and testing; React/TypeScript supports a typed, interactive browser. PostgreSQL enforces metadata integrity, while native bare Git avoids duplicated repository state. Smart HTTP keeps ordinary Git clients compatible. Nginx/PHP-FPM serves the production-oriented package.
 
-[![System architecture — reference topology](docs/Showcase/architecture/system-architecture.svg)](docs/Showcase/architecture/system-architecture.svg)
+[![UML deployment diagram — reference Linux topology](docs/Showcase/architecture/deployment-uml.svg)](docs/Showcase/architecture/deployment-uml.svg)
 
-[![Software architecture — application components](docs/Showcase/architecture/software-architecture.svg)](docs/Showcase/architecture/software-architecture.svg)
+[![UML component diagram — React, Laravel and native Git](docs/Showcase/architecture/component-uml.svg)](docs/Showcase/architecture/component-uml.svg)
 
-[![Data and workflow architecture — Git Smart HTTP](docs/Showcase/architecture/data-workflow-architecture.svg)](docs/Showcase/architecture/data-workflow-architecture.svg)
+[![UML sequence diagram — Git Smart HTTP authorization and RPC](docs/Showcase/architecture/sequence-uml.svg)](docs/Showcase/architecture/sequence-uml.svg)
 
-[Diagram sources and evidence](docs/Showcase/architecture/README.md) · [Technology choices and architecture decisions](docs/TECHNOLOGY-DECISIONS.md)
+[Editable PlantUML sources and evidence](docs/Showcase/architecture/README.md) · [Technology choices and architecture decisions](docs/TECHNOLOGY-DECISIONS.md)
 
 ## Quality and verification
 

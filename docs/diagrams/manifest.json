@@ -3418,5 +3418,32 @@
     "original_format": "plantuml",
     "source_sha256": "dd0a13bfc365ae82ee9d9ecb8d1508ff21642a1a18b4096c76905d11964d8ef6",
     "image_sha256": "8ba3dba7eea1090cc66bf1a839c004f4680678436511c8360fa1f133d3390f7f"
+  },
+  {
+    "document": "docs/Showcase/architecture/README.md",
+    "source": "docs/Showcase/architecture/deployment-uml.puml",
+    "image": "docs/Showcase/architecture/deployment-uml.svg",
+    "title": "UML deployment diagram",
+    "original_format": "plantuml",
+    "source_sha256": "18e4f443dd84ef6a73bf2fd78dbf7e0755fe853477644e46a58e745ec52d41d8",
+    "image_sha256": "0e11764120c3b4805d7129bc6a51d6b3f101ca756129474a5ae4aa898ccb92e0"
+  },
+  {
+    "document": "docs/Showcase/architecture/README.md",
+    "source": "docs/Showcase/architecture/component-uml.puml",
+    "image": "docs/Showcase/architecture/component-uml.svg",
+    "title": "UML component diagram",
+    "original_format": "plantuml",
+    "source_sha256": "7d174b0308fd24c3497caf13de6b5dcb1343280d809815af2693650535242ec1",
+    "image_sha256": "d897d443e78acdade96d4f4d537f75a38f445d2c71e554825acecf8ff882c02f"
+  },
+  {
+    "document": "docs/Showcase/architecture/README.md",
+    "source": "docs/Showcase/architecture/sequence-uml.puml",
+    "image": "docs/Showcase/architecture/sequence-uml.svg",
+    "title": "UML sequence diagram",
+    "original_format": "plantuml",
+    "source_sha256": "f3eafb56d283a26976c2afd1b9a20ba3e8a4f29ad3ceaaa74caeb2f51bd18675",
+    "image_sha256": "23cbad43c3dbeaaee70bbe3a1f0a98e64731f21e3e93ea265246c61e3df96d11"
   }
 ]

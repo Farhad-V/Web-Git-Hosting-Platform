@@ -1,0 +1,92 @@
+@startuml
+title GitForge · UML sequence diagram
+caption Smart HTTP discovery and stateless RPC · public read or authenticated owner write
+skinparam backgroundColor #0B1221
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontColor #E6EDF7
+skinparam defaultFontSize 14
+skinparam titleFontColor #F1F5F9
+skinparam titleFontSize 24
+skinparam captionFontColor #A8B6CB
+skinparam captionFontSize 13
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam ArrowColor #A0BDE3
+skinparam ArrowFontColor #DCEAFF
+skinparam sequence {
+ ParticipantBackgroundColor #173246
+ ParticipantBorderColor #6BC7E7
+ ParticipantFontColor #F1F5F9
+ ActorBackgroundColor #123247
+ ActorBorderColor #6BC7E7
+ ActorFontColor #F1F5F9
+ LifeLineBorderColor #577795
+ LifeLineBackgroundColor #243650
+ GroupBackgroundColor #1B2C46
+ GroupBorderColor #7794BA
+ GroupFontColor #E6EDF7
+ GroupHeaderFontColor #E6EDF7
+ DividerBackgroundColor #202F47
+ DividerBorderColor #577795
+ DividerFontColor #E6EDF7
+ BoxBackgroundColor #111E31
+}
+skinparam note {
+ BackgroundColor #392C20
+ BorderColor #F4B96C
+ FontColor #FFF1D8
+}
+hide footbox
+actor "Git client" as Client
+participant "Smart HTTP\ncontroller" as Ctrl #173246
+participant "Credential\nauthenticator" as Auth #30274C
+database "Metadata\nPostgreSQL" as DB #163B31
+participant "Smart HTTP\nservice" as Svc #223A39
+participant "Native Git /\nmanaged storage" as Git #392C20
+loop supported discovery GET then stateless RPC POST (authorization repeated)
+ Client -> Ctrl : GET info/refs?service=…\nOR POST git-upload/receive-pack
+ Ctrl -> DB : resolve owner/name
+ DB --> Ctrl : repository metadata
+ alt Missing repository
+  Ctrl --> Client : 404 Not Found
+ else Existing repository
+  alt Public upload-pack (read)
+   note over Ctrl : Anonymous read permitted
+  else Private read OR any receive-pack (write)
+   Ctrl -> Auth : authenticate Basic username/PAT
+   Auth -> DB : resolve active token and user
+   DB --> Auth : token/user or invalid
+   Auth --> Ctrl : identity or authentication error
+  end
+  alt Missing/invalid required credentials
+   Ctrl --> Client : 401 + Basic challenge
+  else User is not owner for protected operation
+   Ctrl --> Client : 403 Forbidden
+  else Authorized
+   alt GET discovery
+    Ctrl -> Svc : advertise(repo, service)
+    Svc -> Git : validate path; advertise refs
+    Git --> Svc : reference advertisement
+    Svc --> Ctrl : service packet + refs
+    Ctrl --> Client : 200 Git advertisement or 500/504
+   else POST RPC
+    alt Invalid content type
+     Ctrl --> Client : 415 Unsupported Media Type
+    else Valid content type
+     Ctrl -> Svc : rpc(repo, service, body)
+     Svc -> Svc : enforce size bound
+     alt Request too large
+      Svc --> Ctrl : controlled 413 error
+      Ctrl --> Client : 413 Payload Too Large
+     else Within limit
+      Svc -> Git : validate managed path; stateless RPC
+      Git --> Svc : protocol output or controlled error
+      Svc --> Ctrl : result or transport exception
+      Ctrl --> Client : 200 Git result or 500/504
+     end
+    end
+   end
+  end
+ end
+end
+@enduml
