@@ -4,7 +4,7 @@ This scope is included in the v2.0.0 version snapshot. Package metadata uses `2.
 
 ## Licensing policy
 
-Original project code, documentation and diagrams now require prior written permission for use, execution, copying, modification and redistribution under the root [LICENSE](../../../LICENSE). [Third-party licensing notes](../../../THIRD_PARTY_NOTICES.md) preserve upstream terms and earlier grants. Public GitHub viewing/forking follows GitHub's terms. Existing v1 tags retain their historical files and applicable terms.
+At the time of the v2.0.0 snapshot, original project code, documentation and diagrams required prior written permission under the [historical tagged license](https://github.com/Farhad-V/Web-Git-Hosting-Platform/blob/v2.0.0/LICENSE). Current development has subsequently adopted the [MIT License](../../../LICENSE) for original project materials; [third-party licensing notes](../../../THIRD_PARTY_NOTICES.md) preserve upstream terms and earlier grants. Existing tags retain their historical files and applicable terms.
 
 ## Development scope
 

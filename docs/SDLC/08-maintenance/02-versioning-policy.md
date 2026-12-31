@@ -24,8 +24,8 @@ Organization/team collaboration, SSH Git transport, distributed repository stora
 
 ## Current development and licensing boundary
 
-The current version snapshot is **v2.0.0**, with frontend package metadata `2.0.0`. The prior published baseline is v1.0.1. Git tags and GitHub Release pages are separate publication artifacts. The major version boundary is an explicit project policy for the permission-only licensing change and accumulated development scope; licensing changes are not themselves proof of a public API or schema incompatibility under Semantic Versioning.
+The tagged version snapshot is **v2.0.0**, with frontend package metadata `2.0.0`. The previous baseline is v1.0.1. Git tags and GitHub Release pages are separate publication artifacts. The historical v2 major boundary reflected the permission-only licensing change and accumulated development scope. Current development subsequently adopted the [MIT License](../../../LICENSE) for original project materials without retagging; licensing changes do not by themselves establish public API or schema incompatibility under Semantic Versioning.
 
-Do not move or replace existing release tags. Historical snapshots retain their contents and applicable licensing terms. Permission requirements for new original materials do not revoke earlier grants or override third-party licenses.
+Do not move or replace existing release tags. Historical snapshots retain their contents and applicable licensing terms. Current licensing does not revoke earlier grants or override third-party licenses.
 
 Use a development/pre-release identifier until candidate gates pass. Before publication, select and validate the exact candidate, align final package metadata with `2.0.0`, finalize release notes and changelog, and only then create `v2.0.0` through the approved publication procedure. A document labeled v2.0.0 is not a published release. See the [version 2 checklist](../../Releases/v2/RELEASE-CHECKLIST.md).

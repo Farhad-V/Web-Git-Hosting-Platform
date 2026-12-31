@@ -1,28 +1,21 @@
-Copyright (c) 2026 Farhad Valizadegan. All rights reserved.
+MIT License
 
-This notice applies to the original code, documentation, diagrams and other
-original materials authored by Farhad Valizadegan in GitForge / Web Git Hosting
-Platform, except materials expressly identified as third-party or separately
-licensed.
+Copyright (c) 2026 Farhad Valizadegan
 
-No license or permission is granted to use, run, copy, modify, merge, publish,
-distribute, sublicense, sell, or create derivative works from these original
-materials without prior written permission from Farhad Valizadegan.
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
 
-To request permission, contact Farhad Valizadegan through the contact details
-on the repository owner's GitHub profile:
-https://github.com/Farhad-V
-Permission must be expressly granted in writing; a request alone is not consent.
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
 
-These restrictions are subject to rights required by applicable law and rights
-expressly granted under the applicable hosting platform's terms. Public access
-to this repository does not otherwise grant permission to reuse its contents.
-
-Third-party dependencies, framework or scaffold code, and other third-party
-materials retain their respective copyrights, licenses and required notices.
-This notice does not restrict rights granted by their copyright holders.
-It does not revoke permissions previously granted for earlier versions or copies
-under an applicable license.
-
-THE ORIGINAL MATERIALS ARE PROVIDED AS IS, WITHOUT WARRANTIES OF ANY KIND,
-EXPRESS OR IMPLIED, TO THE EXTENT PERMITTED BY APPLICABLE LAW.
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

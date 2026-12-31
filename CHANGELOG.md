@@ -6,6 +6,10 @@ The project follows Semantic Versioning.
 
 ## [Unreleased]
 
+### Licensing
+
+- Release Farhad Valizadegan's original project materials in current development under the MIT License and synchronize root package license metadata. Third-party terms and historical tagged snapshots are unchanged.
+
 ## [2.0.0] - 2026-10-11
 
 Version metadata: `2.0.0`. See [release notes](docs/Releases/v2/v2.0.0.md) and [validation checklist](docs/Releases/v2/RELEASE-CHECKLIST.md). The annotated Git tag and a published GitHub Release are separate publication steps.

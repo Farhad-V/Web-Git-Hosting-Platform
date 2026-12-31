@@ -42,4 +42,4 @@ V2.0.0 is tagged; [manual acceptance and recovery checks](docs/Releases/v2/RELEA
 
 ## License
 
-Copyright © 2026 Farhad Valizadegan. All rights reserved. Prior written permission is required for use, execution, copying, modification, redistribution or derivative works of original project materials. See [LICENSE](LICENSE) and [third-party notices](THIRD_PARTY_NOTICES.md) for scope and exclusions.
+Copyright © 2026 Farhad Valizadegan. Original project materials in this branch are released under the [MIT License](LICENSE). Third-party materials retain their own licenses; see [third-party notices](THIRD_PARTY_NOTICES.md). Historical tags retain their original files and applicable terms.
