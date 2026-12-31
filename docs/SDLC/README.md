@@ -15,6 +15,8 @@ The subject folders below contain the detailed lifecycle artifacts. This index p
 
 The [original lifecycle summary](LIFECYCLE.md) and [milestone tracker](../Project-Management/milestones.md) describe v1.0.0. For the current development scope, use [product scope](../Project-Definition/README.md#product-scope), [feature contracts](05-implementation/Features/repository-collaboration.md), and [delivery process](../Project-Management/DELIVERY.md).
 
+[Browse core phase deliverables](DELIVERABLES.md) for a concise evidence map.
+
 ## Traceability for new work
 
 Connect each change to a user requirement, design or API decision, implementation, validation evidence, and operational handoff. Record exact candidate commits where results are version-specific. Keep historical acceptance records intact and document new limitations separately.
