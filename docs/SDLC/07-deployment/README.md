@@ -2,6 +2,15 @@
 
 Prepare runtime configuration, migrations, workers, health, coordinated backups, recovery, and reproducible deployment checks.
 
+## Lifecycle roadmap — four workstreams
+
+- [Production Preparation](01-(PP)-Production-Preparation.md)
+- [Release Planning](02-(RP)-Release-Planning.md)
+- [Production Release](03-(PR)-Production-Release.md)
+- [Go-Live and Handover](04-(GLH)-Go-Live-and-Handover.md)
+
+The workstream summaries complement the detailed phase documents below; historical records and acceptance boundaries remain unchanged.
+
 ## Core deliverables
 
 - [Release readiness](Deliverables/01-Release/RELEASE-READINESS.md)
@@ -26,4 +35,4 @@ Phase documents retain their recorded version context. For new work, revisit the
 
 ## Deployment diagrams
 
-Each of the 12 phase documents includes a locally rendered SVG preview and an editable PlantUML source in `diagrams/`. The deployment plan includes a current-candidate supplement covering prerequisites, responsibilities, stop gates, acceptance evidence and Actions worker operations. Historical milestone approvals do not certify new candidates or an external production host.
+Each of the 12 detailed historical phase documents includes a locally rendered SVG preview and an editable PlantUML source in `diagrams/`. The deployment plan includes a current-candidate supplement covering prerequisites, responsibilities, stop gates, acceptance evidence and Actions worker operations. Historical milestone approvals do not certify new candidates or an external production host.

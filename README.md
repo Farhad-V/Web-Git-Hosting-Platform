@@ -4,7 +4,7 @@
 
 ![Technology skills: PHP 8.4, Laravel 12, PostgreSQL 18, REST API, Git Smart HTTP, React 19, TypeScript, Vite, PHPUnit, Vitest, GitHub Actions](docs/Showcase/images/technology-skills.svg)
 
-*Interactive prototype with sample data, not a live Git service.* [Explore the prototype and all screens](docs/Showcase/README.md) · [Design system](docs/Showcase/DESIGN.md)
+*Interactive prototype with sample data, not a live Git service.* [Open the live interactive prototype](https://farhad-v.github.io/Web-Git-Hosting-Platform/) · [All screens and verification](docs/Showcase/README.md) · [Design system](docs/Showcase/DESIGN.md)
 
 GitForge manages real Git repositories through a web interface and Smart HTTP. It uses an owner-centric repository permission model and does not require public hosting.
 
@@ -38,7 +38,7 @@ A modular Laravel monolith simplifies deployment and testing; React/TypeScript s
 
 Backend tests cover [Smart HTTP E2E](backend/tests/Feature/Git/GitSmartHttpWriteEndToEndTest.php), [authorization](backend/tests/Feature/Security/PrivateRepositoryConcealmentSecurityTest.php) and [repository workflows](backend/tests/Feature/Api/V1/RepositoryWorkflowTest.php). [Frontend CI](.github/workflows/frontend-ci.yml) runs Vitest, ESLint and build checks. [Backend CI](.github/workflows/backend-ci.yml) runs Laravel tests, migrations and dependency audit.
 
-The standalone prototype passed browser interaction and narrow-layout checks. [Test evidence and limitations](docs/Showcase/TRACEABILITY.md) · [CI runs](https://github.com/Farhad-V/Web-Git-Hosting-Platform/actions)
+The standalone prototype starts at simulated sign-in, includes multiple fictional accounts and public/owner workflows, and passed Chromium interaction and narrow-layout checks. [Test evidence and limitations](docs/Showcase/TRACEABILITY.md) · [CI runs](https://github.com/Farhad-V/Web-Git-Hosting-Platform/actions)
 
 V2.0.0 is tagged; [manual acceptance and recovery checks](docs/Releases/v2/RELEASE-CHECKLIST.md) remain outstanding. No public production deployment is certified.
 

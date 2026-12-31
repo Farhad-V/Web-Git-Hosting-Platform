@@ -2,6 +2,15 @@
 
 Manage versioning, dependency updates, security, incidents, and backup/recovery maintenance after delivery.
 
+## Lifecycle roadmap — four workstreams
+
+- [Monitoring and Reliability](01-(MR)-Monitoring-and-Reliability.md)
+- [Corrective and Preventive](02-(CP)-Corrective-and-Preventive.md)
+- [Support and Incidents](03-(SI)-Support-and-Incidents.md)
+- [Adaptive and Improvements](04-(AI)-Adaptive-and-Improvements.md)
+
+The workstream summaries complement the detailed phase documents below; historical records and acceptance boundaries remain unchanged.
+
 ## Core deliverables
 
 - [Maintenance plan](Deliverables/01-Operations/MAINTENANCE-PLAN.md)

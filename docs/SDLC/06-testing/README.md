@@ -2,6 +2,15 @@
 
 Verify intended behavior, permissions, Git workflows, failures, security, UI, and affected regressions with isolated data.
 
+## Lifecycle roadmap — four workstreams
+
+- [Planning and Integration](01-(PI)-Planning-and-Integration.md)
+- [System and Acceptance](02-(SA)-System-and-Acceptance.md)
+- [Performance and Security](03-(PS)-Performance-and-Security.md)
+- [User Experience](04-(UX)-User-Experience.md)
+
+The workstream summaries complement the detailed phase documents below; historical records and acceptance boundaries remain unchanged.
+
 ## Core deliverables
 
 - [STLC test plan](Deliverables/01-Planning/STLC-TEST-PLAN.md)
