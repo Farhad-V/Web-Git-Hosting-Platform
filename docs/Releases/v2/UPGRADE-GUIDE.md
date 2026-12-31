@@ -4,7 +4,7 @@
 
 ## Permission and historical versions
 
-Read [LICENSE](../../../LICENSE) and obtain prior written permission before using original materials covered by the new policy. Upstream licenses and earlier permissions remain applicable. Existing v1 tags stay unchanged; do not overwrite them or assume the new policy revokes previous grants.
+This guide describes the historical v2.0.0 snapshot, whose [tagged license](https://github.com/Farhad-V/Web-Git-Hosting-Platform/blob/v2.0.0/LICENSE) required prior written permission for original materials. Current development uses the [MIT License](../../../LICENSE) for original project materials. Upstream licenses and earlier permissions remain applicable; do not overwrite existing tags.
 
 ## Preparation
 

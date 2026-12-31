@@ -11,4 +11,4 @@ The annotated `v2.0.0` tag is the immutable version snapshot. GitHub Release-pag
 - [Versioning policy](../../SDLC/08-maintenance/02-versioning-policy.md)
 - [All releases](../README.md)
 
-The major boundary reflects the permission-only licensing policy for original project materials and accumulated development changes. Validate technical compatibility separately. Existing v1 tags remain unchanged.
+The historical v2.0.0 snapshot introduced a permission-only licensing boundary. The current development branch subsequently adopted the [MIT License](../../../LICENSE) for original project materials. For the immutable historical snapshot, see the [tagged license](https://github.com/Farhad-V/Web-Git-Hosting-Platform/blob/v2.0.0/LICENSE). Existing release tags remain unchanged. Validate technical compatibility separately.
