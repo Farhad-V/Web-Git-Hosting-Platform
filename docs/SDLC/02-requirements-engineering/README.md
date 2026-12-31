@@ -2,6 +2,12 @@
 
 Define actors, functional and non-functional requirements, authorization, acceptance criteria, and traceability.
 
+## Core deliverables
+
+- [Software requirements specification (SRS)](Deliverables/01-Specification/SRS.md)
+- [Requirements traceability matrix (RTM)](Deliverables/02-Traceability/RTM.md)
+- [Acceptance criteria](Deliverables/03-Acceptance/ACCEPTANCE-CRITERIA.md)
+
 ## Current requirements overview
 
 Start with the [focused requirement documents and diagrams](requirements-engineering-overview.md). They describe current scope and distinguish merged development from the historical v1.0.0 baseline.
