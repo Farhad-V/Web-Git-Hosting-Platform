@@ -2,6 +2,11 @@
 
 Prepare runtime configuration, migrations, workers, health, coordinated backups, recovery, and reproducible deployment checks.
 
+## Core deliverables
+
+- [Release readiness](Deliverables/01-Release/RELEASE-READINESS.md)
+- [Deployment runbook summary](Deliverables/02-Operations/DEPLOYMENT-RUNBOOK.md)
+
 ## Phase documents
 
 - [Deployment Plan](01-deployment-plan.md)

@@ -9,6 +9,7 @@ GitForge is the Web Git Hosting Platform: a Laravel API and React/TypeScript app
 | [Project-Definition](Project-Definition/README.md) | Product purpose, users, capabilities, and scope |
 | [Project-Management](Project-Management/README.md) | Delivery process, backlog, risks, and completion criteria |
 | [Releases](Releases/README.md) | Versioned release history and upgrade guidance |
+| [SDLC deliverables](SDLC/DELIVERABLES.md) | Compact phase outputs and evidence links |
 | [SDLC](SDLC/README.md) | Requirements through maintenance, with links to engineering evidence |
 | [Sprints](Sprints/README.md) | Documented delivery increments and verification records |
 

@@ -2,6 +2,11 @@
 
 Manage versioning, dependency updates, security, incidents, and backup/recovery maintenance after delivery.
 
+## Core deliverables
+
+- [Maintenance plan](Deliverables/01-Operations/MAINTENANCE-PLAN.md)
+- [Known limitations and follow-up](Deliverables/02-Risks/KNOWN-LIMITATIONS.md)
+
 ## Phase documents
 
 - [Maintenance Plan](01-maintenance-plan.md)

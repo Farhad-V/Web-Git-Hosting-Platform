@@ -2,6 +2,12 @@
 
 Define architecture, components, database, API, storage, UI, security, deployment, and recovery decisions.
 
+## Core deliverables
+
+- [Software design description (SDD)](Deliverables/01-Architecture/SDD.md)
+- [API and data design](Deliverables/02-Data/API-DATA-DESIGN.md)
+- [User interface and design system](Deliverables/03-UX/UI-DESIGN.md)
+
 ## Phase documents
 
 - [GitForge V1.0.0 System Design Plan](01-system-design-plan.md)

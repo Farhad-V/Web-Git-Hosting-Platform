@@ -2,6 +2,11 @@
 
 Verify intended behavior, permissions, Git workflows, failures, security, UI, and affected regressions with isolated data.
 
+## Core deliverables
+
+- [STLC test plan](Deliverables/01-Planning/STLC-TEST-PLAN.md)
+- [Test report and evidence boundaries](Deliverables/02-Results/TEST-REPORT.md)
+
 ## Phase documents
 
 - [Testing Plan](01-testing-plan.md)
