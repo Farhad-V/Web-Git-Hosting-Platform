@@ -2,6 +2,11 @@
 
 Implement reviewed requirements in focused slices and document feature behavior and implementation evidence.
 
+## Core deliverables
+
+- [Implementation summary](Deliverables/01-Implementation/IMPLEMENTATION-SUMMARY.md)
+- [Build and verification handoff](Deliverables/02-Verification/BUILD-AND-VERIFICATION.md)
+
 ## Phase documents
 
 - [GitForge V1.0.0 Implementation Plan](01-implementation-plan.md)
