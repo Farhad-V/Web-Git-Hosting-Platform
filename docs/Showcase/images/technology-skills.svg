@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="72" viewBox="0 0 780 72" role="img" aria-labelledby="title description">
+  <title id="title">GitForge technology skills and engineering tools</title>
+  <desc id="description">PHP 8.4, Laravel 12, PostgreSQL 18, REST API, Git Smart HTTP, React 19, TypeScript, Vite, PHPUnit, Vitest, GitHub Actions</desc>
+  <g font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="12" font-weight="600" text-anchor="middle" fill="#ffffff">
+    <rect x="2" y="2" width="152" height="30" rx="6" fill="#7040b1"/><text x="78" y="22">PHP 8.4</text>
+    <rect x="158" y="2" width="152" height="30" rx="6" fill="#7040b1"/><text x="234" y="22">Laravel 12</text>
+    <rect x="314" y="2" width="152" height="30" rx="6" fill="#056077"/><text x="390" y="22">PostgreSQL 18</text>
+    <rect x="470" y="2" width="152" height="30" rx="6" fill="#056077"/><text x="546" y="22">REST API</text>
+    <rect x="626" y="2" width="152" height="30" rx="6" fill="#855410"/><text x="702" y="22">Git Smart HTTP</text>
+    <rect x="2" y="38" width="126" height="30" rx="6" fill="#2455b6"/><text x="65" y="58">React 19</text>
+    <rect x="132" y="38" width="126" height="30" rx="6" fill="#2455b6"/><text x="195" y="58">TypeScript</text>
+    <rect x="262" y="38" width="126" height="30" rx="6" fill="#2455b6"/><text x="325" y="58">Vite</text>
+    <rect x="392" y="38" width="126" height="30" rx="6" fill="#065f47"/><text x="455" y="58">PHPUnit</text>
+    <rect x="522" y="38" width="126" height="30" rx="6" fill="#065f47"/><text x="585" y="58">Vitest</text>
+    <rect x="652" y="38" width="126" height="30" rx="6" fill="#465a76"/><text x="715" y="58">GitHub Actions</text>
+  </g>
+</svg>
