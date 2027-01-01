@@ -16,7 +16,7 @@ The reference is a single host with Nginx, PHP 8.4/PHP-FPM, Laravel 12, PostgreS
 
 ## Production topology
 
-![Production deployment topology](../diagrams/02-deployment-architecture.svg)
+[View Production deployment topology](../diagrams/02-deployment-architecture.svg) · [Canonical inline placement](../01-%28PP%29-Production-Preparation.md)
 
 [PlantUML source](../diagrams/02-deployment-architecture.puml) · [Full-size SVG](../diagrams/02-deployment-architecture.svg)
 

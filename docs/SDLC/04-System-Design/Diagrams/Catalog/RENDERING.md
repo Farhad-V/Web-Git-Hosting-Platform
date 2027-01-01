@@ -4,12 +4,12 @@ Diagram sources are `.puml` files alongside their subject documents. Their `.svg
 
 ## Tooling
 
-This conversion was rendered with **PlantUML 1.2026.8**, Java 25, and the bundled Windows Graphviz reported by PlantUML. Obtain the renderer from the [official release](https://github.com/plantuml/plantuml/releases/tag/v1.2026.8). Keep the jar outside the repository. Other platforms may need Graphviz for supported layout types.
+This conversion was rendered with **PlantUML 1.2026.10**, using the local Java runtime and Graphviz for supported diagram layouts. Obtain the renderer from the [official release](https://github.com/plantuml/plantuml/releases/tag/v1.2026.10). Keep the jar outside the repository. Other platforms may need Graphviz for supported layout types.
 
 ## Commands from the repository root
 
 ```powershell
-python scripts/docs/diagrams.py --render --jar C:/tools/plantuml-1.2026.8.jar
+python scripts/docs/diagrams.py --render --jar C:/tools/plantuml-1.2026.10.jar
 python scripts/docs/diagrams.py --verify
 ```
 
@@ -31,4 +31,4 @@ Historical diagram syntax was repaired for Markdown-escaped characters, HTML whi
 
 Markdown is stored as UTF-8. GitHub and local Markdown viewers choose the body font; document formatting should use headings, paragraphs, consecutive table rows, and fenced code rather than embedded font styles. Do not paste HTML whitespace entities or encoding-corrupted punctuation into code examples.
 
-UML diagrams use Arial with a 16-point base font, 20-point titles, 14-point annotations, and dark text on a white canvas. SALT wireframes use 1.25 scaling. SVG previews preserve vector text; open the SVG separately and zoom when a wide diagram becomes small inside the Markdown column. Regenerate the previews and catalog hashes after editing typography.
+Current UML diagrams use the coherent high-contrast dark theme (#0B1422 canvas, #7DD3FC connections, cyan titles, teal persistence, purple authorization, amber failure and recovery). Historical SALT wireframes use their original light control rendering and 1.25 scaling: tested dark/reverse settings produced unreadable labels or controls, so preserving the original wireframe contrast is intentional. SVG previews preserve vector text; open the SVG separately and zoom when a wide diagram becomes small inside the Markdown column. Regenerate the previews and catalog hashes after editing typography.

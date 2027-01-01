@@ -1,16 +1,16 @@
 @startuml
 title GitForge · UML component diagram
 caption Logical components in a single Laravel backend · dashed dependencies indicate required interfaces/components
-skinparam backgroundColor #0B1221
+skinparam backgroundColor #0B1422
 skinparam defaultFontName DejaVu Sans
 skinparam defaultFontColor #E6EDF7
 skinparam defaultFontSize 15
-skinparam titleFontColor #F1F5F9
+skinparam titleFontColor #67E8F9
 skinparam titleFontSize 24
 skinparam captionFontColor #A8B6CB
 skinparam captionFontSize 13
 skinparam shadowing false
-skinparam ArrowColor #8AA3C4
+skinparam ArrowColor #7DD3FC
 skinparam ArrowFontColor #C7D5E8
 skinparam ArrowFontSize 12
 skinparam componentStyle uml2

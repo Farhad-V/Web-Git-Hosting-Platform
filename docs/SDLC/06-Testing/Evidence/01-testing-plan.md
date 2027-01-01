@@ -1827,7 +1827,7 @@ Document the commands actually run, exit status and output relevant to the resul
 
 ### Identity and Git acceptance journeys
 
-![Identity and Git acceptance journeys](../Diagrams/01-testing-plan-journeys.svg)
+[View Identity and Git acceptance journeys](../Diagrams/01-testing-plan-journeys.svg) · [Canonical inline placement](../02-%28SA%29-System-and-Acceptance.md)
 
 [PlantUML source](../Diagrams/01-testing-plan-journeys.puml) · [Full-size SVG](../Diagrams/01-testing-plan-journeys.svg)
 
@@ -1858,7 +1858,7 @@ Required security, data integrity or authorization gaps block acceptance. Access
 
 ### Defect retest and regression workflow
 
-![Defect retest and regression workflow](../Diagrams/01-testing-plan-defects.svg)
+[View Defect retest and regression workflow](../Diagrams/01-testing-plan-defects.svg) · [Canonical inline placement](../../08-Maintenance-Evolution/02-%28CP%29-Corrective-and-Preventive.md)
 
 [PlantUML source](../Diagrams/01-testing-plan-defects.puml) · [Full-size SVG](../Diagrams/01-testing-plan-defects.svg)
 
@@ -1869,7 +1869,7 @@ A correction requires the original case to pass and affected regression checks t
 
 ### Automated workflow boundaries
 
-![Automated workflow boundaries](../Diagrams/01-testing-plan-ci.svg)
+[View Automated workflow boundaries](../Diagrams/01-testing-plan-ci.svg) · [Canonical inline placement](../01-%28PI%29-Planning-and-Integration.md)
 
 [PlantUML source](../Diagrams/01-testing-plan-ci.puml) · [Full-size SVG](../Diagrams/01-testing-plan-ci.svg)
 

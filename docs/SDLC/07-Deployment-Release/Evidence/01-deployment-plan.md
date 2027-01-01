@@ -109,7 +109,7 @@ Choose the deployment window, downtime allowance, backup retention, recovery tim
 
 ## Deployment gates
 
-![Deployment gates](../diagrams/01-deployment-plan.svg)
+[View Deployment gates](../diagrams/01-deployment-plan.svg) · [Canonical inline placement](../02-%28RP%29-Release-Planning.md)
 
 [PlantUML source](../diagrams/01-deployment-plan.puml) · [Full-size SVG](../diagrams/01-deployment-plan.svg)
 

@@ -1,39 +1,117 @@
 @startuml
-skinparam defaultFontName Arial
-skinparam defaultFontSize 16
-skinparam defaultFontColor #172033
-skinparam backgroundColor #FFFFFF
-skinparam titleFontSize 20
-skinparam ArrowFontSize 14
-skinparam noteFontSize 14
+skinparam backgroundColor #0B1422
+skinparam defaultFontName SansSerif
+skinparam defaultFontColor #E8F3FF
+skinparam defaultFontSize 14
+skinparam shadowing false
+skinparam ArrowColor #7DD3FC
+skinparam ArrowFontColor #DCEBFA
+skinparam lineColor #7DD3FC
+skinparam stereotypeFontColor #E8F3FF
+skinparam TitleFontColor #67E8F9
+skinparam CaptionFontColor #A5C3DF
+skinparam noteBackgroundColor #24384F
+skinparam noteBorderColor #FBBF24
+skinparam noteFontColor #F1F7FF
+skinparam packageBackgroundColor #122237
+skinparam packageBorderColor #60A5FA
+skinparam packageFontColor #93C5FD
+skinparam actorBorderColor #67E8F9
+skinparam actorFontColor #E7F5FF
+skinparam usecaseBackgroundColor #163C4A
+skinparam usecaseBorderColor #67E8F9
+skinparam usecaseFontColor #F3FAFF
+skinparam classBackgroundColor #18364F
+skinparam classBorderColor #60A5FA
+skinparam classFontColor #F1F7FF
+skinparam classAttributeFontColor #D9EAFE
+skinparam classStereotypeFontColor #93C5FD
+skinparam classFontStyle bold
+skinparam componentBackgroundColor #173E4A
+skinparam componentBorderColor #67E8F9
+skinparam componentFontColor #F2F9FF
+skinparam rectangleBackgroundColor #1A344D
+skinparam rectangleBorderColor #60A5FA
+skinparam rectangleFontColor #EAF6FF
+skinparam databaseBackgroundColor #40304D
+skinparam databaseBorderColor #C084FC
+skinparam databaseFontColor #F6EAFE
+skinparam nodeBackgroundColor #18364F
+skinparam nodeBorderColor #60A5FA
+skinparam nodeFontColor #EAF6FF
+skinparam artifactBackgroundColor #174A43
+skinparam artifactBorderColor #5EEAD4
+skinparam artifactFontColor #F0FDFA
+skinparam activityBackgroundColor #163C4A
+skinparam activityBorderColor #67E8F9
+skinparam activityFontColor #F0FAFF
+skinparam activityDiamondBackgroundColor #4B3651
+skinparam activityDiamondBorderColor #C084FC
+skinparam activityDiamondFontColor #FAF0FF
+skinparam activityStartColor #5EEAD4
+skinparam activityEndColor #5EEAD4
+skinparam stateBackgroundColor #1B3C52
+skinparam stateBorderColor #7DD3FC
+skinparam stateFontColor #EAF6FF
+skinparam stateStartColor #5EEAD4
+skinparam stateEndColor #5EEAD4
+skinparam sequenceParticipantBorderColor #7DD3FC
+skinparam sequenceParticipantBackgroundColor #163C4A
+skinparam sequenceParticipantFontColor #F3FAFF
+skinparam sequenceLifeLineBorderColor #5D85AA
+skinparam sequenceArrowColor #7DD3FC
+skinparam sequenceArrowFontColor #E8F3FF
+skinparam sequenceGroupBorderColor #A78BFA
+skinparam sequenceGroupHeaderFontColor #E9D5FF
+skinparam sequenceGroupBackgroundColor #20324B
+skinparam sequenceDividerBackgroundColor #24384F
+skinparam sequenceDividerFontColor #E8F3FF
+skinparam responseMessageBelowArrow true
+skinparam entityBackgroundColor #18364F
+skinparam entityBorderColor #60A5FA
+skinparam entityFontColor #EAF6FF
+skinparam interfaceBackgroundColor #174A43
+skinparam interfaceBorderColor #5EEAD4
+skinparam interfaceFontColor #E8F3FF
+skinparam legendBackgroundColor #20324B
+skinparam legendBorderColor #A78BFA
+skinparam legendFontColor #F1F7FF
+skinparam folderBackgroundColor #51402C
+skinparam folderBorderColor #FBBF24
+skinparam folderFontColor #F1F7FF
+skinparam cloudBackgroundColor #40345C
+skinparam cloudBorderColor #A78BFA
+skinparam cloudFontColor #E8F3FF
+skinparam usecaseFontColor #F3FAFF
+
 title GitForge - UI Information Architecture
 rectangle "GitForge" {
-   rectangle "Home" as Home
+   rectangle "Home" as Home #1D4060
    rectangle "Authentication" {
-     rectangle "Register" as Register
-     rectangle "Login" as Login
+     rectangle "Register" as Register #1D4060
+     rectangle "Login" as Login #1D4060
    }
    rectangle "Dashboard" {
-     rectangle "My Repositories" as MyRepos
-     rectangle "Create Repository" as CreateRepo
+     rectangle "My Repositories" as MyRepos #1D4060
+     rectangle "Create Repository" as CreateRepo #174A43
    }
    rectangle "Repository" {
-     rectangle "Repository Overview" as RepoOverview
-     rectangle "Branches" as Branches
-     rectangle "Commits" as Commits
-     rectangle "Commit Details" as CommitDetails
-     rectangle "Tree Browser" as Tree
-     rectangle "File / Blob View" as Blob
-     rectangle "Repository Settings" as RepoSettings
+     rectangle "Repository Overview" as RepoOverview #174A43
+     rectangle "Branches" as Branches #1D4060
+     rectangle "Commits" as Commits #174A43
+     rectangle "Commit Details" as CommitDetails #174A43
+     rectangle "Tree Browser" as Tree #1D4060
+     rectangle "File / Blob View" as Blob #1D4060
+     rectangle "Repository Settings" as RepoSettings #174A43
    }
    rectangle "User Settings" {
-     rectangle "Personal Access Tokens" as Tokens
-     rectangle "Create Token" as CreateToken
+     rectangle "Personal Access Tokens" as Tokens #40345C
+     rectangle "Create Token" as CreateToken #40345C
    }
    rectangle "System States" {
-     rectangle "Not Found" as NotFound
-     rectangle "Access Denied / Concealed" as Denied
-     rectangle "Operational Error" as Error
+     rectangle "Not Found" as NotFound #1D4060
+     rectangle "Access Denied / Concealed" as Denied #51402C
+     rectangle "Operational Error" as Error #51402C
    }
 }
 Home --> Login

@@ -1,11 +1,89 @@
 @startuml
-skinparam defaultFontName Arial
-skinparam defaultFontSize 16
-skinparam defaultFontColor #172033
-skinparam backgroundColor #FFFFFF
-skinparam titleFontSize 20
-skinparam ArrowFontSize 14
-skinparam noteFontSize 14
+skinparam backgroundColor #0B1422
+skinparam defaultFontName SansSerif
+skinparam defaultFontColor #E8F3FF
+skinparam defaultFontSize 14
+skinparam shadowing false
+skinparam ArrowColor #7DD3FC
+skinparam ArrowFontColor #DCEBFA
+skinparam lineColor #7DD3FC
+skinparam stereotypeFontColor #E8F3FF
+skinparam TitleFontColor #67E8F9
+skinparam CaptionFontColor #A5C3DF
+skinparam noteBackgroundColor #24384F
+skinparam noteBorderColor #FBBF24
+skinparam noteFontColor #F1F7FF
+skinparam packageBackgroundColor #122237
+skinparam packageBorderColor #60A5FA
+skinparam packageFontColor #93C5FD
+skinparam actorBorderColor #67E8F9
+skinparam actorFontColor #E7F5FF
+skinparam usecaseBackgroundColor #163C4A
+skinparam usecaseBorderColor #67E8F9
+skinparam usecaseFontColor #F3FAFF
+skinparam classBackgroundColor #18364F
+skinparam classBorderColor #60A5FA
+skinparam classFontColor #F1F7FF
+skinparam classAttributeFontColor #D9EAFE
+skinparam classStereotypeFontColor #93C5FD
+skinparam classFontStyle bold
+skinparam componentBackgroundColor #173E4A
+skinparam componentBorderColor #67E8F9
+skinparam componentFontColor #F2F9FF
+skinparam rectangleBackgroundColor #1A344D
+skinparam rectangleBorderColor #60A5FA
+skinparam rectangleFontColor #EAF6FF
+skinparam databaseBackgroundColor #40304D
+skinparam databaseBorderColor #C084FC
+skinparam databaseFontColor #F6EAFE
+skinparam nodeBackgroundColor #18364F
+skinparam nodeBorderColor #60A5FA
+skinparam nodeFontColor #EAF6FF
+skinparam artifactBackgroundColor #174A43
+skinparam artifactBorderColor #5EEAD4
+skinparam artifactFontColor #F0FDFA
+skinparam activityBackgroundColor #163C4A
+skinparam activityBorderColor #67E8F9
+skinparam activityFontColor #F0FAFF
+skinparam activityDiamondBackgroundColor #4B3651
+skinparam activityDiamondBorderColor #C084FC
+skinparam activityDiamondFontColor #FAF0FF
+skinparam activityStartColor #5EEAD4
+skinparam activityEndColor #5EEAD4
+skinparam stateBackgroundColor #1B3C52
+skinparam stateBorderColor #7DD3FC
+skinparam stateFontColor #EAF6FF
+skinparam stateStartColor #5EEAD4
+skinparam stateEndColor #5EEAD4
+skinparam sequenceParticipantBorderColor #7DD3FC
+skinparam sequenceParticipantBackgroundColor #163C4A
+skinparam sequenceParticipantFontColor #F3FAFF
+skinparam sequenceLifeLineBorderColor #5D85AA
+skinparam sequenceArrowColor #7DD3FC
+skinparam sequenceArrowFontColor #E8F3FF
+skinparam sequenceGroupBorderColor #A78BFA
+skinparam sequenceGroupHeaderFontColor #E9D5FF
+skinparam sequenceGroupBackgroundColor #20324B
+skinparam sequenceDividerBackgroundColor #24384F
+skinparam sequenceDividerFontColor #E8F3FF
+skinparam responseMessageBelowArrow true
+skinparam entityBackgroundColor #18364F
+skinparam entityBorderColor #60A5FA
+skinparam entityFontColor #EAF6FF
+skinparam interfaceBackgroundColor #174A43
+skinparam interfaceBorderColor #5EEAD4
+skinparam interfaceFontColor #E8F3FF
+skinparam legendBackgroundColor #20324B
+skinparam legendBorderColor #A78BFA
+skinparam legendFontColor #F1F7FF
+skinparam folderBackgroundColor #51402C
+skinparam folderBorderColor #FBBF24
+skinparam folderFontColor #F1F7FF
+skinparam cloudBackgroundColor #40345C
+skinparam cloudBorderColor #A78BFA
+skinparam cloudFontColor #E8F3FF
+skinparam usecaseFontColor #F3FAFF
+
 title GitForge V1.0.0 - Primary Use Case Model
 left to right direction
 actor Visitor
@@ -15,31 +93,31 @@ actor "Git Client" as GitClient
 actor "System Operator" as Operator
 User <|-- Owner
 rectangle "GitForge V1.0.0" {
-    usecase "UC-001\nRegister User Account" as UC001
-    usecase "UC-002\nAuthenticate User" as UC002
-    usecase "UC-003\nLogout" as UC003
-    usecase "UC-004\nCreate Repository" as UC004
-    usecase "UC-005\nList Owned Repositories" as UC005
-    usecase "UC-006\nView Repository" as UC006
-    usecase "UC-007\nChange Repository Visibility" as UC007
-    usecase "UC-008\nDelete Repository" as UC008
-    usecase "UC-009\nBrowse Repository" as UC009
-    usecase "UC-010\nList Branches" as UC010
-    usecase "UC-011\nView Commit History" as UC011
-    usecase "UC-012\nView Commit Details" as UC012
-    usecase "UC-013\nBrowse Repository Tree" as UC013
-    usecase "UC-014\nView File Content" as UC014
-    usecase "UC-015\nDiscover Git Read Service" as UC015
-    usecase "UC-016\nClone Repository" as UC016
-    usecase "UC-017\nFetch Repository" as UC017
-    usecase "UC-018\nDiscover Git Write Service" as UC018
-    usecase "UC-019\nPush Repository Changes" as UC019
-    usecase "UC-020\nCreate Personal Access Token" as UC020
-    usecase "UC-021\nAuthenticate Git Request\nwith Personal Access Token" as UC021
-    usecase "UC-022\nRevoke Personal Access Token" as UC022
-    usecase "UC-023\nAuthorize Repository Read" as UC023
-    usecase "UC-024\nAuthorize Repository Write" as UC024
-    usecase "UC-025\nDiagnose Repository\nOperation Failure" as UC025
+    usecase "UC-001\nRegister User Account" as UC001 #1D4060
+    usecase "UC-002\nAuthenticate User" as UC002 #1D4060
+    usecase "UC-003\nLogout" as UC003 #1D4060
+    usecase "UC-004\nCreate Repository" as UC004 #174A43
+    usecase "UC-005\nList Owned Repositories" as UC005 #1D4060
+    usecase "UC-006\nView Repository" as UC006 #174A43
+    usecase "UC-007\nChange Repository Visibility" as UC007 #174A43
+    usecase "UC-008\nDelete Repository" as UC008 #174A43
+    usecase "UC-009\nBrowse Repository" as UC009 #174A43
+    usecase "UC-010\nList Branches" as UC010 #1D4060
+    usecase "UC-011\nView Commit History" as UC011 #174A43
+    usecase "UC-012\nView Commit Details" as UC012 #174A43
+    usecase "UC-013\nBrowse Repository Tree" as UC013 #174A43
+    usecase "UC-014\nView File Content" as UC014 #1D4060
+    usecase "UC-015\nDiscover Git Read Service" as UC015 #1D4060
+    usecase "UC-016\nClone Repository" as UC016 #174A43
+    usecase "UC-017\nFetch Repository" as UC017 #174A43
+    usecase "UC-018\nDiscover Git Write Service" as UC018 #174A43
+    usecase "UC-019\nPush Repository Changes" as UC019 #174A43
+    usecase "UC-020\nCreate Personal Access Token" as UC020 #40345C
+    usecase "UC-021\nAuthenticate Git Request\nwith Personal Access Token" as UC021 #40345C
+    usecase "UC-022\nRevoke Personal Access Token" as UC022 #40345C
+    usecase "UC-023\nAuthorize Repository Read" as UC023 #174A43
+    usecase "UC-024\nAuthorize Repository Write" as UC024 #174A43
+    usecase "UC-025\nDiagnose Repository\nOperation Failure" as UC025 #51402C
 }
 Visitor --> UC001
 Visitor --> UC002

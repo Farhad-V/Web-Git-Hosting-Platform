@@ -34,7 +34,7 @@ Do not declare deployment successful after a failed build, dependency install, m
 
 ## Release execution sequence
 
-![Release execution sequence](../diagrams/04-deployment-runbook.svg)
+[View Release execution sequence](../diagrams/04-deployment-runbook.svg) · [Canonical inline placement](../03-%28PR%29-Production-Release.md)
 
 [PlantUML source](../diagrams/04-deployment-runbook.puml) · [Full-size SVG](../diagrams/04-deployment-runbook.svg)
 

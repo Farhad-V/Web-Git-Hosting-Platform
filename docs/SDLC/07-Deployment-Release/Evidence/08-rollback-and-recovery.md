@@ -33,7 +33,7 @@ Database rollback is not assumed to be safe automatically. Each migration requir
 
 ## Rollback decision
 
-![Rollback decision](../diagrams/08-rollback-and-recovery.svg)
+[View Rollback decision](../diagrams/08-rollback-and-recovery.svg) · [Canonical inline placement](../03-%28PR%29-Production-Release.md)
 
 [PlantUML source](../diagrams/08-rollback-and-recovery.puml) · [Full-size SVG](../diagrams/08-rollback-and-recovery.svg)
 

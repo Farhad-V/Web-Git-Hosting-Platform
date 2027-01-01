@@ -9,7 +9,7 @@ This roadmap orders potential work by dependency and evidence. It assigns no una
 | Reliability improvements | Worker startup, fresh visual QA, bundle optimization, platform coverage | Each scoped backlog item's acceptance evidence is recorded |
 | Future expansion | Team permissions, forks, protected branches, runners, SSH | Separate requirements, architecture, and authorized delivery plan |
 
-![product roadmap](../../Diagrams/Project-Management/product-roadmap.svg)
+[View product roadmap](../../Diagrams/Project-Management/product-roadmap.svg) · [Canonical inline placement](../../../03-System-Analysis/01-%28FS%29-Feasibility-Study.md)
 
 [PlantUML source](../../Diagrams/Project-Management/product-roadmap.puml)
 

@@ -31,7 +31,7 @@ Deployment Validation run `32659338381` passed on a clean GitHub-hosted runner, 
 
 ## Liveness and readiness verification
 
-![Liveness and readiness verification](../diagrams/09-observability-and-health.svg)
+[View Liveness and readiness verification](../diagrams/09-observability-and-health.svg) · [Canonical inline placement](../../08-Maintenance-Evolution/01-%28MR%29-Monitoring-and-Reliability.md)
 
 [PlantUML source](../diagrams/09-observability-and-health.puml) · [Full-size SVG](../diagrams/09-observability-and-health.svg)
 

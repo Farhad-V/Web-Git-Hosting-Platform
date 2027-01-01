@@ -737,7 +737,7 @@ through the Git Process Execution component.
 
 ## 30. Creation Flow
 
-![GitForge - Repository Storage Creation Flow](../Diagrams/08-repository-storage-design.svg)
+[View GitForge - Repository Storage Creation Flow](../Diagrams/08-repository-storage-design.svg) · [Canonical inline placement](../02-%28LLD%29-Low-Level-Design.md)
 
 [PlantUML source](../Diagrams/08-repository-storage-design.puml)
 

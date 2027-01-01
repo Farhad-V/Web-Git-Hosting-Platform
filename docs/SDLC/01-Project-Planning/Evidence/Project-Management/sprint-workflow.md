@@ -10,7 +10,7 @@ Use this process for future planned sprints or bounded delivery increments. Hist
 6. Record completion, incomplete work, operational handoff, and exact verification commits.
 7. Carry unfinished items back to the backlog with their actual state.
 
-![sprint workflow](../../Diagrams/Project-Management/sprint-workflow.svg)
+[View sprint workflow](../../Diagrams/Project-Management/sprint-workflow.svg) · [Canonical inline placement](../../../02-Requirements-Engineering/06-%28PB%29-Product-Backlog.md)
 
 [PlantUML source](../../Diagrams/Project-Management/sprint-workflow.puml)
 

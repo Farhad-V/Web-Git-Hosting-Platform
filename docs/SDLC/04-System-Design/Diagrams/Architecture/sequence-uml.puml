@@ -1,25 +1,25 @@
 @startuml
 title GitForge · UML sequence diagram
 caption Smart HTTP discovery and stateless RPC · public read or authenticated owner write
-skinparam backgroundColor #0B1221
+skinparam backgroundColor #0B1422
 skinparam defaultFontName DejaVu Sans
 skinparam defaultFontColor #E6EDF7
 skinparam defaultFontSize 14
-skinparam titleFontColor #F1F5F9
+skinparam titleFontColor #67E8F9
 skinparam titleFontSize 24
 skinparam captionFontColor #A8B6CB
 skinparam captionFontSize 13
 skinparam shadowing false
 skinparam roundcorner 8
-skinparam ArrowColor #A0BDE3
+skinparam ArrowColor #7DD3FC
 skinparam ArrowFontColor #DCEAFF
 skinparam sequence {
  ParticipantBackgroundColor #173246
  ParticipantBorderColor #6BC7E7
- ParticipantFontColor #F1F5F9
+ ParticipantFontColor #E8F3FF
  ActorBackgroundColor #123247
  ActorBorderColor #6BC7E7
- ActorFontColor #F1F5F9
+ ActorFontColor #E8F3FF
  LifeLineBorderColor #577795
  LifeLineBackgroundColor #243650
  GroupBackgroundColor #1B2C46
