@@ -8,7 +8,7 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-MANIFEST = ROOT / 'docs/diagrams/manifest.json'
+MANIFEST = ROOT / 'docs/SDLC/04-System-Design/Diagrams/Catalog/manifest.json'
 
 def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()

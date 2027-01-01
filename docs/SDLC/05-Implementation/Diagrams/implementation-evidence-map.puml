@@ -1,0 +1,29 @@
+@startuml
+title GitForge implementation evidence map
+skinparam backgroundColor #111827
+skinparam defaultFontColor #F1F5F9
+skinparam ArrowColor #93C5FD
+skinparam component {
+ BackgroundColor #1E293B
+ BorderColor #60A5FA
+ FontColor #F1F5F9
+}
+skinparam database {
+ BackgroundColor #172554
+ BorderColor #60A5FA
+ FontColor #F1F5F9
+}
+component "React / TypeScript\nBrowser routes and typed services" as ui
+component "Laravel API\nRequests, controllers, policies" as api
+database "PostgreSQL\nMetadata and credentials" as sql
+component "Native Git\nManaged bare repositories" as git
+component "Actions worker\nBuilt-in repository checks" as worker
+component "Verification\nPHPUnit · Vitest · CI" as test
+ui --> api : versioned API
+api --> sql : metadata authority
+api --> git : structured process / Smart HTTP
+worker --> git : built-in checks
+api --> worker : queued run
+test ..> ui : frontend checks
+test ..> api : backend / security checks
+@enduml
