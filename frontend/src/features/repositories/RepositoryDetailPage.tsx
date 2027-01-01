@@ -301,8 +301,8 @@ export function RepositoryDetailPage() {
         </section>
 
         <RepositoryWorkspace repository={repository} isOwner={isOwner} canContribute={isAuthenticated} onUpdated={handleRepositoryUpdated}>
-        <div className="grid gap-6 pb-8 lg:grid-cols-[minmax(0,1fr)_20rem]">
-          <section className="rounded-xl border border-[var(--border)] glass-panel">
+        <div className="grid min-w-0 grid-cols-1 gap-6 pb-8 lg:grid-cols-[minmax(0,1fr)_20rem]">
+          <section className="min-w-0 rounded-xl border border-[var(--border)] glass-panel">
             <header className="flex items-center gap-3 border-b border-[var(--border)] px-6 py-5">
               <span className="grid size-9 place-items-center rounded-lg bg-blue-500/10 text-[var(--accent)]">
                 <Terminal
@@ -332,7 +332,7 @@ export function RepositoryDetailPage() {
 
               <div className="flex flex-col gap-2 sm:flex-row">
                 <input
-                  className="h-11 min-w-0 flex-1 rounded-lg border border-[var(--border)] bg-[var(--inset)] px-3 font-mono text-sm text-[var(--text)] outline-none"
+                  className="h-11 min-h-11 min-w-0 w-full flex-1 rounded-lg border border-[var(--border)] bg-[var(--inset)] px-3 font-mono text-sm text-[var(--text)] outline-none"
                   id="repository-clone-url"
                   readOnly
                   type="text"
@@ -376,7 +376,7 @@ export function RepositoryDetailPage() {
             </div>
           </section>
 
-          <aside className="rounded-xl border border-[var(--border)] glass-panel p-5">
+          <aside className="min-w-0 rounded-xl border border-[var(--border)] glass-panel p-5">
             <h2 className="font-semibold text-[var(--text)]">
               Repository information
             </h2>
@@ -387,7 +387,7 @@ export function RepositoryDetailPage() {
                   Name
                 </dt>
 
-                <dd className="mt-1 font-medium text-[var(--text)]">
+                <dd className="mt-1 break-words font-medium text-[var(--text)]">
                   {
                     repository.name
                   }
@@ -399,7 +399,7 @@ export function RepositoryDetailPage() {
                   Namespace
                 </dt>
 
-                <dd className="mt-1 font-medium text-[var(--text)]">
+                <dd className="mt-1 break-words font-medium text-[var(--text)]">
                   @
                   {
                     repository.owner.username
@@ -424,7 +424,7 @@ export function RepositoryDetailPage() {
                   Storage
                 </dt>
 
-                <dd className="mt-1 font-medium text-[var(--text)]">
+                <dd className="mt-1 break-words font-medium text-[var(--text)]">
                   Managed bare Git repository
                 </dd>
               </div>

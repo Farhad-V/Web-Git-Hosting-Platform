@@ -186,3 +186,7 @@ Formal M6 evidence is maintained in `docs/SDLC/07-Deployment-Release/`.
 ### Privacy-aware ingress diagnostics
 
 The sample Nginx access log deliberately excludes raw URL paths, query strings, request headers and referrers. Upstream error logs use critical severity; restrict their access and retention because infrastructure failures can still include request details. Laravel request logs retain correlation IDs, named route templates, status and exception class rather than user-supplied names, Git arguments, SQL bindings or exception payloads. Keep production debug disabled; do not enable verbose proxy or SQL logging on private repository traffic.
+
+### Actions history retention
+
+Set `GIT_ACTIONS_RETENTION_DAYS` (default 30; allowed 1–3650 days). First inspect `php artisan gitforge:prune-action-runs`; this never deletes. When the operator approves, run `php artisan gitforge:prune-action-runs --apply`, using the application's service account and configured database. Only terminal success, failure and cancelled runs with a finished timestamp older than the cutoff are deleted; queued, in-progress, unfinished and recent records remain. Repeat execution is idempotent. It is not exposed as an HTTP endpoint and no scheduler is installed automatically. Review required evidence/export and backup before applying. PostgreSQL may not immediately shrink its physical files.

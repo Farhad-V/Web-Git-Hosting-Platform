@@ -54,5 +54,22 @@ jobs:
       - name: Build production bundle
         run: npm run build
 
+      - name: Enforce JavaScript chunk budget
+        run: node scripts/check-bundle.mjs
+
       - name: Audit production dependencies
         run: npm audit --omit=dev --audit-level=high
+  supervisor-tests:
+    name: Supervisor lifecycle on ${{ matrix.os }}
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "24"
+      - name: Test worker ownership and cleanup
+        run: node --test backend/scripts/dev-supervisor.test.mjs

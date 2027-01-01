@@ -222,6 +222,7 @@ export function RepositorySettingsForm({
           <p id="repository-name-error" className="mt-1 text-sm text-[var(--red)]">{errors.name?.message}</p>
         </div>
         <fieldset
+          className="min-w-0"
           disabled={
             updateMutation.isPending
           }
@@ -230,7 +231,7 @@ export function RepositorySettingsForm({
             Visibility
           </legend>
 
-          <div className="grid gap-3 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <label className="cursor-pointer">
               <input
                 className="peer sr-only"

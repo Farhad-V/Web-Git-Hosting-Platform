@@ -468,7 +468,7 @@ function RepositoryTags({ repository }: { repository: Repository }) {
           <p className="mt-2 text-sm text-[var(--muted)]">
             Create a tag in your local clone and push it to GitForge.
           </p>
-          <pre className="mt-4 overflow-x-auto rounded-lg bg-[var(--inset)] p-4 text-xs">
+          <pre tabIndex={0} role="region" aria-label="Tag creation commands" className="mt-4 overflow-x-auto rounded-lg bg-[var(--inset)] p-4 text-xs">
             git tag -a v1.0.0 -m "First release"{'\n'}git push gitforge v1.0.0
           </pre>
           <p className="mt-3 break-all text-xs text-[var(--muted)]">

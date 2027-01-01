@@ -53,7 +53,6 @@ export function RecentCommits({
         {hasLoaded &&
           commits.map((commit) => (
             <button
-              aria-label={`View commit ${shortHash(commit.hash)}`}
               className="block w-full border-b border-[var(--border)] px-5 py-4 text-left transition last:border-b-0 hover:bg-[var(--subtle)]"
               key={commit.hash}
               onClick={() => onOpenCommit(commit.hash)}

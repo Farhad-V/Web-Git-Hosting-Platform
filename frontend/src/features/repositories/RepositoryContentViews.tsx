@@ -176,7 +176,7 @@ export function FileViewer({
         <ErrorState error={error} fallback="The repository file could not be loaded." />
       )}
       {!isPending && !isError && (
-        <pre className="max-h-[38rem] overflow-auto bg-[var(--inset)] p-5 text-sm leading-6 text-[var(--text)]">
+        <pre tabIndex={0} role="region" aria-label="File content" className="max-h-[38rem] overflow-auto bg-[var(--inset)] p-5 text-sm leading-6 text-[var(--text)]">
           <code>{children}</code>
         </pre>
       )}

@@ -1,0 +1,398 @@
+[
+  {
+    "width": 1280,
+    "name": "register",
+    "dark": false,
+    "violations": []
+  },
+  {
+    "width": 1280,
+    "name": "register",
+    "dark": true,
+    "violations": []
+  },
+  {
+    "width": 1280,
+    "name": "login",
+    "dark": false,
+    "violations": []
+  },
+  {
+    "width": 1280,
+    "name": "login",
+    "dark": true,
+    "violations": []
+  },
+  {
+    "width": 1280,
+    "name": "dashboard",
+    "dark": false,
+    "violations": []
+  },
+  {
+    "width": 1280,
+    "name": "dashboard",
+    "dark": true,
+    "violations": []
+  },
+  {
+    "width": 1280,
+    "name": "repository",
+    "dark": false,
+    "violations": []
+  },
+  {
+    "width": 1280,
+    "name": "repository",
+    "dark": true,
+    "violations": []
+  },
+  {
+    "width": 1280,
+    "name": "branches",
+    "dark": false,
+    "violations": []
+  },
+  {
+    "width": 1280,
+    "name": "branches",
+    "dark": true,
+    "violations": []
+  },
+  {
+    "width": 1280,
+    "name": "pulls",
+    "dark": false,
+    "violations": []
+  },
+  {
+    "width": 1280,
+    "name": "pulls",
+    "dark": true,
+    "violations": []
+  },
+  {
+    "width": 1280,
+    "name": "actions",
+    "dark": false,
+    "violations": []
+  },
+  {
+    "width": 1280,
+    "name": "actions",
+    "dark": true,
+    "violations": []
+  },
+  {
+    "width": 1280,
+    "name": "commits",
+    "dark": false,
+    "violations": []
+  },
+  {
+    "width": 1280,
+    "name": "commits",
+    "dark": true,
+    "violations": []
+  },
+  {
+    "width": 1280,
+    "name": "tags",
+    "dark": false,
+    "violations": []
+  },
+  {
+    "width": 1280,
+    "name": "tags",
+    "dark": true,
+    "violations": []
+  },
+  {
+    "width": 1280,
+    "name": "settings",
+    "dark": false,
+    "violations": []
+  },
+  {
+    "width": 1280,
+    "name": "settings",
+    "dark": true,
+    "violations": []
+  },
+  {
+    "width": 1280,
+    "name": "tokens",
+    "dark": false,
+    "violations": []
+  },
+  {
+    "width": 1280,
+    "name": "tokens",
+    "dark": true,
+    "violations": []
+  },
+  {
+    "width": 390,
+    "name": "register",
+    "dark": false,
+    "violations": []
+  },
+  {
+    "width": 390,
+    "name": "register",
+    "dark": true,
+    "violations": []
+  },
+  {
+    "width": 390,
+    "name": "login",
+    "dark": false,
+    "violations": []
+  },
+  {
+    "width": 390,
+    "name": "login",
+    "dark": true,
+    "violations": []
+  },
+  {
+    "width": 390,
+    "name": "dashboard",
+    "dark": false,
+    "violations": []
+  },
+  {
+    "width": 390,
+    "name": "dashboard",
+    "dark": true,
+    "violations": []
+  },
+  {
+    "width": 390,
+    "name": "repository",
+    "dark": false,
+    "violations": []
+  },
+  {
+    "width": 390,
+    "name": "repository",
+    "dark": true,
+    "violations": []
+  },
+  {
+    "width": 390,
+    "name": "branches",
+    "dark": false,
+    "violations": []
+  },
+  {
+    "width": 390,
+    "name": "branches",
+    "dark": true,
+    "violations": []
+  },
+  {
+    "width": 390,
+    "name": "pulls",
+    "dark": false,
+    "violations": []
+  },
+  {
+    "width": 390,
+    "name": "pulls",
+    "dark": true,
+    "violations": []
+  },
+  {
+    "width": 390,
+    "name": "actions",
+    "dark": false,
+    "violations": []
+  },
+  {
+    "width": 390,
+    "name": "actions",
+    "dark": true,
+    "violations": []
+  },
+  {
+    "width": 390,
+    "name": "commits",
+    "dark": false,
+    "violations": []
+  },
+  {
+    "width": 390,
+    "name": "commits",
+    "dark": true,
+    "violations": []
+  },
+  {
+    "width": 390,
+    "name": "tags",
+    "dark": false,
+    "violations": []
+  },
+  {
+    "width": 390,
+    "name": "tags",
+    "dark": true,
+    "violations": []
+  },
+  {
+    "width": 390,
+    "name": "settings",
+    "dark": false,
+    "violations": []
+  },
+  {
+    "width": 390,
+    "name": "settings",
+    "dark": true,
+    "violations": []
+  },
+  {
+    "width": 390,
+    "name": "tokens",
+    "dark": false,
+    "violations": []
+  },
+  {
+    "width": 390,
+    "name": "tokens",
+    "dark": true,
+    "violations": []
+  },
+  {
+    "width": 320,
+    "name": "register",
+    "dark": false,
+    "violations": []
+  },
+  {
+    "width": 320,
+    "name": "register",
+    "dark": true,
+    "violations": []
+  },
+  {
+    "width": 320,
+    "name": "login",
+    "dark": false,
+    "violations": []
+  },
+  {
+    "width": 320,
+    "name": "login",
+    "dark": true,
+    "violations": []
+  },
+  {
+    "width": 320,
+    "name": "dashboard",
+    "dark": false,
+    "violations": []
+  },
+  {
+    "width": 320,
+    "name": "dashboard",
+    "dark": true,
+    "violations": []
+  },
+  {
+    "width": 320,
+    "name": "repository",
+    "dark": false,
+    "violations": []
+  },
+  {
+    "width": 320,
+    "name": "repository",
+    "dark": true,
+    "violations": []
+  },
+  {
+    "width": 320,
+    "name": "branches",
+    "dark": false,
+    "violations": []
+  },
+  {
+    "width": 320,
+    "name": "branches",
+    "dark": true,
+    "violations": []
+  },
+  {
+    "width": 320,
+    "name": "pulls",
+    "dark": false,
+    "violations": []
+  },
+  {
+    "width": 320,
+    "name": "pulls",
+    "dark": true,
+    "violations": []
+  },
+  {
+    "width": 320,
+    "name": "actions",
+    "dark": false,
+    "violations": []
+  },
+  {
+    "width": 320,
+    "name": "actions",
+    "dark": true,
+    "violations": []
+  },
+  {
+    "width": 320,
+    "name": "commits",
+    "dark": false,
+    "violations": []
+  },
+  {
+    "width": 320,
+    "name": "commits",
+    "dark": true,
+    "violations": []
+  },
+  {
+    "width": 320,
+    "name": "tags",
+    "dark": false,
+    "violations": []
+  },
+  {
+    "width": 320,
+    "name": "tags",
+    "dark": true,
+    "violations": []
+  },
+  {
+    "width": 320,
+    "name": "settings",
+    "dark": false,
+    "violations": []
+  },
+  {
+    "width": 320,
+    "name": "settings",
+    "dark": true,
+    "violations": []
+  },
+  {
+    "width": 320,
+    "name": "tokens",
+    "dark": false,
+    "violations": []
+  },
+  {
+    "width": 320,
+    "name": "tokens",
+    "dark": true,
+    "violations": []
+  }
+]

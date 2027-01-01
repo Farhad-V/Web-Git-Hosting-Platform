@@ -139,3 +139,7 @@ The web repository page provides Code, Commits, Tags, and owner-only Settings na
 ## Repository collaboration
 
 Branches, pull requests, discussions, merge comparisons, and built-in Actions checks are available in the repository navigation. See [Repository collaboration](../docs/SDLC/05-Implementation/Evidence/Features/repository-collaboration.md) for permissions, API contracts, migrations, and Actions worker setup.
+
+### Supervised local stack
+
+After Composer/NPM dependencies and database migrations are ready, run `composer dev` from the backend. The foreground launcher binds the API and frontend to loopback, starts the dedicated Actions worker, and stops its own processes on interruption or unexpected exit. No OS service is installed. See the collaboration guide above for worker-only mode and lock recovery.

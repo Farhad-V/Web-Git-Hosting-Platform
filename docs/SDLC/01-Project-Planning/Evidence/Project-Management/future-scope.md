@@ -13,3 +13,18 @@ These are options for future planning, not implemented capabilities or scheduled
 | Distributed storage | Consistency, backup/recovery, replication, and failure handling |
 
 The selected Actions implementation runs built-in repository checks only. Changing that boundary needs a separate design and approval. See [current scope](../Project-Definition/project-scope.md), [roadmap](product-roadmap.md), and [backlog refinement](backlog-refinement.md).
+
+## PB-06 / issue #168: proposed acceptance boundaries
+
+This is refinement for an owner decision, not a feature commitment. Select one vertical slice and explicitly approve scope, actor model, migration, threat model and release gate before implementation.
+
+| Candidate | Proposed measurable acceptance criteria |
+| --- | --- |
+| Reviews and protected branches (recommended first) | Owner sets repository-scoped protected-branch rule; distinct authorized reviewers can approve an exact head commit; stale approvals are invalidated on push; direct Git pushes and web merges enforce the same rule atomically; denied actions cannot move refs; tests cover owner exemptions, concurrent updates, stale head, rollback and visibility. |
+| Organizations / teams | Owner creates a team; invite and membership transitions are auditable; read/write/admin permissions enforced consistently in browser and Git transport; revocation blocks next request; private names remain concealed; migration preserves existing individual ownership. |
+| Forks and cross-repository PRs | Explicit visibility and ownership inheritance policy; isolated storage; accessible fork clone/push; cross-repository comparison and merge pin reviewed refs; tests reject unauthorized parent/fork access, stale refs and incompatible histories. |
+| SSH transport | Unique key lifecycle, revocation, strict command allowlist and Git-only forced command; no shell access; equivalent repository authorization; timeout and malformed request regression; keys absent from logs. |
+| Archive/deletion | Explicit archive/read-only versus deletion and recovery-window semantics; owner-only authorization; no orphan DB or Git storage after interruption; coordinated backup/restore and idempotent retries. |
+| Arbitrary runners / distributed storage | Do not implement as part of this backlog item. First separate security design, execution isolation, resource limits, secrets, worker trust and recovery contract; then owner approval and isolated integration tests. |
+
+Recommendation: reviews and protected branches would extend the already delivered pull-request workflow with the smallest meaningful authorization slice. No acceptance criterion is yet delivered, and #168 remains open until the owner selects the next capability.

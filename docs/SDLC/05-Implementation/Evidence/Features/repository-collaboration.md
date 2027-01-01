@@ -36,7 +36,7 @@ php artisan migrate --force
 php artisan queue:work --queue=gitforge-actions --tries=1 --timeout=60 --sleep=1
 ```
 
-On Windows, `backend/scripts/start-actions-worker.ps1 -PhpBinary <path-to-php.exe>` starts a hidden worker and records its process ID. Repeating the script reuses an identified existing worker. Its logs are in `backend/storage/logs/actions-worker*.log`. Start the worker again after reboot. Restart workers through the normal Laravel queue restart procedure after deployments so they load updated code. In production, supervise the queue worker as a service. The queue retry delay must exceed the 60-second worker timeout. A stopped worker leaves pending runs queued; failed or timed-out jobs are marked failed when the queue processes them.
+For local development run `composer dev` from `backend` after installing the backend and frontend dependencies and migrating the configured database. The foreground supervisor starts the API, Vite and one dedicated Actions queue worker. To run only the worker on Windows, use `backend/scripts/start-actions-worker.ps1 -PhpBinary <path-to-php.exe>`; on Linux use `node backend/scripts/dev-supervisor.mjs --worker-only`. Do not run these alongside a manually launched queue worker. The atomic lock rejects another supervised invocation; if a force-kill leaves the lock, inspect the recorded supervisor and child PIDs before manually removing it. Ctrl+C stops owned processes; unexpected exit stops the stack and reports the failure. Restart the command after diagnosis or source changes. The worker executes built-in checks, not arbitrary repository code. In production, supervise the queue worker as a service. Keep queue retry delay above the 60-second timeout.
 
 ## API
 

@@ -74,6 +74,8 @@ return [
     |--------------------------------------------------------------------------
     */
 
+    'actions_retention_days' => (int) env('GIT_ACTIONS_RETENTION_DAYS', 30),
+
     'initial_branch' => env(
         'GIT_INITIAL_BRANCH',
         'main',
