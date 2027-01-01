@@ -2,7 +2,7 @@
 
 Development capabilities shown here are implemented on main; a new tagged release has not been declared. Excluded capabilities are future options, not promised work.
 
-![scope boundary diagram](../../Diagrams/Project-Definition/scope-boundary.svg)
+[View scope boundary diagram](../../Diagrams/Project-Definition/scope-boundary.svg) · [Canonical inline placement](../../02-%28SS-WBS%29-Scope-Statement-and-Work-Breakdown-Structure.md)
 
 [PlantUML source](../../Diagrams/Project-Definition/scope-boundary.puml)
 

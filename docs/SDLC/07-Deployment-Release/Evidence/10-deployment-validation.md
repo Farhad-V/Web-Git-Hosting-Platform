@@ -40,7 +40,7 @@ When a real host is later attached, run `BASE_URL=https://<domain> deployment/sc
 
 ## Repository validation and host acceptance
 
-![Repository validation and host acceptance](../diagrams/10-deployment-validation.svg)
+[View Repository validation and host acceptance](../diagrams/10-deployment-validation.svg) · [Canonical inline placement](../04-%28GLH%29-Go-Live-and-Handover.md)
 
 [PlantUML source](../diagrams/10-deployment-validation.puml) · [Full-size SVG](../diagrams/10-deployment-validation.svg)
 

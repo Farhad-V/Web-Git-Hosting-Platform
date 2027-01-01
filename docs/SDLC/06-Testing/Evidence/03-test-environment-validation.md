@@ -1673,7 +1673,7 @@ WP-03 execution: READY
 
 ## 54. WP-03 Exit Criteria
 
-![Environment validation approval gate](../Diagrams/03-test-environment-validation-approval.svg)
+[View Environment validation approval gate](../Diagrams/03-test-environment-validation-approval.svg) · [Canonical inline placement](../04-%28UX%29-User-Experience.md)
 
 [PlantUML source](../Diagrams/03-test-environment-validation-approval.puml) · [Full-size SVG](../Diagrams/03-test-environment-validation-approval.svg)
 

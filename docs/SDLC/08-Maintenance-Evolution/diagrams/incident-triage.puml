@@ -1,17 +1,17 @@
 @startuml
 title GitForge incident triage and recovery decision
-skinparam backgroundColor #111827
-skinparam defaultFontColor #F1F5F9
-skinparam ArrowColor #93C5FD
+skinparam backgroundColor #0B1422
+skinparam defaultFontColor #E8F3FF
+skinparam ArrowColor #7DD3FC
 skinparam activity {
  BackgroundColor #1E293B
  BorderColor #60A5FA
- FontColor #F1F5F9
+ FontColor #E8F3FF
  DiamondBackgroundColor #172554
  DiamondBorderColor #60A5FA
- DiamondFontColor #F1F5F9
- StartColor #93C5FD
- EndColor #93C5FD
+ DiamondFontColor #E8F3FF
+ StartColor #7DD3FC
+ EndColor #7DD3FC
 }
 start
 :Record symptom, candidate and impact;

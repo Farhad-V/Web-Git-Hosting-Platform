@@ -816,7 +816,7 @@ Each boundary requires controlled validation, authentication, authorization, con
 
 # 20. Interface Context Diagram
 
-![GitForge V1.0.0 - Interface Context](../Diagrams/07-interface-requirements.svg)
+[View GitForge V1.0.0 - Interface Context](../Diagrams/07-interface-requirements.svg) · [Canonical inline placement](../03-%28SyRS%29-System-Requirements-Specification.md)
 
 [PlantUML source](../Diagrams/07-interface-requirements.puml)
 

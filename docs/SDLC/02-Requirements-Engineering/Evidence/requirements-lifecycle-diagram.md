@@ -1,6 +1,6 @@
 # Requirements lifecycle diagram
 
-![requirements lifecycle diagram](../Diagrams/requirements-lifecycle.svg)
+[View requirements lifecycle diagram](../Diagrams/requirements-lifecycle.svg) · [Canonical inline placement](../05-%28RTM%29-Requirements-Traceability-Matrix.md)
 
 [PlantUML source](../Diagrams/requirements-lifecycle.puml)
 

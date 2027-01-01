@@ -446,7 +446,7 @@ UC-004 – UC-006
 ---
 ## 10. Authorization Test Cases
 
-![Visibility and ownership verification](../Diagrams/02-test-case-specification-authorization.svg)
+[View Visibility and ownership verification](../Diagrams/02-test-case-specification-authorization.svg) · [Canonical inline placement](../03-%28PS%29-Performance-and-Security.md)
 
 [PlantUML source](../Diagrams/02-test-case-specification-authorization.puml) · [Full-size SVG](../Diagrams/02-test-case-specification-authorization.svg)
 

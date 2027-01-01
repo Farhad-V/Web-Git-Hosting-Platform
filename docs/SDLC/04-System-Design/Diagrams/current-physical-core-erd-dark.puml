@@ -1,0 +1,158 @@
+@startuml
+skinparam backgroundColor #0B1422
+skinparam defaultFontName SansSerif
+skinparam defaultFontColor #E8F3FF
+skinparam defaultFontSize 14
+skinparam shadowing false
+skinparam ArrowColor #7DD3FC
+skinparam ArrowFontColor #DCEBFA
+skinparam lineColor #7DD3FC
+skinparam stereotypeFontColor #E8F3FF
+skinparam TitleFontColor #67E8F9
+skinparam CaptionFontColor #A5C3DF
+skinparam noteBackgroundColor #24384F
+skinparam noteBorderColor #FBBF24
+skinparam noteFontColor #F1F7FF
+skinparam packageBackgroundColor #122237
+skinparam packageBorderColor #60A5FA
+skinparam packageFontColor #93C5FD
+skinparam actorBorderColor #67E8F9
+skinparam actorFontColor #E7F5FF
+skinparam usecaseBackgroundColor #163C4A
+skinparam usecaseBorderColor #67E8F9
+skinparam usecaseFontColor #F3FAFF
+skinparam classBackgroundColor #18364F
+skinparam classBorderColor #60A5FA
+skinparam classFontColor #F1F7FF
+skinparam classAttributeFontColor #D9EAFE
+skinparam classStereotypeFontColor #93C5FD
+skinparam classFontStyle bold
+skinparam componentBackgroundColor #173E4A
+skinparam componentBorderColor #67E8F9
+skinparam componentFontColor #F2F9FF
+skinparam rectangleBackgroundColor #1A344D
+skinparam rectangleBorderColor #60A5FA
+skinparam rectangleFontColor #EAF6FF
+skinparam databaseBackgroundColor #40304D
+skinparam databaseBorderColor #C084FC
+skinparam databaseFontColor #F6EAFE
+skinparam nodeBackgroundColor #18364F
+skinparam nodeBorderColor #60A5FA
+skinparam nodeFontColor #EAF6FF
+skinparam artifactBackgroundColor #174A43
+skinparam artifactBorderColor #5EEAD4
+skinparam artifactFontColor #F0FDFA
+skinparam activityBackgroundColor #163C4A
+skinparam activityBorderColor #67E8F9
+skinparam activityFontColor #F0FAFF
+skinparam activityDiamondBackgroundColor #4B3651
+skinparam activityDiamondBorderColor #C084FC
+skinparam activityDiamondFontColor #FAF0FF
+skinparam activityStartColor #5EEAD4
+skinparam activityEndColor #5EEAD4
+skinparam stateBackgroundColor #1B3C52
+skinparam stateBorderColor #7DD3FC
+skinparam stateFontColor #EAF6FF
+skinparam stateStartColor #5EEAD4
+skinparam stateEndColor #5EEAD4
+skinparam sequenceParticipantBorderColor #7DD3FC
+skinparam sequenceParticipantBackgroundColor #163C4A
+skinparam sequenceParticipantFontColor #F3FAFF
+skinparam sequenceLifeLineBorderColor #5D85AA
+skinparam sequenceArrowColor #7DD3FC
+skinparam sequenceArrowFontColor #E8F3FF
+skinparam sequenceGroupBorderColor #A78BFA
+skinparam sequenceGroupHeaderFontColor #E9D5FF
+skinparam sequenceGroupBackgroundColor #20324B
+skinparam sequenceDividerBackgroundColor #24384F
+skinparam sequenceDividerFontColor #E8F3FF
+skinparam responseMessageBelowArrow true
+title GitForge • current physical core persistence ERD
+hide circle
+hide methods
+skinparam linetype ortho
+entity "users" as U #1D4060 {
+ * id : bigint PK
+ --
+ * name : string
+ * username : varchar(39) UNIQUE
+ * email : string UNIQUE
+ * password : string
+ email_verified_at : timestamp NULL
+ remember_token : string NULL
+ created_at, updated_at : timestamps
+}
+entity "repositories" as R #174A43 {
+ * id : bigint PK
+ * owner_id : bigint FK
+ --
+ * name : varchar(100)
+ * visibility : varchar(16)
+ created_at, updated_at : timestampsTz
+}
+entity "personal_access_tokens" as T #40345C {
+ * id : bigint PK
+ * user_id : bigint FK
+ --
+ * name : varchar(100)
+ * token_identifier : varchar(32) UNIQUE
+ * token_hash : char(64)
+ revoked_at : timestampTz NULL
+ created_at, updated_at : timestampsTz
+}
+entity "pull_requests" as P #1D4060 {
+ * id : bigint PK
+ * repository_id : bigint FK
+ * author_id : bigint FK
+ --
+ * number : integer
+ * title : varchar(200)
+ description : text NULL
+ * base_branch, head_branch : varchar(255)
+ * status : varchar(16)
+ merge_commit, merge_base, merge_head : varchar(64) NULL
+ merged_at : timestampTz NULL
+ created_at, updated_at : timestampsTz
+}
+entity "pull_request_comments" as C #174A43 {
+ * id : bigint PK
+ * pull_request_id : bigint FK
+ * author_id : bigint FK
+ --
+ * body : text
+ created_at, updated_at : timestampsTz
+}
+entity "repository_action_runs" as A #51402C {
+ * id : bigint PK
+ * repository_id : bigint FK
+ * actor_id : bigint FK
+ --
+ * branch : varchar(255)
+ * commit : varchar(64)
+ * status : varchar(16)
+ steps : JSON NULL
+ log : text NULL
+ started_at, finished_at : timestampTz NULL
+ created_at, updated_at : timestampsTz
+}
+U ||--o{ R : owner / RESTRICT
+U ||--o{ T : user / CASCADE
+R ||--o{ P : repository / CASCADE
+U ||--o{ P : author / RESTRICT
+P ||--o{ C : pull / CASCADE
+U ||--o{ C : author / RESTRICT
+R ||--o{ A : repository / CASCADE
+U ||--o{ A : actor / RESTRICT
+note bottom of R
+ UNIQUE(owner_id,name)
+ INDEX(owner_id), INDEX(visibility)
+ PostgreSQL CHECK public/private
+end note
+note bottom of P
+ UNIQUE(repository_id,number)
+ INDEX(repository_id,status)
+end note
+note bottom of T : INDEX(user_id,revoked_at)
+note bottom of A : INDEX(repository_id,created_at)
+caption Migration-backed core relational schema • Git files, session/cache/job utility tables are outside this core ERD.
+@enduml

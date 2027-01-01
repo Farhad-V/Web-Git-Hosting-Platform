@@ -2,7 +2,7 @@
 
 This view describes roles around the project. It is not an authorization diagram; server-side policies determine application permissions.
 
-![stakeholder ecosystem diagram](../../Diagrams/Project-Definition/stakeholder-ecosystem.svg)
+[View stakeholder ecosystem diagram](../../Diagrams/Project-Definition/stakeholder-ecosystem.svg) · [Canonical inline placement](../../01-%28PC%29-Project-Charter.md)
 
 [PlantUML source](../../Diagrams/Project-Definition/stakeholder-ecosystem.puml)
 

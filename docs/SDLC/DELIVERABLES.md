@@ -1,5 +1,7 @@
 # SDLC deliverables
 
+The 34 numbered deliverables are standalone, source-grounded engineering outputs with contextual diagrams, complete retained historical catalogs and explicit current versus proposed boundaries. [Expansion and contextual diagram verification](06-Testing/Evidence/sdlc-expansion-verification.md) · [Diagram guide](../diagram-guide.md).
+
 These 34 canonical numbered outputs follow the same shared phase structure. They synthesize the current GitForge evidence and preserve existing dated approvals, requirement IDs and candidate checks separately. A document does not establish a new release, deployment or approval.
 
 | Phase | Core deliverable outputs |

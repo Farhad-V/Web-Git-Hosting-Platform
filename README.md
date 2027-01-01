@@ -26,17 +26,17 @@ GitForge manages real Git repositories through a web interface and Smart HTTP. I
 - Built-in repository integrity checks with queued runs, results and cancellation; no arbitrary third-party workflows.
 - Server-side authorization, private repository concealment and structured health/operational logging.
 
-![Light and dark color system](docs/prototype/images/palette.svg)
+[Light and dark color system](docs/prototype/images/palette.svg) · [Prototype design guide](docs/prototype/DESIGN.md)
 
 ## Architecture
 
 A modular Laravel monolith simplifies deployment and testing; React/TypeScript supports a typed, interactive browser. PostgreSQL enforces metadata integrity, while native bare Git avoids duplicated repository state. Smart HTTP keeps ordinary Git clients compatible. Nginx/PHP-FPM serves the production-oriented package.
 
-[![UML deployment diagram — reference Linux topology](docs/SDLC/04-System-Design/Diagrams/Architecture/deployment-uml.svg)](docs/SDLC/04-System-Design/Diagrams/Architecture/deployment-uml.svg)
+[View UML deployment diagram — reference Linux topology](docs/SDLC/04-System-Design/Diagrams/Architecture/deployment-uml.svg) · [Canonical inline placement](docs/SDLC/04-System-Design/01-%28HLD%29-High-Level-Design.md)
 
-[![UML component diagram — React, Laravel and native Git](docs/SDLC/04-System-Design/Diagrams/Architecture/component-uml.svg)](docs/SDLC/04-System-Design/Diagrams/Architecture/component-uml.svg)
+[View UML component diagram — React, Laravel and native Git](docs/SDLC/04-System-Design/Diagrams/Architecture/component-uml.svg) · [Canonical inline placement](docs/SDLC/04-System-Design/01-%28HLD%29-High-Level-Design.md)
 
-[![UML sequence diagram — Git Smart HTTP authorization and RPC](docs/SDLC/04-System-Design/Diagrams/Architecture/sequence-uml.svg)](docs/SDLC/04-System-Design/Diagrams/Architecture/sequence-uml.svg)
+[View UML sequence diagram — Git Smart HTTP authorization and RPC](docs/SDLC/04-System-Design/Diagrams/Architecture/sequence-uml.svg) · [Canonical inline placement](docs/SDLC/04-System-Design/02-%28LLD%29-Low-Level-Design.md)
 
 [Editable PlantUML sources and evidence](docs/SDLC/04-System-Design/Diagrams/Architecture/README.md) · [Technology choices and architecture decisions](docs/SDLC/04-System-Design/Evidence/TECHNOLOGY-DECISIONS.md)
 

@@ -1,17 +1,17 @@
 @startuml
 title GitForge implementation evidence map
-skinparam backgroundColor #111827
-skinparam defaultFontColor #F1F5F9
-skinparam ArrowColor #93C5FD
+skinparam backgroundColor #0B1422
+skinparam defaultFontColor #E8F3FF
+skinparam ArrowColor #7DD3FC
 skinparam component {
  BackgroundColor #1E293B
  BorderColor #60A5FA
- FontColor #F1F5F9
+ FontColor #E8F3FF
 }
 skinparam database {
  BackgroundColor #172554
  BorderColor #60A5FA
- FontColor #F1F5F9
+ FontColor #E8F3FF
 }
 component "React / TypeScript\nBrowser routes and typed services" as ui
 component "Laravel API\nRequests, controllers, policies" as api

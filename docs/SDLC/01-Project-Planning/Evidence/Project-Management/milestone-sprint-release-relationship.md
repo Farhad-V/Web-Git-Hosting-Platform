@@ -2,7 +2,7 @@
 
 A milestone records an engineering outcome; a sprint or delivery increment groups bounded work; a release identifies published behavior at an immutable version tag. They are related but not interchangeable.
 
-![milestone sprint release relationship](../../Diagrams/Project-Management/milestone-sprint-release.svg)
+[View milestone sprint release relationship](../../Diagrams/Project-Management/milestone-sprint-release.svg) · [Canonical inline placement](../../03-%28SBP%29-Schedule-and-Budget-Plan.md)
 
 [PlantUML source](../../Diagrams/Project-Management/milestone-sprint-release.puml)
 

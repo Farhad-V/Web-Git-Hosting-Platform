@@ -45,7 +45,7 @@ Backups contain private source code and sensitive account metadata. They require
 
 ## Coordinated backup and restore
 
-![Coordinated backup and restore](../diagrams/07-backup-and-restore.svg)
+[View Coordinated backup and restore](../diagrams/07-backup-and-restore.svg) · [Canonical inline placement](../03-%28PR%29-Production-Release.md)
 
 [PlantUML source](../diagrams/07-backup-and-restore.puml) · [Full-size SVG](../diagrams/07-backup-and-restore.svg)
 

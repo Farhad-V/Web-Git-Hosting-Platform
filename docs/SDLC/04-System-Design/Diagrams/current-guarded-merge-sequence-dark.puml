@@ -1,0 +1,110 @@
+@startuml
+skinparam backgroundColor #0B1422
+skinparam defaultFontName SansSerif
+skinparam defaultFontColor #E8F3FF
+skinparam defaultFontSize 14
+skinparam shadowing false
+skinparam ArrowColor #7DD3FC
+skinparam ArrowFontColor #DCEBFA
+skinparam lineColor #7DD3FC
+skinparam stereotypeFontColor #E8F3FF
+skinparam TitleFontColor #67E8F9
+skinparam CaptionFontColor #A5C3DF
+skinparam noteBackgroundColor #24384F
+skinparam noteBorderColor #FBBF24
+skinparam noteFontColor #F1F7FF
+skinparam packageBackgroundColor #122237
+skinparam packageBorderColor #60A5FA
+skinparam packageFontColor #93C5FD
+skinparam actorBorderColor #67E8F9
+skinparam actorFontColor #E7F5FF
+skinparam usecaseBackgroundColor #163C4A
+skinparam usecaseBorderColor #67E8F9
+skinparam usecaseFontColor #F3FAFF
+skinparam classBackgroundColor #18364F
+skinparam classBorderColor #60A5FA
+skinparam classFontColor #F1F7FF
+skinparam classAttributeFontColor #D9EAFE
+skinparam classStereotypeFontColor #93C5FD
+skinparam classFontStyle bold
+skinparam componentBackgroundColor #173E4A
+skinparam componentBorderColor #67E8F9
+skinparam componentFontColor #F2F9FF
+skinparam rectangleBackgroundColor #1A344D
+skinparam rectangleBorderColor #60A5FA
+skinparam rectangleFontColor #EAF6FF
+skinparam databaseBackgroundColor #40304D
+skinparam databaseBorderColor #C084FC
+skinparam databaseFontColor #F6EAFE
+skinparam nodeBackgroundColor #18364F
+skinparam nodeBorderColor #60A5FA
+skinparam nodeFontColor #EAF6FF
+skinparam artifactBackgroundColor #174A43
+skinparam artifactBorderColor #5EEAD4
+skinparam artifactFontColor #F0FDFA
+skinparam activityBackgroundColor #163C4A
+skinparam activityBorderColor #67E8F9
+skinparam activityFontColor #F0FAFF
+skinparam activityDiamondBackgroundColor #4B3651
+skinparam activityDiamondBorderColor #C084FC
+skinparam activityDiamondFontColor #FAF0FF
+skinparam activityStartColor #5EEAD4
+skinparam activityEndColor #5EEAD4
+skinparam stateBackgroundColor #1B3C52
+skinparam stateBorderColor #7DD3FC
+skinparam stateFontColor #EAF6FF
+skinparam stateStartColor #5EEAD4
+skinparam stateEndColor #5EEAD4
+skinparam sequenceParticipantBorderColor #7DD3FC
+skinparam sequenceParticipantBackgroundColor #163C4A
+skinparam sequenceParticipantFontColor #F3FAFF
+skinparam sequenceLifeLineBorderColor #5D85AA
+skinparam sequenceArrowColor #7DD3FC
+skinparam sequenceArrowFontColor #E8F3FF
+skinparam sequenceGroupBorderColor #A78BFA
+skinparam sequenceGroupHeaderFontColor #E9D5FF
+skinparam sequenceGroupBackgroundColor #20324B
+skinparam sequenceDividerBackgroundColor #24384F
+skinparam sequenceDividerFontColor #E8F3FF
+skinparam responseMessageBelowArrow true
+title GitForge • owner merge with reviewed refs and reconciliation
+actor Owner
+participant "React workspace" as UI #1D4060
+participant "Collaboration controller\nRepositoryPolicy" as API #40345C
+participant "RepositoryWorkflowService\ncache lock" as Service #40345C
+database "PostgreSQL pull row" as DB #174A43
+participant "Native Git / managed repo" as Git #51402C
+Owner -> UI : review exact base + head hashes
+UI -> API : merge request expected_base/head
+API -> API : session and owner write authorization
+alt Denied
+ API --> UI : reject
+else Authorized
+ API -> Service : merge under per-repository lock
+ Service -> DB : read fresh pull; reconcile prior candidate
+ Service -> Git : read current branch refs
+ alt Stale / conflict / invalid or unrelated
+  Service --> UI : controlled rejection
+ else Reviewed refs match and merge is feasible
+  Service -> Git : merge-tree, commit-tree (two parents)
+  Service -> DB : conditionally record merging + candidate + reviewed refs
+  Service -> Git : transaction verify head and CAS update base
+  alt ref transaction succeeds
+   Service -> DB : mark merged and timestamp
+   Service --> UI : merged result
+  else uncertain Git result
+   Service -> Git : inspect actual base and candidate ancestry
+   alt Candidate is ancestor
+    Service -> DB : mark merged
+    Service --> UI : reconciled result
+   else Candidate not applied (verified)
+    Service -> DB : reset open and clear merge candidate
+    Service --> UI : 409 refresh before retry
+   else Outcome cannot be verified
+    Service --> UI : controlled failure; retain reconciliation state
+   end
+  end
+ end
+end
+caption Current source-backed sequence • Git refs and SQL metadata cannot share one transaction • no required check gate.
+@enduml
