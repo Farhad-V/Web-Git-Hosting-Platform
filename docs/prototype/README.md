@@ -1,10 +1,20 @@
 # GitForge visual and engineering showcase
 
+[**▶ Open live Interactive Prototype / Demo**](https://farhad-v.github.io/Web-Git-Hosting-Platform/)
+
+*Click the preview to launch the same live prototype. Choose a fictional account and click Sign in, or browse public repositories.*
+
+## Interactive prototype preview
+
+[![Open live GitForge demo — populated repository browser](images/code-browser.jpg)](https://farhad-v.github.io/Web-Git-Hosting-Platform/)
+
+[![Open the same live GitForge demo — sample sign-in](images/login.jpg)](https://farhad-v.github.io/Web-Git-Hosting-Platform/)
+
 A source-informed, standalone interactive prototype of GitForge V2. The demo owner uses the portfolio author’s name, Farhad Valizadegan, with an initials-only avatar. Two additional sample owners have synthetic portrait thumbnails; the generated portraits are fictional and do not depict named real people. All repository activity, namespaces, other identities, code excerpts, timestamps, tokens and check results are fictional demonstration fixtures; no real contact details are included. No actual Git hosting, API, authorization or network communication takes place. For the real application, see the [repository setup and release status](../../README.md).
 
 ## Explore the prototype
 
-**[Open the interactive prototype on GitHub Pages](https://farhad-v.github.io/Web-Git-Hosting-Platform/)**. Start with a fictional account and the prefilled demo password, or browse public repositories as a visitor.
+The live demo link above opens the actual static application on GitHub Pages at sample sign-in. The prefilled credentials are fictional and never sent to any server.
 
 Alternatively, clone the repository under its [license](../../LICENSE) and open `docs/prototype/index.html` in a browser. Keep all files in that folder together, including the two local portrait assets and local sample PDF. No package installation, backend, server or real credentials are required.
 
@@ -16,23 +26,15 @@ The prototype includes login, simulated registration, public/guest browsing, thr
 
 [Dark-mode architecture diagrams and source evidence](../SDLC/04-System-Design/Diagrams/Architecture/README.md)
 
-## Screens from the interactive prototype
+## Static screenshots
 
-| Sign-in | Registration |
-| --- | --- |
-| ![Sign-in](images/login.jpg) | ![Registration](images/register.jpg) |
+Both preview images open the same interactive application, not a standalone image. For static screenshots, see:
 
-| Dashboard | Repository explorer |
-| --- | --- |
-| ![Dashboard](images/dashboard.jpg) | ![Code browsing](images/code-browser.jpg) |
-| **Pull request review** | **Built-in check results** |
-| ![Pull request review](images/pull-request-review.jpg) | ![Actions](images/actions-checks.jpg) |
-| **Access tokens** | **Dark theme** |
-| ![Personal access tokens](images/access-tokens.jpg) | ![Dark repository view](images/code-dark.jpg) |
-| **Design system — light** | **Design system — dark** |
-| ![Design system light](images/design-system-light.jpg) | ![Design system dark](images/design-system-dark.jpg) |
-
-[Mobile repository preview](images/code-mobile.jpg) · [PDF preview](images/pdf-preview.jpg) · [Repository settings](images/repository-settings.jpg) · [Public visitor](images/visitor-view.jpg)
+- [Registration](images/register.jpg) · [Owner dashboard](images/dashboard.jpg) · [Public visitor](images/visitor-view.jpg)
+- [Pull request review](images/pull-request-review.jpg) · [Built-in checks](images/actions-checks.jpg) · [Access tokens](images/access-tokens.jpg)
+- [PDF preview](images/pdf-preview.jpg) · [Repository settings](images/repository-settings.jpg)
+- [Dark repository view](images/code-dark.jpg) · [Mobile repository view](images/code-mobile.jpg)
+- [Design system — light](images/design-system-light.jpg) · [Design system — dark](images/design-system-dark.jpg)
 
 ## Verification
 
