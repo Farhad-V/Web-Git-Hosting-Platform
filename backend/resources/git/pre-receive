@@ -1,0 +1,48 @@
+#!/bin/sh
+# Trusted server-side hook; stdin is the native Git receive-pack ref transaction.
+set -eu
+export LC_ALL=C
+hook_dir=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+commands="$hook_dir/commands"
+cat > "$commands"
+match_flag=-Fqx
+if [ -f "$hook_dir/case-insensitive" ]; then match_flag=-Fiqx; fi
+# Reject the whole request before creating any generation markers.
+while IFS=' ' read -r old new ref; do
+    # NTFS may alias Unicode spellings to ASCII refs. On Windows with active
+    # rules, fail closed for non-ASCII branch updates rather than bypass a rule.
+    case "$ref" in
+        refs/heads/*)
+            if [ -f "$hook_dir/case-insensitive" ] && [ -n "$(cat "$hook_dir/protected-refs")" ] && printf '%s' "$ref" | grep -q '[^ -~]'; then
+                printf '%s\n' 'Protected Windows repositories require ASCII branch names.' >&2
+                exit 1
+            fi
+            ;;
+    esac
+    if grep "$match_flag" -- "$ref" "$hook_dir/protected-refs"; then
+        printf '%s\n' 'Protected branch: changes require an approved pull request and successful checks.' >&2
+        exit 1
+    else
+        result=$?
+        if [ "$result" -ne 1 ]; then exit 1; fi
+    fi
+done < "$commands"
+
+# Record a fresh generation before native ref commit. If Git subsequently fails,
+# the review/check is conservatively stale, never erroneously accepted.
+nonce=$(cat "$hook_dir/nonce")
+generations="$(pwd -P)/gitforge-generations"
+while IFS=' ' read -r old new ref; do
+    case "$ref" in
+        refs/heads/*)
+            if [ -f "$hook_dir/case-insensitive" ]; then
+                ref=$(printf '%s' "$ref" | tr 'A-Z' 'a-z')
+            fi
+            key=$(printf '%s' "$ref" | git hash-object --stdin)
+            target="$generations/$key"
+            temporary="$target.$nonce"
+            printf '%s\n' "$nonce" > "$temporary"
+            mv -f -- "$temporary" "$target"
+            ;;
+    esac
+done < "$commands"

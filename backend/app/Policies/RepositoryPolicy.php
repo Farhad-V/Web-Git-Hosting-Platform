@@ -40,7 +40,7 @@ class RepositoryPolicy
         )
             || (
                 $user !== null
-                && $repository->owner_id === $user->id
+                && ($repository->owner_id === $user->id || $repository->reviewerCanRead($user))
             );
 
         $this->decision(

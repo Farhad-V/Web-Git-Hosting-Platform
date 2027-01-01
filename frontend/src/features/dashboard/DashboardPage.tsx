@@ -284,11 +284,11 @@ export function DashboardPage() {
             </h1>
 
             <p className="mt-2 text-[var(--muted)]">
-              Manage repositories in the{' '}
+              Manage owned repositories and review assignments for{' '}
               <span className="font-medium text-[var(--text)]">
                 @{user?.username}
               </span>{' '}
-              namespace.
+              account.
             </p>
           </div>
 

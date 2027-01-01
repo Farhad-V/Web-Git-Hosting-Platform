@@ -5,12 +5,13 @@ import {
   RepositoryActions,
   RepositoryBranches,
   RepositoryPullRequests,
+  RepositoryProtectionSettings,
 } from './RepositoryCollaboration'
 import { apiClient } from '../../lib/api'
 import { getRepositoryBranches } from '../../services/repository-browser-service'
 import type { Repository } from '../../types/repository'
 vi.mock('../../lib/api', () => ({
-  apiClient: { get: vi.fn(), post: vi.fn(), patch: vi.fn() },
+  apiClient: { get: vi.fn(), post: vi.fn(), patch: vi.fn(), put: vi.fn(), delete: vi.fn() },
 }))
 vi.mock('../../services/repository-browser-service', () => ({
   getRepositoryBranches: vi.fn(),
@@ -78,6 +79,7 @@ function show(element: React.ReactNode) {
 }
 beforeEach(() => {
   vi.clearAllMocks()
+  getMock.mockResolvedValue({ data: { data: [] } })
   vi.mocked(getRepositoryBranches).mockResolvedValue({
     default_branch: 'main',
     data: [
@@ -253,4 +255,51 @@ it('cancels a queued run and updates the displayed status', async () => {
   expect(apiClient.post).toHaveBeenCalledWith(
     '/repositories/2/actions/3/cancel',
   )
+})
+
+it('saves exact branch protection with explicit reviewer and confirms removal', async () => {
+  getMock.mockResolvedValue({ data: { data: [{ id: 8, branch: 'main', reviewer: { id: 2, username: 'reviewer', name: 'Reviewer' } }] } })
+  vi.mocked(apiClient.put).mockResolvedValue({ data: {} })
+  vi.mocked(apiClient.delete).mockResolvedValue({ data: {} })
+  show(<RepositoryProtectionSettings repository={repository} />)
+  await screen.findByText(/Reviewer: @reviewer/)
+  fireEvent.change(screen.getByRole('textbox', { name: 'Nominated reviewer username' }), { target: { value: 'new-reviewer' } })
+  fireEvent.click(screen.getByRole('button', { name: 'Save branch protection' }))
+  await waitFor(() => expect(apiClient.put).toHaveBeenCalledWith('/repositories/2/branch-protections', { branch: 'main', reviewer_username: 'new-reviewer' }))
+  fireEvent.click(screen.getByRole('button', { name: 'Remove protection' }))
+  expect(apiClient.delete).not.toHaveBeenCalled()
+  fireEvent.click(screen.getByRole('button', { name: 'Confirm removal' }))
+  await waitFor(() => expect(apiClient.delete).toHaveBeenCalledWith('/repositories/2/branch-protections/8'))
+})
+
+it('shows missing protected requirements and does not permit owner merge before both pass', async () => {
+  getMock.mockImplementation(async (path: string) => ({
+    data: path.endsWith('/comments') ? page([]) : path.endsWith('/pulls') ? page([pull]) : {
+      data: pull, comparison, comparison_error: null, can_manage: true, can_merge: true,
+      protection: { protected: true, merge_allowed: false, reviewer: { id: 2, username: 'reviewer' }, head_generation: 'c'.repeat(32), review_status: 'missing', check_status: 'failure', check_run_id: 8, can_review: false },
+    },
+  }))
+  vi.mocked(apiClient.post).mockResolvedValue({ data: {} })
+  show(<RepositoryPullRequests repository={repository} canContribute />)
+  fireEvent.click(await screen.findByRole('button', { name: /Improve README/ }))
+  await screen.findByText('Merge blocked until both requirements pass.')
+  expect(screen.getByRole('button', { name: 'Merge pull request' })).toBeDisabled()
+  expect(screen.queryByRole('button', { name: 'Approve current commit' })).not.toBeInTheDocument()
+  fireEvent.click(screen.getByRole('button', { name: 'Run required checks' }))
+  await waitFor(() => expect(apiClient.post).toHaveBeenCalledWith('/repositories/2/actions', { branch: 'feature' }))
+})
+
+it('submits review of exact head and generation for the nominated reviewer', async () => {
+  getMock.mockImplementation(async (path: string) => ({
+    data: path.endsWith('/comments') ? page([]) : path.endsWith('/pulls') ? page([pull]) : {
+      data: pull, comparison, comparison_error: null, can_manage: false, can_merge: false,
+      protection: { protected: true, merge_allowed: false, reviewer: { id: 2, username: 'reviewer' }, head_generation: 'c'.repeat(32), review_status: 'missing', check_status: 'success', check_run_id: 8, can_review: true },
+    },
+  }))
+  vi.mocked(apiClient.post).mockResolvedValue({ data: {} })
+  show(<RepositoryPullRequests repository={repository} canContribute />)
+  fireEvent.click(await screen.findByRole('button', { name: /Improve README/ }))
+  fireEvent.click(await screen.findByRole('button', { name: 'Approve current commit' }))
+  await waitFor(() => expect(apiClient.post).toHaveBeenCalledWith('/repositories/2/pulls/7/reviews', { decision: 'approved', expected_head: comparison.head_commit, expected_generation: 'c'.repeat(32) }))
+  expect(screen.queryByRole('button', { name: 'Merge pull request' })).not.toBeInTheDocument()
 })

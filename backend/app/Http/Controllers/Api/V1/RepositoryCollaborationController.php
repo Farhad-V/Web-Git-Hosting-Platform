@@ -10,6 +10,9 @@ use App\Models\PullRequest;
 use App\Models\PullRequestComment;
 use App\Models\Repository;
 use App\Models\RepositoryActionRun;
+use App\Services\Git\BranchProtectionService;
+use App\Services\Git\RepositoryMutationLock;
+use App\Services\Git\RepositoryRefGeneration;
 use App\Services\Git\RepositoryWorkflowService;
 use Illuminate\Contracts\Cache\LockTimeoutException;
 use Illuminate\Http\JsonResponse;
@@ -22,7 +25,12 @@ use Symfony\Component\HttpKernel\Exception\HttpException;
 
 class RepositoryCollaborationController extends Controller
 {
-    public function __construct(private readonly RepositoryWorkflowService $workflow) {}
+    public function __construct(
+        private readonly RepositoryWorkflowService $workflow,
+        private readonly BranchProtectionService $protections,
+        private readonly RepositoryMutationLock $mutationLock,
+        private readonly RepositoryRefGeneration $generations,
+    ) {}
 
     public function createBranch(Request $request, Repository $repository): JsonResponse
     {
@@ -66,7 +74,8 @@ class RepositoryCollaborationController extends Controller
         Gate::authorize('view', $repository);
         $input = $request->validate(['title' => ['required', 'string', 'max:200'], 'description' => ['nullable', 'string', 'max:20000'], 'base_branch' => ['required', 'string', 'max:255'], 'head_branch' => ['required', 'string', 'max:255', 'different:base_branch']]);
 
-        return $this->gitResponse(function () use ($request, $repository, $input): JsonResponse {
+        return $this->gitResponse(fn () => $this->mutationLock->run($repository, function () use ($request, $repository, $input): JsonResponse {
+            Gate::authorize('view', $repository);
             $comparison = $this->workflow->comparison($repository, $input['base_branch'], $input['head_branch']);
             abort_unless($comparison['commit_count'] > 0, 422, 'The source branch has no new commits to propose.');
             $pull = DB::transaction(function () use ($request, $repository, $input): PullRequest {
@@ -78,14 +87,15 @@ class RepositoryCollaborationController extends Controller
             });
 
             return response()->json(['data' => $pull->load('author:id,username,name')], 201);
-        });
+        }));
     }
 
     public function pull(Request $request, Repository $repository, int $pull): JsonResponse
     {
         Gate::authorize('view', $repository);
 
-        return $this->gitResponse(function () use ($repository, $pull): JsonResponse {
+        return $this->gitResponse(fn () => $this->mutationLock->run($repository, function () use ($repository, $pull): JsonResponse {
+            Gate::authorize('view', $repository);
             $record = $this->findPull($repository, $pull);
             $record = $this->workflow->reconcile($repository, $record);
             $comparison = null;
@@ -98,8 +108,8 @@ class RepositoryCollaborationController extends Controller
                 }
             }
 
-            return response()->json(['data' => $record->load('author:id,username,name'), 'comparison' => $comparison, 'comparison_error' => $error, 'can_manage' => auth()->id() === $repository->owner_id || auth()->id() === $record->author_id, 'can_merge' => auth()->id() === $repository->owner_id]);
-        });
+            return response()->json(['data' => $record->load('author:id,username,name'), 'comparison' => $comparison, 'comparison_error' => $error, 'can_manage' => auth()->id() === $repository->owner_id || auth()->id() === $record->author_id, 'can_merge' => auth()->id() === $repository->owner_id, 'protection' => $this->protections->status($repository, $record, $comparison['head_commit'] ?? null, auth()->id())]);
+        }));
     }
 
     public function updatePull(Request $request, Repository $repository, int $pull): JsonResponse
@@ -108,17 +118,22 @@ class RepositoryCollaborationController extends Controller
         $record = $this->findPull($repository, $pull);
         abort_unless($request->user()->id === $repository->owner_id || $request->user()->id === $record->author_id, 403);
         $input = $request->validate(['status' => ['required', Rule::in(['open', 'closed'])]]);
-        $updated = DB::transaction(function () use ($repository, $record, $input): int {
-            Repository::whereKey($repository->id)->lockForUpdate()->firstOrFail();
-            if ($input['status'] === 'open') {
-                abort_if(PullRequest::where('repository_id', $repository->id)->where('id', '!=', $record->id)->whereIn('status', ['open', 'merging'])->where('base_branch', $record->base_branch)->where('head_branch', $record->head_branch)->exists(), 409, 'Another open pull request already exists for these branches.');
-            }
+        $updated = $this->gitResponse(fn () => $this->mutationLock->run($repository, function () use ($repository, $record, $input): JsonResponse {
+            Gate::authorize('view', $repository);
+            $changed = DB::transaction(function () use ($repository, $record, $input): int {
+                Repository::whereKey($repository->id)->lockForUpdate()->firstOrFail();
+                if ($input['status'] === 'open') {
+                    abort_if(PullRequest::where('repository_id', $repository->id)->where('id', '!=', $record->id)->whereIn('status', ['open', 'merging'])->where('base_branch', $record->base_branch)->where('head_branch', $record->head_branch)->exists(), 409, 'Another open pull request already exists for these branches.');
+                }
 
-            return PullRequest::whereKey($record->id)->whereIn('status', ['open', 'closed'])->update(['status' => $input['status']]);
-        });
-        abort_unless($updated, 409, 'A merged or merging pull request cannot be reopened or closed.');
+                return PullRequest::whereKey($record->id)->whereIn('status', ['open', 'closed'])->update(['status' => $input['status']]);
+            });
+            abort_unless($changed, 409, 'A merged or merging pull request cannot be reopened or closed.');
 
-        return response()->json(['data' => $record->fresh()]);
+            return response()->json(['data' => $record->fresh()]);
+        }));
+
+        return $updated;
     }
 
     public function mergePull(Request $request, Repository $repository, int $pull): JsonResponse
@@ -168,18 +183,19 @@ class RepositoryCollaborationController extends Controller
         Gate::authorize('write', $repository);
         $input = $request->validate(['branch' => ['required', 'string', 'max:255']]);
 
-        return $this->gitResponse(function () use ($request, $repository, $input): JsonResponse {
+        return $this->gitResponse(fn () => $this->mutationLock->run($repository, function () use ($request, $repository, $input): JsonResponse {
             $hash = $this->workflow->branchCommit($repository, $input['branch']);
-            $run = DB::transaction(function () use ($request, $repository, $input, $hash): RepositoryActionRun {
+            $generation = $this->generations->ensure($repository, $input['branch']);
+            $run = DB::transaction(function () use ($request, $repository, $input, $hash, $generation): RepositoryActionRun {
                 Repository::whereKey($repository->id)->lockForUpdate()->firstOrFail();
                 abort_if(RepositoryActionRun::where('repository_id', $repository->id)->whereIn('status', ['queued', 'in_progress'])->exists(), 409, 'A check is already queued or running for this repository.');
 
-                return RepositoryActionRun::create(['repository_id' => $repository->id, 'actor_id' => $request->user()->id, 'branch' => $input['branch'], 'commit' => $hash, 'steps' => [], 'log' => 'Queued for the repository check worker.']);
+                return RepositoryActionRun::create(['repository_id' => $repository->id, 'actor_id' => $request->user()->id, 'branch' => $input['branch'], 'commit' => $hash, 'head_generation' => $generation, 'steps' => [], 'log' => 'Queued for the repository check worker.']);
             });
             RunRepositoryChecks::dispatch($run->id)->afterCommit();
 
             return response()->json(['data' => $run->fresh()], 202);
-        });
+        }));
     }
 
     public function cancelAction(Request $request, Repository $repository, int $run): JsonResponse

@@ -46,3 +46,5 @@ Phase documents retain their recorded version context. For new work, revisit the
 
 - [Private repository and workflow regression](privacy-and-concurrency-regression.md)
 - [Browser, bundle and operational regression](2027-01-01-browser-and-operations-regression.md)
+
+- [PB-06 protected branch and independent PR review verification](protected-branch-regression.md)

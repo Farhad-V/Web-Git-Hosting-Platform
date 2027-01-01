@@ -8,8 +8,11 @@ use App\Models\PullRequest;
 use App\Models\Repository;
 use App\Models\RepositoryActionRun;
 use App\Models\User;
+use App\Services\Git\BranchProtectionService;
 use App\Services\Git\GitCommandRunner;
 use App\Services\Git\RepositoryBrowserService;
+use App\Services\Git\RepositoryMutationLock;
+use App\Services\Git\RepositoryRefGeneration;
 use App\Services\Git\RepositoryStorageService;
 use App\Services\Git\RepositoryWorkflowService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -258,7 +261,7 @@ class RepositoryWorkflowTest extends TestCase
                 }
             };
             try {
-                (new RepositoryWorkflowService($runner, $storage))->merge($repository, $pull, $owner, $comparison['base_commit'], $comparison['head_commit']);
+                (new RepositoryWorkflowService($runner, $storage, app(RepositoryMutationLock::class), app(BranchProtectionService::class), app(RepositoryRefGeneration::class)))->merge($repository, $pull, $owner, $comparison['base_commit'], $comparison['head_commit']);
                 $this->fail('A concurrent change must prevent merging.');
             } catch (HttpException $exception) {
                 $this->assertSame(409, $exception->getStatusCode());
@@ -326,9 +329,138 @@ class RepositoryWorkflowTest extends TestCase
                 return $result;
             }
         };
-        $merged = (new RepositoryWorkflowService($runner, app(RepositoryStorageService::class)))->merge($repository, $pull, $owner, $comparison['base_commit'], $comparison['head_commit']);
+        $merged = (new RepositoryWorkflowService($runner, app(RepositoryStorageService::class), app(RepositoryMutationLock::class), app(BranchProtectionService::class), app(RepositoryRefGeneration::class)))->merge($repository, $pull, $owner, $comparison['base_commit'], $comparison['head_commit']);
         $this->assertSame('merged', $merged->status);
         $this->assertSame($merged->merge_commit, array_column(app(RepositoryBrowserService::class)->branches($repository), 'commit', 'name')['main']);
+    }
+
+    public function test_protected_branch_requires_current_non_author_review_and_latest_successful_checks(): void
+    {
+        $owner = User::factory()->create();
+        $reviewer = User::factory()->create();
+        $outsider = User::factory()->create();
+        $repo = $this->createRepositoryWithHistory($owner);
+        $pull = $this->propose($owner, $repo);
+        $ruleUrl = route('api.v1.repositories.branch-protections.save', $repo);
+        $detailUrl = route('api.v1.repositories.pulls.show', [$repo, $pull['id']]);
+        $reviewUrl = route('api.v1.repositories.pulls.reviews.store', [$repo, $pull['id']]);
+        $mergeUrl = route('api.v1.repositories.pulls.merge', [$repo, $pull['id']]);
+        $actionUrl = route('api.v1.repositories.actions.store', $repo);
+        $this->putJson($ruleUrl, ['branch' => 'missing', 'reviewer_username' => $reviewer->username])->assertUnprocessable();
+        $rule = $this->putJson($ruleUrl, ['branch' => 'main', 'reviewer_username' => $reviewer->username])->assertOk()->json('data');
+        $detail = $this->getJson($detailUrl)->assertOk()->assertJsonPath('protection.merge_allowed', false)->json();
+        $comparison = $detail['comparison'];
+        $payload = ['expected_base' => $comparison['base_commit'], 'expected_head' => $comparison['head_commit']];
+        $review = ['decision' => 'approved', 'expected_head' => $comparison['head_commit'], 'expected_generation' => $detail['protection']['head_generation']];
+        $this->postJson($mergeUrl, $payload)->assertConflict();
+        $this->postJson($reviewUrl, $review)->assertForbidden();
+
+        $this->actingAs($outsider, 'web')->getJson($detailUrl)->assertNotFound();
+        $this->putJson($ruleUrl, ['branch' => 'main', 'reviewer_username' => $outsider->username])->assertForbidden();
+        $this->postJson($reviewUrl, $review)->assertNotFound();
+        $this->actingAs($reviewer, 'web')->getJson($detailUrl)->assertOk()->assertJsonPath('protection.can_review', true);
+        $this->getJson(route('api.v1.repositories.index'))->assertOk()->assertJsonPath('data.0.id', $repo->id);
+        $this->postJson($mergeUrl, $payload)->assertForbidden();
+        $this->postJson($actionUrl, ['branch' => 'feature'])->assertForbidden();
+        $this->postJson($reviewUrl, $review)->assertOk();
+
+        $this->actingAs($owner, 'web')->getJson($detailUrl)->assertJsonPath('protection.review_status', 'approved')->assertJsonPath('protection.check_status', 'missing');
+        $this->postJson($mergeUrl, $payload)->assertConflict();
+        $run = $this->postJson($actionUrl, ['branch' => 'feature'])->assertAccepted()->json('data');
+        (new RunRepositoryChecks($run['id']))->handle(app(GitCommandRunner::class), app(RepositoryStorageService::class));
+        $this->getJson($detailUrl)->assertJsonPath('protection.merge_allowed', true);
+
+        // A newer failed run supersedes success even when the exact head is unchanged.
+        $latest = $this->postJson($actionUrl, ['branch' => 'feature'])->assertAccepted()->json('data');
+        RepositoryActionRun::whereKey($latest['id'])->update(['status' => 'failure', 'finished_at' => now()]);
+        $this->getJson($detailUrl)->assertJsonPath('protection.check_status', 'failure');
+        $this->postJson($mergeUrl, $payload)->assertConflict();
+
+        // Simulate push-away/back using the same reviewed object; generation still changes.
+        app(RepositoryRefGeneration::class)->rotate($repo, 'feature');
+        $this->getJson($detailUrl)->assertJsonPath('protection.review_status', 'stale')->assertJsonPath('protection.check_status', 'stale');
+        $this->postJson($mergeUrl, $payload)->assertConflict();
+        $detail = $this->actingAs($reviewer, 'web')->getJson($detailUrl)->json();
+        $this->postJson($reviewUrl, $review)->assertConflict();
+        $review['expected_generation'] = $detail['protection']['head_generation'];
+        $this->postJson($reviewUrl, $review)->assertOk();
+
+        // Owner nomination change dismisses the previous approval; author cannot self-approve.
+        $this->actingAs($owner, 'web')->putJson($ruleUrl, ['branch' => 'main', 'reviewer_username' => $owner->username])->assertOk();
+        $this->postJson($reviewUrl, $review)->assertForbidden();
+        $this->actingAs($reviewer, 'web')->getJson($detailUrl)->assertNotFound();
+        $this->actingAs($owner, 'web')->putJson($ruleUrl, ['branch' => 'main', 'reviewer_username' => $reviewer->username])->assertOk();
+        $this->getJson($detailUrl)->assertJsonPath('protection.merge_allowed', false);
+        $this->actingAs($reviewer, 'web')->postJson($reviewUrl, $review)->assertOk();
+        $this->actingAs($owner, 'web');
+        $run = $this->postJson($actionUrl, ['branch' => 'feature'])->assertAccepted()->json('data');
+        (new RunRepositoryChecks($run['id']))->handle(app(GitCommandRunner::class), app(RepositoryStorageService::class));
+        $this->getJson($detailUrl)->assertJsonPath('protection.merge_allowed', true);
+        $response = $this->postJson($mergeUrl, $payload)->assertOk()->assertJsonPath('data.status', 'merged');
+        $this->assertSame($rule['id'], $response->json('data.merge_policy.rule_id'));
+        $this->assertSame($run['id'], $response->json('data.merge_policy.check_run_id'));
+        $this->assertSame('approved', $response->json('data.merge_policy.review_decision'));
+        $this->assertSame('success', $response->json('data.merge_policy.check_result'));
+        $this->assertSame($comparison['head_commit'], $response->json('data.merge_policy.head_commit'));
+        $this->postJson($mergeUrl, $payload)->assertOk()->assertJsonPath('data.merge_commit', $response->json('data.merge_commit'));
+        $this->actingAs($reviewer, 'web')->postJson($reviewUrl, $review)->assertConflict();
+    }
+
+    public function test_protection_rule_scope_and_review_withdrawal_block_prepared_merge_retry(): void
+    {
+        $owner = User::factory()->create();
+        $reviewer = User::factory()->create();
+        $repo = $this->createRepositoryWithHistory($owner);
+        $pull = $this->propose($owner, $repo);
+        $ruleUrl = route('api.v1.repositories.branch-protections.save', $repo);
+        $rule = $this->putJson($ruleUrl, ['branch' => 'main', 'reviewer_username' => $reviewer->username])->assertOk()->json('data');
+        $detailUrl = route('api.v1.repositories.pulls.show', [$repo, $pull['id']]);
+        $reviewUrl = route('api.v1.repositories.pulls.reviews.store', [$repo, $pull['id']]);
+        $mergeUrl = route('api.v1.repositories.pulls.merge', [$repo, $pull['id']]);
+        $detail = $this->actingAs($reviewer, 'web')->getJson($detailUrl)->json();
+        $comparison = $detail['comparison'];
+        $review = ['decision' => 'approved', 'expected_head' => $comparison['head_commit'], 'expected_generation' => $detail['protection']['head_generation']];
+        $this->postJson($reviewUrl, $review)->assertOk();
+        $review['expected_generation'] = $this->getJson($detailUrl)->json('protection.head_generation');
+        $this->actingAs($owner, 'web');
+        $run = $this->postJson(route('api.v1.repositories.actions.store', $repo), ['branch' => 'feature'])->assertAccepted()->json('data');
+        (new RunRepositoryChecks($run['id']))->handle(app(GitCommandRunner::class), app(RepositoryStorageService::class));
+
+        // Durable prepared state, without committing the native target ref.
+        $path = app(RepositoryStorageService::class)->resolveExisting($repo);
+        $runner = app(GitCommandRunner::class);
+        $tree = $runner->run('test-prepared-tree', ['--git-dir='.$path, 'merge-tree', '--write-tree', $comparison['base_commit'], $comparison['head_commit']]);
+        $prepared = $runner->run('test-prepared-commit', ['--git-dir='.$path, '-c', 'user.name=QA', '-c', 'user.email=qa@example.test', 'commit-tree', $tree, '-p', $comparison['base_commit'], '-p', $comparison['head_commit'], '-m', 'Prepared merge']);
+        PullRequest::whereKey($pull['id'])->update(['status' => 'merging', 'merge_base' => $comparison['base_commit'], 'merge_head' => $comparison['head_commit'], 'merge_commit' => $prepared]);
+        $this->actingAs($reviewer, 'web')->postJson($reviewUrl, [...$review, 'decision' => 'changes_requested'])->assertOk();
+        $this->actingAs($owner, 'web')->postJson($mergeUrl, ['expected_base' => $comparison['base_commit'], 'expected_head' => $comparison['head_commit']])->assertConflict();
+        $this->assertSame($comparison['base_commit'], array_column(app(RepositoryBrowserService::class)->branches($repo), 'commit', 'name')['main']);
+        $this->postJson(route('api.v1.repositories.branches.store', $repo), ['name' => 'main', 'source' => 'feature'])->assertConflict();
+        $this->postJson(route('api.v1.repositories.branches.store', $repo), ['name' => 'main-preview', 'source' => 'feature'])->assertCreated();
+        $otherRepo = Repository::factory()->create(['owner_id' => $owner->id]);
+        app(RepositoryStorageService::class)->initialize($otherRepo);
+        $this->deleteJson(route('api.v1.repositories.branch-protections.destroy', [$otherRepo, $rule['id']]))->assertNotFound();
+        $this->actingAs($reviewer, 'web')->postJson($reviewUrl, $review)->assertOk();
+        $this->actingAs($owner, 'web')->postJson($mergeUrl, ['expected_base' => $comparison['base_commit'], 'expected_head' => $comparison['head_commit']])->assertOk()->assertJsonPath('data.merge_commit', $prepared)->assertJsonPath('data.merge_policy.check_run_id', $run['id']);
+        $this->deleteJson(route('api.v1.repositories.branch-protections.destroy', [$repo, $rule['id']]))->assertOk();
+        $this->actingAs($reviewer, 'web')->getJson($detailUrl)->assertNotFound();
+    }
+
+    public function test_interrupted_native_writer_marker_fails_closed_until_verified_local_recovery(): void
+    {
+        $owner = User::factory()->create();
+        $reviewer = User::factory()->create();
+        $repo = $this->createRepositoryWithHistory($owner);
+        $path = app(RepositoryStorageService::class)->resolveExisting($repo);
+        $marker = $path.DIRECTORY_SEPARATOR.'gitforge-mutation-inflight';
+        File::put($marker, 'simulated-orphaned-native-request');
+        $this->actingAs($owner, 'web')->putJson(route('api.v1.repositories.branch-protections.save', $repo), ['branch' => 'main', 'reviewer_username' => $reviewer->username])->assertStatus(503);
+        $this->assertFileExists($marker);
+        // In this fixture no child writer exists. An operator must establish that
+        // fact before removing a marker on a real single-host deployment.
+        File::delete($marker);
+        $this->putJson(route('api.v1.repositories.branch-protections.save', $repo), ['branch' => 'main', 'reviewer_username' => $reviewer->username])->assertOk();
+        $this->assertFileDoesNotExist($marker);
     }
 
     private function createRepositoryWithHistory(

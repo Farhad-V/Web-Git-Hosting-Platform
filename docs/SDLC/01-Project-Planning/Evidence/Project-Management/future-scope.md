@@ -1,12 +1,12 @@
 # Future scope
 
-These are options for future planning, not implemented capabilities or scheduled commitments.
+These are historical options for future planning. The owner selected the bounded protected-branch/review slice of PB-06; other options remain unprioritized and outside implementation.
 
 | Option | Decisions needed before delivery |
 | --- | --- |
 | Organizations and team permissions | Membership model, roles, repository policies, and migration strategy |
 | Fork and cross-repository pull requests | Ownership boundaries, ref access, comparison, and authorization |
-| Reviews and protected branches | Approval rules, exemptions, required checks, and atomic enforcement |
+| Reviews and protected branches | Selected bounded candidate: exact branch, one nominated non-author reviewer, mandatory current-head built-in checks, no owner bypass while rule active. |
 | Arbitrary CI runners or workflow YAML | Isolation, secret handling, execution limits, trust boundaries, and operator model |
 | SSH transport | Key lifecycle, command restrictions, authentication, and deployment |
 | Repository archive/deletion | Recovery window, retention, authorization, and coordinated storage handling |
@@ -16,7 +16,7 @@ The selected Actions implementation runs built-in repository checks only. Changi
 
 ## PB-06 / issue #168: proposed acceptance boundaries
 
-This is refinement for an owner decision, not a feature commitment. Select one vertical slice and explicitly approve scope, actor model, migration, threat model and release gate before implementation.
+This table captures the original refinement. The owner selected the reviews/protected-branch vertical slice, with one nominated reviewer and no exemption while a rule is enabled.
 
 | Candidate | Proposed measurable acceptance criteria |
 | --- | --- |
@@ -27,4 +27,4 @@ This is refinement for an owner decision, not a feature commitment. Select one v
 | Archive/deletion | Explicit archive/read-only versus deletion and recovery-window semantics; owner-only authorization; no orphan DB or Git storage after interruption; coordinated backup/restore and idempotent retries. |
 | Arbitrary runners / distributed storage | Do not implement as part of this backlog item. First separate security design, execution isolation, resource limits, secrets, worker trust and recovery contract; then owner approval and isolated integration tests. |
 
-Recommendation: reviews and protected branches would extend the already delivered pull-request workflow with the smallest meaningful authorization slice. No acceptance criterion is yet delivered, and #168 remains open until the owner selects the next capability.
+Selected #168 candidate: [protected branches and reviews](../../../05-Implementation/Evidence/Features/protected-branches-and-reviews.md). The selected scope is implemented and requires CI/review before merge; organizations, forks, SSH, arbitrary runners, deletion and distributed storage remain excluded. No new release or deployment is implied.

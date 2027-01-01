@@ -1,0 +1,122 @@
+[
+  {
+    "name": "settings",
+    "width": 1280,
+    "dark": false,
+    "violations": []
+  },
+  {
+    "name": "settings",
+    "width": 1280,
+    "dark": true,
+    "violations": []
+  },
+  {
+    "name": "blocked",
+    "width": 1280,
+    "dark": false,
+    "violations": []
+  },
+  {
+    "name": "blocked",
+    "width": 1280,
+    "dark": true,
+    "violations": []
+  },
+  {
+    "name": "reviewer",
+    "width": 1280,
+    "dark": false,
+    "violations": []
+  },
+  {
+    "name": "reviewer",
+    "width": 1280,
+    "dark": true,
+    "violations": []
+  },
+  {
+    "name": "merged",
+    "width": 1280,
+    "dark": false,
+    "violations": []
+  },
+  {
+    "name": "merged",
+    "width": 1280,
+    "dark": true,
+    "violations": []
+  },
+  {
+    "name": "settings",
+    "width": 390,
+    "dark": false,
+    "violations": []
+  },
+  {
+    "name": "settings",
+    "width": 390,
+    "dark": true,
+    "violations": []
+  },
+  {
+    "name": "settings",
+    "width": 320,
+    "dark": false,
+    "violations": []
+  },
+  {
+    "name": "settings",
+    "width": 320,
+    "dark": true,
+    "violations": []
+  },
+  {
+    "name": "blocked",
+    "width": 390,
+    "dark": false,
+    "violations": []
+  },
+  {
+    "name": "blocked",
+    "width": 390,
+    "dark": true,
+    "violations": []
+  },
+  {
+    "name": "reviewer",
+    "width": 390,
+    "dark": false,
+    "violations": []
+  },
+  {
+    "name": "reviewer",
+    "width": 390,
+    "dark": true,
+    "violations": []
+  },
+  {
+    "name": "reviewer",
+    "width": 320,
+    "dark": false,
+    "violations": []
+  },
+  {
+    "name": "reviewer",
+    "width": 320,
+    "dark": true,
+    "violations": []
+  },
+  {
+    "name": "merged",
+    "width": 390,
+    "dark": false,
+    "violations": []
+  },
+  {
+    "name": "merged",
+    "width": 390,
+    "dark": true,
+    "violations": []
+  }
+]

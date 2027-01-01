@@ -25,6 +25,11 @@ import {
 import type { Repository } from '../../types/repository'
 import { RepositoryBrowser } from './RepositoryBrowser'
 import { RepositorySettingsForm } from './RepositorySettingsForm'
+const RepositoryProtectionSettings = lazy(() =>
+  import('./RepositoryCollaboration').then((module) => ({
+    default: module.RepositoryProtectionSettings,
+  })),
+)
 const RepositoryBranches = lazy(() =>
   import('./RepositoryCollaboration').then((module) => ({
     default: module.RepositoryBranches,
@@ -183,7 +188,14 @@ export function RepositoryWorkspace({
         )}
       </Suspense>
       {tab === 'settings' && isOwner && (
-        <RepositorySettingsForm repository={repository} onUpdated={onUpdated} />
+        <>
+          <RepositorySettingsForm repository={repository} onUpdated={onUpdated} />
+          <div className="mt-6">
+            <Suspense fallback={<p role="status" className="glass-panel rounded-xl p-6">Loading branch protection…</p>}>
+              <RepositoryProtectionSettings repository={repository} />
+            </Suspense>
+          </div>
+        </>
       )}
     </>
   )
