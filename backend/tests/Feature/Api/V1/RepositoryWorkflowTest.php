@@ -13,6 +13,7 @@ use App\Services\Git\RepositoryBrowserService;
 use App\Services\Git\RepositoryStorageService;
 use App\Services\Git\RepositoryWorkflowService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Queue;
 use Illuminate\Support\Str;
@@ -121,6 +122,28 @@ class RepositoryWorkflowTest extends TestCase
         $this->getJson($url)->assertOk()->assertJsonPath('data.status', 'merged');
     }
 
+    public function test_contending_merge_cannot_change_refs_and_retry_is_idempotent(): void
+    {
+        $owner = User::factory()->create();
+        $repository = $this->createRepositoryWithHistory($owner);
+        $pull = $this->propose($owner, $repository);
+        $comparison = $this->getJson(route('api.v1.repositories.pulls.show', [$repository, $pull['id']]))->json('comparison');
+        $url = route('api.v1.repositories.pulls.merge', [$repository, $pull['id']]);
+        $payload = ['expected_base' => $comparison['base_commit'], 'expected_head' => $comparison['head_commit']];
+        $lock = Cache::lock('repository-merge-'.$repository->id, 120);
+        $this->assertTrue($lock->get());
+        try {
+            $this->postJson($url, $payload)->assertStatus(503);
+            $this->assertSame($comparison['base_commit'], array_column(app(RepositoryBrowserService::class)->branches($repository), 'commit', 'name')['main']);
+            $this->assertSame('open', PullRequest::findOrFail($pull['id'])->status);
+        } finally {
+            $lock->release();
+        }
+        $merged = $this->postJson($url, $payload)->assertOk()->json('data.merge_commit');
+        $this->postJson($url, $payload)->assertOk()->assertJsonPath('data.merge_commit', $merged);
+        $this->assertSame($merged, array_column(app(RepositoryBrowserService::class)->branches($repository), 'commit', 'name')['main']);
+    }
+
     public function test_unreviewed_branch_changes_and_conflicts_do_not_move_base(): void
     {
         $owner = User::factory()->create();
@@ -194,7 +217,8 @@ class RepositoryWorkflowTest extends TestCase
     {
         $repository = Repository::factory()->create();
         foreach (['repositories.pulls', 'repositories.actions'] as $route) {
-            $this->getJson(route('api.v1.'.$route, $repository))->assertNotFound();
+            $response = $this->getJson(route('api.v1.'.$route, $repository))->assertNotFound();
+            $this->assertTrue($response->headers->hasCacheControlDirective('no-store'));
         }
         $this->postJson(route('api.v1.repositories.pulls.store', $repository), ['title' => 'No'])->assertUnauthorized();
         $this->postJson(route('api.v1.repositories.actions.store', $repository), ['branch' => 'main'])->assertUnauthorized();

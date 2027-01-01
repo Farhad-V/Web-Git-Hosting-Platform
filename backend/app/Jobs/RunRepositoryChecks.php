@@ -8,6 +8,7 @@ use App\Services\Git\GitCommandRunner;
 use App\Services\Git\RepositoryStorageService;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Queue\Queueable;
+use Illuminate\Support\Facades\Log;
 use Throwable;
 
 class RunRepositoryChecks implements ShouldQueue
@@ -54,7 +55,12 @@ class RunRepositoryChecks implements ShouldQueue
             $steps[] = ['name' => $name ?? 'Repository storage', 'status' => 'failure'];
             $log .= "\nFAIL: A repository check failed or timed out. Ask the repository owner to check server diagnostics.";
             RepositoryActionRun::whereKey($run->id)->where('status', 'in_progress')->update(['status' => 'failure', 'steps' => json_encode($steps), 'log' => $log, 'finished_at' => now()]);
-            report($exception);
+            Log::error('repository_action_failed', [
+                'event' => 'repository_action_failed',
+                'run_id' => $run->id,
+                'repository_id' => $run->repository_id,
+                'exception_class' => $exception::class,
+            ]);
         }
     }
 

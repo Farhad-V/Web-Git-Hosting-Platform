@@ -182,3 +182,7 @@ Normal application rollback changes application code only. It must not casually 
 GitForge V1.0.0 is validated as a reproducible production-ready repository package. A paid VPS, public DNS name and public certificate are optional demonstration infrastructure; they are not required for M6 completion. The same package is ready to be attached to a real Linux host later.
 
 Formal M6 evidence is maintained in `docs/SDLC/07-Deployment-Release/`.
+
+### Privacy-aware ingress diagnostics
+
+The sample Nginx access log deliberately excludes raw URL paths, query strings, request headers and referrers. Upstream error logs use critical severity; restrict their access and retention because infrastructure failures can still include request details. Laravel request logs retain correlation IDs, named route templates, status and exception class rather than user-supplied names, Git arguments, SQL bindings or exception payloads. Keep production debug disabled; do not enable verbose proxy or SQL logging on private repository traffic.

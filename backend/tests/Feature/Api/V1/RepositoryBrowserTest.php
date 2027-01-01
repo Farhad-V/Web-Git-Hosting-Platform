@@ -954,6 +954,8 @@ class RepositoryBrowserTest extends TestCase
         $url = route('api.v1.repositories.pdf', ['repository' => $repository, 'branch' => 'main', 'path' => 'manual.pdf']);
         $response = $this->actingAs($owner, 'web')->get($url);
         $response->assertOk()->assertHeader('Content-Type', 'application/pdf')->assertHeader('X-Content-Type-Options', 'nosniff');
+        $this->assertTrue($response->headers->hasCacheControlDirective('private'));
+        $this->assertTrue($response->headers->hasCacheControlDirective('no-store'));
         $temporary = $response->baseResponse->getFile()->getPathname();
         try {
             $this->assertSame(hash('sha256', $content), hash_file('sha256', $temporary));
@@ -971,8 +973,14 @@ class RepositoryBrowserTest extends TestCase
     {
         $repository = Repository::factory()->privateRepository()->create();
         $url = route('api.v1.repositories.pdf', ['repository' => $repository, 'path' => 'manual.pdf']);
-        $this->getJson($url)->assertNotFound();
-        $this->actingAs(User::factory()->create(), 'web')->getJson($url)->assertNotFound();
+        foreach ([null, User::factory()->create()] as $actor) {
+            if ($actor !== null) {
+                $this->actingAs($actor, 'web');
+            }
+            $response = $this->getJson($url)->assertNotFound();
+            $this->assertTrue($response->headers->hasCacheControlDirective('private'));
+            $this->assertTrue($response->headers->hasCacheControlDirective('no-store'));
+        }
     }
 
     public function test_tags_are_paginated_and_rename_preserves_git_history(): void

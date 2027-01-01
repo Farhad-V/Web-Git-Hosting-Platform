@@ -80,6 +80,9 @@ class GitSmartHttpTest extends TestCase
                 'nosniff',
             );
 
+        $this->assertTrue($response->headers->hasCacheControlDirective('private'));
+        $this->assertTrue($response->headers->hasCacheControlDirective('no-store'));
+
         $cacheControl = (string) $response->headers->get(
             'Cache-Control',
         );
