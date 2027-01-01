@@ -1,24 +1,22 @@
 # GitForge — Web Git Hosting Platform
 
-![Technology skills: PHP 8.4, Laravel 12, PostgreSQL 18, REST API, Git Smart HTTP, React 19, TypeScript, Vite, PHPUnit, Vitest, GitHub Actions](docs/prototype/images/technology-skills.svg)
+[**▶ Open live Interactive Prototype / Demo**](https://farhad-v.github.io/Web-Git-Hosting-Platform/)
 
-GitForge manages real Git repositories through a web interface and Smart HTTP. It uses an owner-centric repository permission model and does not require public hosting.
+*Opens the interactive demo at sample sign-in. Choose a fictional account and click Sign in, or browse public repositories.*
 
 ## Interactive prototype preview
 
-[**Open the live interactive prototype**](https://farhad-v.github.io/Web-Git-Hosting-Platform/) · [All screens and verification](docs/prototype/README.md) · [Design system](docs/prototype/DESIGN.md)
+[![Open the GitForge interactive demo — populated repository workspace](docs/prototype/images/code-browser.jpg)](https://farhad-v.github.io/Web-Git-Hosting-Platform/)
 
-*Screenshots from the interactive prototype using fictional sample data, not a live Git service. Start at simulated sign-in, then browse the populated workspace.*
+[![Open the same interactive demo — sample sign-in](docs/prototype/images/login.jpg)](https://farhad-v.github.io/Web-Git-Hosting-Platform/)
 
-[![Repository and file browser prototype](docs/prototype/images/code-browser.jpg)](https://farhad-v.github.io/Web-Git-Hosting-Platform/)
+The preview images are clickable links to the **same live prototype**, using fictional data and no real Git service.
 
-| Sample sign-in | Repository dashboard |
-| :--- | :--- |
-| [![Sign-in screen](docs/prototype/images/login.jpg)](docs/prototype/images/login.jpg) | [![Populated owner dashboard](docs/prototype/images/dashboard.jpg)](docs/prototype/images/dashboard.jpg) |
-| **Pull request review** | **Public visitor view** |
-| [![Pull request comparison](docs/prototype/images/pull-request-review.jpg)](docs/prototype/images/pull-request-review.jpg) | [![Read-only public repository view](docs/prototype/images/visitor-view.jpg)](docs/prototype/images/visitor-view.jpg) |
+[Static dashboard screenshot](docs/prototype/images/dashboard.jpg) · [Pull request review](docs/prototype/images/pull-request-review.jpg) · [Public visitor](docs/prototype/images/visitor-view.jpg) · [Dark theme](docs/prototype/images/code-dark.jpg) · [Mobile screenshot](docs/prototype/images/code-mobile.jpg) · [All screens and verification](docs/prototype/README.md) · [Design system](docs/prototype/DESIGN.md)
 
-[Dark theme preview](docs/prototype/images/code-dark.jpg) · [Mobile preview](docs/prototype/images/code-mobile.jpg)
+![Technology skills: PHP 8.4, Laravel 12, PostgreSQL 18, REST API, Git Smart HTTP, React 19, TypeScript, Vite, PHPUnit, Vitest, GitHub Actions](docs/prototype/images/technology-skills.svg)
+
+GitForge manages real Git repositories through a web interface and Smart HTTP. It uses an owner-centric repository permission model and does not require public hosting.
 
 ## Implemented features
 

@@ -1,5 +1,11 @@
 # Engineering documentation
 
+[**▶ Open live Interactive Prototype / Demo**](https://farhad-v.github.io/Web-Git-Hosting-Platform/)
+
+[![Open live GitForge demo — repository browser preview](prototype/images/code-browser.jpg)](https://farhad-v.github.io/Web-Git-Hosting-Platform/)
+
+*Start at fictional sample sign-in. The image opens the same live interactive prototype; no setup or real credentials are required.*
+
 GitForge is a self-hosted Laravel API and React/TypeScript web Git platform backed by PostgreSQL and native managed bare repositories. The documentation follows the eight shared SDLC phases, with numbered outputs, project-specific evidence and a separate interactive static demo.
 
 | Phase | Main engineering output |
