@@ -1,10 +1,15 @@
 """Render and verify the checked-in PlantUML documentation catalog."""
 import argparse
+import base64
 import hashlib
 import json
 import os
+import re
 import subprocess
+import shutil
+import tempfile
 import xml.etree.ElementTree as ET
+import zlib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -19,6 +24,31 @@ def resolve(relative):
         raise ValueError('Diagram path outside docs: ' + relative)
     return path
 
+def normalized_source(text):
+    """Match the pinned PlantUML renderer's metadata representation."""
+    lines = text.strip().splitlines()
+    if lines and re.fullmatch(r'1\.\d{4}\.\d+', lines[-1]):
+        lines.pop()
+    while lines and not lines[-1].strip():
+        lines.pop()
+    if lines and lines[0].startswith('@start') and lines[-1].startswith('@end'):
+        lines = lines[1:-1]
+    # PlantUML 1.2026.10 renders the en dash as ASCII hyphen in two preprocessed diagrams.
+    return '\n'.join(lines).strip().replace('–', '-')
+
+
+def verify_embedded_source(svg, source, relative):
+    match = re.search(r'<\?plantuml-src ([^?]+)\?>', svg)
+    if not match:
+        raise ValueError('Missing embedded PlantUML source: ' + relative)
+    encoded = match.group(1).translate(str.maketrans(
+        '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz-_',
+        'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/'))
+    decoded = zlib.decompress(base64.b64decode(encoded + '=' * (-len(encoded) % 4)), -15).decode('utf-8')
+    if normalized_source(decoded) != normalized_source(source):
+        raise ValueError('Stale SVG source metadata; regenerate: ' + relative)
+
+
 def verify(records, hashes=True):
     seen = set()
     for item in records:
@@ -31,6 +61,7 @@ def verify(records, hashes=True):
                    (('@startuml', '@enduml'), ('@startsalt', '@endsalt'))):
             raise ValueError('Invalid source boundaries: ' + item['source'])
         svg = image.read_text(encoding='utf-8')
+        verify_embedded_source(svg, text, item['image'])
         xml = ET.fromstring(svg)
         if xml.tag != '{http://www.w3.org/2000/svg}svg':
             raise ValueError('Invalid SVG: ' + item['image'])
@@ -54,10 +85,31 @@ def verify(records, hashes=True):
         if '```mermaid' in document.read_text(encoding='utf-8'):
             raise ValueError('Unconverted Mermaid block: ' + str(document))
 
+def compile_isolated(records, jar):
+    """Render every source away from the worktree and validate every generated SVG."""
+    with tempfile.TemporaryDirectory(prefix='gitforge-plantuml-') as temporary:
+        root = Path(temporary)
+        for record in records:
+            destination = root / record['source']
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(resolve(record['source']), destination)
+        subprocess.run(['java', '-Djava.awt.headless=true', '-jar', str(jar.resolve()),
+                        '--svg', '--no-error-image', '-charset', 'UTF-8',
+                        'docs/**/*.puml'], cwd=root, check=True)
+        for record in records:
+            image = root / record['source']
+            svg = image.with_suffix('.svg').read_text(encoding='utf-8')
+            if ET.fromstring(svg).tag != '{http://www.w3.org/2000/svg}svg':
+                raise ValueError('Invalid compiled SVG: ' + record['source'])
+            verify_embedded_source(svg, (root / record['source']).read_text(encoding='utf-8'), record['source'])
+        print(f'Compiled and validated {len(records)} fresh SVGs in temporary storage.')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--render', action='store_true')
     parser.add_argument('--verify', action='store_true')
+    parser.add_argument('--compile', action='store_true')
     parser.add_argument('--jar', type=Path)
     args = parser.parse_args()
     records = json.loads(MANIFEST.read_text(encoding='utf-8'))
@@ -75,6 +127,10 @@ def main():
             item['image_sha256'] = digest(resolve(item['image']))
         MANIFEST.write_text(json.dumps(records, indent=2) + '\n', encoding='utf-8', newline='')
     verify(records)
+    if args.compile:
+        if not args.jar or not args.jar.is_file():
+            parser.error('--compile requires an existing official PlantUML --jar')
+        compile_isolated(records, args.jar)
     print(f'Verified {len(records)} PlantUML sources, SVG previews, hashes, and document references.')
 
 if __name__ == '__main__':

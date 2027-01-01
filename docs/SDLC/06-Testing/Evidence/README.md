@@ -41,3 +41,8 @@ The workstream summaries complement the detailed phase documents below; historic
 - [M5 Milestone Review](21-m5-milestone-review.md)
 
 Phase documents retain their recorded version context. For new work, revisit the affected requirements and record fresh candidate-specific verification. Return to the [SDLC index](../../README.md).
+
+### 2027-01-01 candidate regression evidence
+
+- [Private repository and workflow regression](privacy-and-concurrency-regression.md)
+- [Browser, bundle and operational regression](2027-01-01-browser-and-operations-regression.md)

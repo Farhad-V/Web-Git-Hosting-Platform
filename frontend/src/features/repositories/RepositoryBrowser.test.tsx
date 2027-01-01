@@ -313,7 +313,7 @@ describe(
           'button',
           {
             name:
-              /view commit 0123456/i,
+              /initial repository content.*0123456/i,
           },
         )
 

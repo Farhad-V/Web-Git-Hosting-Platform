@@ -230,13 +230,13 @@ describe('App', () => {
     ).not.toBeInTheDocument()
   })
 
-  it('allows the public repository route without authentication', () => {
+  it('allows the public repository route without authentication', async () => {
     renderApp(
       '/repositories/36',
     )
 
     expect(
-      screen.getByRole(
+      await screen.findByRole(
         'heading',
         {
           name:

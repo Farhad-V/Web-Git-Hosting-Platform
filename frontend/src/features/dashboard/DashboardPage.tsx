@@ -171,6 +171,7 @@ export function DashboardPage() {
           <Link
             className="flex shrink-0 items-center gap-2 font-semibold text-[var(--text)]"
             to="/dashboard"
+            aria-label="GitForge dashboard"
           >
             <span className="grid size-9 place-items-center rounded-lg bg-blue-600">
               <GitBranch
@@ -231,6 +232,7 @@ export function DashboardPage() {
 
           <button
             className="inline-flex shrink-0 items-center gap-2 rounded-lg border border-[var(--border)] px-3 py-2 text-sm font-medium text-[var(--text)] transition hover:bg-[var(--subtle)] hover:text-[var(--text)] disabled:opacity-60"
+            aria-label={isLoggingOut ? 'Signing out' : 'Sign out'}
             disabled={
               isLoggingOut
             }

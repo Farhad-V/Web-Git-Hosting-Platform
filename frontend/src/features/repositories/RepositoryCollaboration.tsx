@@ -701,7 +701,7 @@ function PullRequestDetail({
                 Reviewed commits: {comparison.base_commit.slice(0, 7)} →{' '}
                 {comparison.head_commit.slice(0, 7)}
               </p>
-              <pre className="mt-3 max-h-[32rem] overflow-auto rounded-lg bg-[var(--inset)] p-4 text-xs leading-6">
+              <pre tabIndex={0} role="region" aria-label="Pull request changes" className="mt-3 max-h-[32rem] overflow-auto rounded-lg bg-[var(--inset)] p-4 text-xs leading-6">
                 {comparison.diff ||
                   'No file changes. This pull request adds commit history.'}
               </pre>
@@ -1045,7 +1045,7 @@ function ActionDetail({
             </div>
           ))}
           <h3 className="font-semibold">Run log</h3>
-          <pre className="max-h-96 overflow-auto whitespace-pre-wrap break-words rounded-lg bg-[var(--inset)] p-4 text-xs leading-6">
+          <pre tabIndex={0} role="region" aria-label="Actions run log" className="max-h-96 overflow-auto whitespace-pre-wrap break-words rounded-lg bg-[var(--inset)] p-4 text-xs leading-6">
             {run.log || 'No log output yet.'}
           </pre>
         </>

@@ -4,6 +4,7 @@ on:
   push:
     branches: [main]
     paths:
+      - '**/*.md'
       - 'docs/**'
       - 'scripts/docs/**'
       - '.gitattributes'
@@ -11,6 +12,7 @@ on:
   pull_request:
     branches: [main]
     paths:
+      - '**/*.md'
       - 'docs/**'
       - 'scripts/docs/**'
       - '.gitattributes'
@@ -23,8 +25,23 @@ jobs:
   diagram-catalog:
     name: PlantUML sources and SVG catalog
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v5
+      - name: Verify exact-case documentation links
+        run: python3 scripts/docs/check_links.py
       - name: Verify source and preview consistency
         run: python3 scripts/docs/diagrams.py --verify
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Install Graphviz and pinned PlantUML
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y graphviz
+          curl --fail --location --retry 2 -o "$RUNNER_TEMP/plantuml.jar" https://github.com/plantuml/plantuml/releases/download/v1.2026.10/plantuml-1.2026.10.jar
+          echo "e9bc9e6b2eb715e8c0c929f3dcb5fc1923be13f37599b09c293c66d354e88686  $RUNNER_TEMP/plantuml.jar" | sha256sum --check
+          java -jar "$RUNNER_TEMP/plantuml.jar" --version
+      - name: Compile all sources and validate generated SVGs
+        run: python3 scripts/docs/diagrams.py --compile --jar "$RUNNER_TEMP/plantuml.jar"

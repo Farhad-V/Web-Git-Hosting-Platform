@@ -32,3 +32,9 @@ Historical diagram syntax was repaired for Markdown-escaped characters, HTML whi
 Markdown is stored as UTF-8. GitHub and local Markdown viewers choose the body font; document formatting should use headings, paragraphs, consecutive table rows, and fenced code rather than embedded font styles. Do not paste HTML whitespace entities or encoding-corrupted punctuation into code examples.
 
 Current UML diagrams use the coherent high-contrast dark theme (#0B1422 canvas, #7DD3FC connections, cyan titles, teal persistence, purple authorization, amber failure and recovery). Historical SALT wireframes use their original light control rendering and 1.25 scaling: tested dark/reverse settings produced unreadable labels or controls, so preserving the original wireframe contrast is intentional. SVG previews preserve vector text; open the SVG separately and zoom when a wide diagram becomes small inside the Markdown column. Regenerate the previews and catalog hashes after editing typography.
+
+### CI validation
+
+The documentation workflow checks repository-relative Markdown paths and anchors (including exact case), validates both source/image hashes and the SVG's embedded source metadata, then renders every diagram into temporary storage with the pinned compiler and validates the generated SVGs. The renderer is version 1.2026.10, SHA-256 `e9bc9e6b2eb715e8c0c929f3dcb5fc1923be13f37599b09c293c66d354e88686`; Java 21 and Graphviz are used. This avoids brittle pixel equality across Graphviz/font versions while rejecting stale embedded source. The two en-dash-to-hyphen normalizations are identical to the pinned renderer's preprocessor.
+
+Run locally: `python3 scripts/docs/check_links.py`, `python3 scripts/docs/diagrams.py --verify`, and `python3 scripts/docs/diagrams.py --compile --jar /path/to/plantuml-1.2026.10.jar`.

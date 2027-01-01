@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react'
 import { HomeHero } from './components/HomeHero'
 import { ThemeToggle } from './components/ThemeToggle'
 import {
@@ -12,15 +13,16 @@ import {
   Star,
 } from 'lucide-react'
 import { Link, Navigate, Route, Routes } from 'react-router-dom'
-import { PersonalAccessTokensPage } from './features/access-tokens/PersonalAccessTokensPage'
 import {
   GuestRoute,
   ProtectedRoute,
 } from './features/auth/AuthRoutes'
 import { LoginPage } from './features/auth/LoginPage'
 import { RegisterPage } from './features/auth/RegisterPage'
-import { DashboardPage } from './features/dashboard/DashboardPage'
-import { RepositoryDetailPage } from './features/repositories/RepositoryDetailPage'
+
+const PersonalAccessTokensPage = lazy(() => import('./features/access-tokens/PersonalAccessTokensPage').then((module) => ({ default: module.PersonalAccessTokensPage })))
+const DashboardPage = lazy(() => import('./features/dashboard/DashboardPage').then((module) => ({ default: module.DashboardPage })))
+const RepositoryDetailPage = lazy(() => import('./features/repositories/RepositoryDetailPage').then((module) => ({ default: module.RepositoryDetailPage })))
 
 function HomePage() {
   return (
@@ -263,6 +265,7 @@ export default function App() {
   return (
     <>
     <ThemeToggle />
+    <Suspense fallback={<p role="status" className="p-6 text-[var(--muted)]">Loading page…</p>}>
     <Routes>
       <Route element={<HomePage />} path="/" />
 
@@ -286,6 +289,7 @@ export default function App() {
 
       <Route element={<Navigate replace to="/" />} path="*" />
     </Routes>
+    </Suspense>
     </>
   )
 }

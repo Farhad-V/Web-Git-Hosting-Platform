@@ -36,3 +36,7 @@ Phase documents retain their recorded version context. For new work, revisit the
 ## Deployment diagrams
 
 Each of the 12 detailed historical phase documents includes a locally rendered SVG preview and an editable PlantUML source in `diagrams/`. The deployment plan includes a current-candidate supplement covering prerequisites, responsibilities, stop gates, acceptance evidence and Actions worker operations. Historical milestone approvals do not certify new candidates or an external production host.
+
+### 2027-01-01 isolated release validation
+
+- [Exact V1/V2 clean install, upgrade and coordinated restore drill](isolated-release-and-restore-drill.md)
