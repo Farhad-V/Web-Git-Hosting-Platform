@@ -15,7 +15,7 @@ class RequestObservability
      * Attach a correlation identifier and emit bounded request diagnostics.
      *
      * Request bodies, query strings, cookies, authorization headers,
-     * passwords, PAT credentials, and other secret-bearing values are
+     * passwords, PAT credentials, raw URL path parameters and other secret-bearing values are
      * intentionally excluded from the log context.
      *
      * @param  Closure(Request): Response  $next
@@ -38,7 +38,7 @@ class RequestObservability
                 'event' => 'request_started',
                 'request_id' => $requestId,
                 'method' => $request->method(),
-                'path' => $request->path(),
+                'path' => $request->route()?->uri(),
                 'actor_state' => $request->user() === null
                     ? 'anonymous'
                     : 'authenticated',
@@ -54,7 +54,7 @@ class RequestObservability
                     'event' => 'request_failed',
                     'request_id' => $requestId,
                     'method' => $request->method(),
-                    'path' => $request->path(),
+                    'path' => $request->route()?->uri(),
                     'route' => $request->route()?->getName(),
                     'user_id' => $request->user()?->getAuthIdentifier(),
                     'result' => 'failure',
@@ -77,7 +77,7 @@ class RequestObservability
                 'event' => 'request_completed',
                 'request_id' => $requestId,
                 'method' => $request->method(),
-                'path' => $request->path(),
+                'path' => $request->route()?->uri(),
                 'route' => $request->route()?->getName(),
                 'user_id' => $request->user()?->getAuthIdentifier(),
                 'status_code' => $statusCode,

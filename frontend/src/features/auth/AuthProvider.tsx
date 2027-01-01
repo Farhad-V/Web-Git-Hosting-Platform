@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import { Fragment, type ReactNode } from 'react'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import axios from 'axios'
 import {
@@ -29,6 +29,23 @@ export function AuthProvider({
 }: AuthProviderProps) {
   const queryClient = useQueryClient()
 
+  // All non-auth data belongs to the identity that fetched it, including
+  // public metadata that can become private. Abort pending cache updates
+  // before making a different identity visible to the application.
+  async function clearIdentityData(): Promise<void> {
+    const filter = { predicate: (query: { queryKey: readonly unknown[] }) => query.queryKey[0] !== 'auth' }
+    await queryClient.cancelQueries(filter)
+    queryClient.removeQueries(filter)
+  }
+
+  async function reconcileIdentity(nextUser: User | null): Promise<User | null> {
+    const previous = queryClient.getQueryData<User | null>(currentUserQueryKey)
+    if (previous?.id !== nextUser?.id) {
+      await clearIdentityData()
+    }
+    return nextUser
+  }
+
   const currentUserQuery = useQuery({
     queryKey: currentUserQueryKey,
 
@@ -37,13 +54,13 @@ export function AuthProvider({
         const response =
           await getCurrentUser()
 
-        return response.user
+        return reconcileIdentity(response.user)
       } catch (error) {
         if (
           axios.isAxiosError(error)
           && error.response?.status === 401
         ) {
-          return null
+          return reconcileIdentity(null)
         }
 
         throw error
@@ -59,6 +76,7 @@ export function AuthProvider({
     const response =
       await loginRequest(credentials)
 
+    await reconcileIdentity(response.user)
     queryClient.setQueryData(
       currentUserQueryKey,
       response.user,
@@ -71,6 +89,7 @@ export function AuthProvider({
     const response =
       await registerRequest(credentials)
 
+    await reconcileIdentity(response.user)
     queryClient.setQueryData(
       currentUserQueryKey,
       response.user,
@@ -81,15 +100,11 @@ export function AuthProvider({
     try {
       await logoutRequest()
     } finally {
+      await clearIdentityData()
       queryClient.setQueryData(
         currentUserQueryKey,
         null,
       )
-
-      queryClient.removeQueries({
-        predicate: (query) =>
-          query.queryKey[0] !== 'auth',
-      })
     }
   }
 
@@ -113,7 +128,7 @@ export function AuthProvider({
 
   return (
     <AuthContext.Provider value={value}>
-      {children}
+      <Fragment key={user?.id ?? 'guest'}>{children}</Fragment>
     </AuthContext.Provider>
   )
 }

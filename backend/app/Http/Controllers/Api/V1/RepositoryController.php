@@ -67,7 +67,6 @@ class RepositoryController extends Controller
                 'event' => 'repository_create_started',
                 'request_id' => $request->attributes->get('request_id'),
                 'user_id' => $request->user()->id,
-                'repository_name' => $request->validated()['name'],
                 'visibility' => $request->validated()['visibility'],
                 'result' => 'started',
             ],
