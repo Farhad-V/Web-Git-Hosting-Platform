@@ -1,0 +1,34 @@
+@startuml
+title GitForge controlled change delivery
+skinparam backgroundColor #111827
+skinparam defaultFontColor #F1F5F9
+skinparam ArrowColor #93C5FD
+skinparam activity {
+ BackgroundColor #1E293B
+ BorderColor #60A5FA
+ FontColor #F1F5F9
+ DiamondBackgroundColor #172554
+ DiamondBorderColor #60A5FA
+ DiamondFontColor #F1F5F9
+ StartColor #93C5FD
+ EndColor #93C5FD
+}
+start
+:Review requirement and scope;
+:Implement focused increment;
+:Run affected regression and build checks;
+:Open candidate PR with evidence;
+if (Required CI and review pass?) then (yes)
+ :Merge exact reviewed candidate;
+ :Verify final main checks;
+ if (App release approved?) then (yes)
+  :Follow release and deployment gates;
+ else (no)
+  :Keep repository change only;
+ endif
+else (no)
+ :Correct defect or record blocker;
+ :Do not merge;
+endif
+stop
+@enduml

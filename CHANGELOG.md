@@ -12,7 +12,7 @@ The project follows Semantic Versioning.
 
 ## [2.0.0] - 2026-10-11
 
-Version metadata: `2.0.0`. See [release notes](docs/Releases/v2/v2.0.0.md) and [validation checklist](docs/Releases/v2/RELEASE-CHECKLIST.md). The annotated Git tag and a published GitHub Release are separate publication steps.
+Version metadata: `2.0.0`. See [release notes](docs/SDLC/07-Deployment-Release/Release-History/v2/v2.0.0.md) and [validation checklist](docs/SDLC/07-Deployment-Release/Release-History/v2/RELEASE-CHECKLIST.md). The annotated Git tag and a published GitHub Release are separate publication steps.
 
 ### Licensing
 

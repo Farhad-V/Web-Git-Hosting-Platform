@@ -2,4 +2,4 @@
 # Keep diagram catalog hashes consistent across platforms.
 *.puml text eol=lf
 *.svg text eol=lf
-docs/diagrams/manifest.json text eol=lf
+docs/SDLC/04-System-Design/Diagrams/Catalog/manifest.json text eol=lf

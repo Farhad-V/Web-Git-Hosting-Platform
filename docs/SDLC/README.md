@@ -1,22 +1,16 @@
 # Software development life cycle
 
-The subject folders below contain the detailed lifecycle artifacts. This index provides a navigable overview without replacing historical records.
+GitForge engineering documentation uses the shared eight-phase roadmap. Canonical numbered deliverables summarize current product evidence. Historical records, detailed requirements and verification artifacts remain linked under each phase’s Evidence folder. The lifecycle does not imply new milestone approval or a sequential waterfall.
 
-| Phase | Evidence |
+| Phase | Main engineering output |
 | --- | --- |
-| Project planning | [Planning process and inputs](01-project-planning/README.md), [project definition](../Project-Definition/project-definition-overview.md) |
-| Requirements engineering | [Requirements plan](02-requirements-engineering/01-requirements-engineering-plan.md), [acceptance criteria](02-requirements-engineering/11-user-stories-and-acceptance-criteria.md) |
-| System analysis | [Analysis plan](03-system-analysis/01-system-analysis-plan.md), [trust boundaries](03-system-analysis/15-trust-boundary-analysis.md) |
-| System design | [Architecture decisions](04-system-design/02-architecture-decisions.md), [API specification](04-system-design/06-api-specification.md) |
-| Implementation | [Implementation plan](05-implementation/01-implementation-plan.md), [traceability](05-implementation/03-implementation-traceability.md) |
-| Testing | [Testing plan](06-testing/01-testing-plan.md), [security testing](06-testing/14-security-testing.md) · [Four workstreams](06-testing/README.md#lifecycle-roadmap--four-workstreams) |
-| Deployment | [Deployment runbook](07-deployment/04-deployment-runbook.md), [backup and restore](07-deployment/07-backup-and-restore.md) · [Four workstreams](07-deployment/README.md#lifecycle-roadmap--four-workstreams) |
-| Maintenance | [Maintenance plan](08-maintenance/01-maintenance-plan.md), [defect handling](08-maintenance/05-incident-and-defect-handling.md) · [Four workstreams](08-maintenance/README.md#lifecycle-roadmap--four-workstreams) |
+| [Project Planning](01-Project-Planning/README.md) | Charter, scope, schedule and risk/quality planning |
+| [Requirements Engineering](02-Requirements-Engineering/README.md) | Business, stakeholder, system and software requirements; traceability and backlog |
+| [System Analysis](03-System-Analysis/README.md) | Feasibility, current system, process/data models and selected proposal |
+| [System Design](04-System-Design/README.md) | Architecture, detailed design, UX and UI |
+| [Implementation](05-Implementation/README.md) | Backend foundations/features and frontend foundations/features |
+| [Testing](06-Testing/README.md) | STLC planning, integration, acceptance, security and experience |
+| [Deployment and Release](07-Deployment-Release/README.md) | Production preparation, release planning, release and go-live handoff |
+| [Maintenance and Evolution](08-Maintenance-Evolution/README.md) | Monitoring, corrective/preventive, incident support and adaptive improvement |
 
-The [original lifecycle summary](LIFECYCLE.md) and [milestone tracker](../Project-Management/milestones.md) describe v1.0.0. For the current development scope, use [product scope](../Project-Definition/README.md#product-scope), [feature contracts](05-implementation/Features/repository-collaboration.md), and [delivery process](../Project-Management/DELIVERY.md).
-
-[Browse core phase deliverables](DELIVERABLES.md) for a concise evidence map.
-
-## Traceability for new work
-
-Connect each change to a user requirement, design or API decision, implementation, validation evidence, and operational handoff. Record exact candidate commits where results are version-specific. Keep historical acceptance records intact and document new limitations separately.
+[Canonical deliverables index](DELIVERABLES.md) · [Documentation overview](../README.md) · [Diagram guide](../diagram-guide.md) · [Interactive prototype](../prototype/README.md).
