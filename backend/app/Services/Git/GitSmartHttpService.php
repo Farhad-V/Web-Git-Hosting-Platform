@@ -58,6 +58,7 @@ class GitSmartHttpService
         Repository $repository,
         string $service,
         mixed $requestBody,
+        ?string $hooksPath = null,
     ): string {
         $this->validateService(
             $service,
@@ -121,7 +122,7 @@ class GitSmartHttpService
 
             return $this->runTransport(
                 operation: "rpc-{$service}",
-                arguments: [$service, '--stateless-rpc', $repositoryPath],
+                arguments: [...($hooksPath === null ? [] : ['-c', 'core.hooksPath='.$hooksPath]), $service, '--stateless-rpc', $repositoryPath],
                 input: $input,
             );
         } finally {

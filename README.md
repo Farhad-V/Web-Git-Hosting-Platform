@@ -23,6 +23,7 @@ GitForge manages real Git repositories through a web interface and Smart HTTP. I
 - Public/private repositories, registration, session authentication and revocable personal access tokens.
 - Git clone, fetch and push; branch, commit, tag, tree, text and PDF browsing.
 - Same-repository pull requests, discussions, comparison and owner-only merge with stale-reference checks.
+- [Protected branches and independent PR reviews](docs/SDLC/05-Implementation/Evidence/Features/protected-branches-and-reviews.md): owner-nominated reviewer approval and successful current-head built-in Actions checks enforced by the server before merging; direct protected-ref pushes/deletions rejected.
 - Built-in repository integrity checks with queued runs, results and cancellation; no arbitrary third-party workflows.
 - Server-side authorization, private repository concealment and structured health/operational logging.
 

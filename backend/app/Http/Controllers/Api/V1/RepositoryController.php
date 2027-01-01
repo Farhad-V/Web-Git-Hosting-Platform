@@ -23,7 +23,7 @@ class RepositoryController extends Controller
     ) {}
 
     /**
-     * List repositories owned by the authenticated user.
+     * List owned repositories and explicitly nominated review assignments.
      */
     public function index(
         Request $request,
@@ -35,10 +35,8 @@ class RepositoryController extends Controller
 
         $repositories = Repository::query()
             ->with('owner')
-            ->where(
-                'owner_id',
-                $request->user()->id,
-            )
+            ->where(fn ($query) => $query->where('owner_id', $request->user()->id)
+                ->orWhereHas('protectionRules', fn ($rules) => $rules->where('reviewer_id', $request->user()->id)))
             ->latest()
             ->paginate(20);
 

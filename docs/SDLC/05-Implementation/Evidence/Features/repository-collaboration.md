@@ -12,7 +12,7 @@ The Branches tab lists Git-native branches, their latest commits, a search field
 
 ## Pull requests
 
-Pull requests propose changes between two branches in the same repository. Forks and cross-repository requests are not included. Signed-in users who may read a repository can propose a request and comment; private repositories remain owner-only. Public visitors may read discussions and comparisons. Authors and repository owners can close or reopen requests; only owners can merge.
+Pull requests propose changes between two branches in the same repository. Forks and cross-repository requests are not included. Signed-in users who may read a repository can propose a request and comment; private repositories remain owner-only except for explicitly nominated read-only reviewers in the protected-branch candidate. Public visitors may read discussions and comparisons. Authors and repository owners can close or reopen requests; only owners can merge.
 
 Each repository has its own request numbering. Requests include a title, description, branch pair, status, paginated discussion, and a three-dot Git comparison based on the branches' merge base. Comparison previews are limited to 256 KiB and safely replace invalid UTF-8. The response includes exact base and head commit hashes. The owner confirms these reviewed hashes when merging. If either branch changed, merging returns HTTP 409 and requires a new review.
 
@@ -59,4 +59,4 @@ Pull and Actions lists use 20 items per page; comments use 30. Pages range from 
 
 ## Deployment and recovery
 
-The additive migration creates `pull_requests`, `pull_request_comments`, and `repository_action_runs`. Back up the database and Git storage together as usual. Applying it does not rewrite existing repository objects or user files. Rolling it back drops workflow history and should only be done when that data is no longer needed. Run migrations before exposing the new tabs, and supervise the Actions worker. Git 2.38 or later is required for merge-tree's modern mode. This first version does not include reviews with approvals, branch protection, checks required for merging, fork collaboration, workflow YAML, or arbitrary project CI runners.
+The additive migration creates `pull_requests`, `pull_request_comments`, and `repository_action_runs`. Back up the database and Git storage together as usual. Applying it does not rewrite existing repository objects or user files. Rolling it back drops workflow history and should only be done when that data is no longer needed. Run migrations before exposing the new tabs, and supervise the Actions worker. Git 2.38 or later is required for merge-tree's modern mode. The published first collaboration version did not include approvals or branch protection; the selected #168 candidate adds [protected branches and reviews](protected-branches-and-reviews.md) without fork collaboration, workflow YAML or arbitrary project CI runners.

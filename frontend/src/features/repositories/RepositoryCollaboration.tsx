@@ -6,6 +6,7 @@ import {
   GitPullRequest,
   Play,
   RefreshCw,
+  ShieldCheck,
 } from 'lucide-react'
 import { apiClient } from '../../lib/api'
 import { getApiErrorMessage, getValidationErrors } from '../../lib/api-errors'
@@ -31,6 +32,7 @@ type Pull = {
   author: Author
   created_at: string
   merge_commit: string | null
+  merge_policy?: { reviewer_id: number; check_run_id: number; head_commit: string } | null
 }
 type Comparison = {
   base_commit: string
@@ -39,12 +41,31 @@ type Comparison = {
   diff: string
   diff_truncated: boolean
 }
+type ProtectionRule = {
+  id: number
+  branch: string
+  reviewer: { id: number; username: string; name: string }
+}
+type PullProtection = {
+  protected: false
+  merge_allowed: true
+} | {
+  protected: true
+  merge_allowed: boolean
+  reviewer: ProtectionRule['reviewer']
+  head_generation: string | null
+  review_status: string
+  check_status: string
+  check_run_id: number | null
+  can_review: boolean
+}
 type PullDetail = {
   data: Pull
   comparison: Comparison | null
   comparison_error: string | null
   can_manage: boolean
   can_merge: boolean
+  protection?: PullProtection
 }
 type Comment = { id: number; body: string; author: Author; created_at: string }
 type Run = {
@@ -90,7 +111,7 @@ function Panel({
   return (
     <section className="workflow-panel glass-panel overflow-hidden rounded-xl border border-[var(--border)]">
       <header className="flex flex-wrap items-center justify-between gap-4 border-b border-[var(--border)] p-5">
-        <div className="min-w-0 flex-1">
+        <div className="min-w-0 flex-1 basis-full sm:basis-auto">
           <h2 className="font-semibold">{title}</h2>
           <p className="mt-1 break-words text-sm text-[var(--muted)]">{description}</p>
         </div>
@@ -134,9 +155,9 @@ function Pager({
   )
 }
 function Status({ value }: { value: string }) {
-  const color = ['success', 'merged'].includes(value)
+  const color = ['success', 'merged', 'approved'].includes(value)
     ? 'text-[var(--emerald)] bg-emerald-500/10'
-    : ['failure', 'closed', 'cancelled'].includes(value)
+    : ['failure', 'closed', 'cancelled', 'changes_requested', 'stale', 'incomplete'].includes(value)
       ? 'text-[var(--red)] bg-red-500/10'
       : 'text-[var(--accent)] bg-blue-500/10'
   return (
@@ -169,6 +190,89 @@ function useRefreshRepository(repository: Repository) {
   }
 }
 
+function useProtectionRules(repository: Repository) {
+  return useQuery({
+    queryKey: ['repository', repository.id, 'branch-protections'],
+    queryFn: async () => (await apiClient.get<{ data: ProtectionRule[] }>('/repositories/' + repository.id + '/branch-protections')).data,
+    retry: false,
+  })
+}
+
+export function RepositoryProtectionSettings({ repository }: { repository: Repository }) {
+  const branches = useBranches(repository)
+  const rules = useProtectionRules(repository)
+  const refresh = useRefreshRepository(repository)
+  const [branch, setBranch] = useState('')
+  const [reviewer, setReviewer] = useState('')
+  const [removing, setRemoving] = useState<number | null>(null)
+  const selected = branch || branches.data?.default_branch || branches.data?.data[0]?.name || ''
+  const path = '/repositories/' + repository.id + '/branch-protections'
+  const save = useMutation({
+    mutationFn: () => apiClient.put(path, { branch: selected, reviewer_username: reviewer.trim() }),
+    onSuccess: async () => {
+      setReviewer('')
+      await refresh()
+    },
+  })
+  const remove = useMutation({
+    mutationFn: (id: number) => apiClient.delete(path + '/' + id),
+    onSuccess: async () => {
+      setRemoving(null)
+      await refresh()
+    },
+  })
+  return (
+    <Panel title="Branch protection" description="Protect exact branch names. Every protected merge requires an independent nominated reviewer and the latest successful built-in Actions checks for the current source commit. Direct pushes and deletions are blocked.">
+      <ErrorMessage error={branches.error || rules.error || save.error || remove.error} />
+      {rules.isPending && <p role="status">Loading protected branches…</p>}
+      <form className="space-y-4 rounded-lg border border-[var(--border)] p-4" onSubmit={(event) => {
+        event.preventDefault()
+        save.mutate()
+      }}>
+        <label className="block text-sm">
+          Branch to protect
+          <select className={'mt-2 ' + inputClass} value={selected} onChange={(event) => setBranch(event.target.value)} required>
+            {branches.data?.data.map((item) => <option key={item.name} value={item.name}>{item.name}</option>)}
+          </select>
+        </label>
+        <label className="block text-sm">
+          Nominated reviewer username
+          <input className={'mt-2 ' + inputClass} value={reviewer} onChange={(event) => setReviewer(event.target.value)} required maxLength={39} autoComplete="off" placeholder="existing-account" />
+        </label>
+        <p className="text-xs leading-5 text-[var(--muted)]">
+          Naming a reviewer grants that account read-only access to this repository, including private content, while nominated. It does not grant Git write or merge permissions. A pull request author cannot approve their own changes. Replacing a reviewer dismisses their previous approval.
+        </p>
+        <button className={primary} disabled={save.isPending || remove.isPending || !selected || !reviewer.trim()} type="submit">
+          {save.isPending ? 'Saving…' : 'Save branch protection'}
+        </button>
+      </form>
+      {rules.data?.data?.length === 0 && <p className="text-sm text-[var(--muted)]">No branch protection rules configured.</p>}
+      {rules.data?.data?.map((rule) => (
+        <article className="space-y-3 rounded-lg border border-[var(--border)] p-4" key={rule.id}>
+          <div className="flex flex-wrap items-center gap-2">
+            <ShieldCheck className="shrink-0 text-[var(--emerald)]" size={18} aria-hidden="true" />
+            <strong className="break-all">{rule.branch}</strong>
+            <span className="text-xs text-[var(--emerald)]">Protected</span>
+          </div>
+          <p className="break-all text-sm text-[var(--muted)]">Reviewer: @{rule.reviewer.username} · Approval and Actions checks required</p>
+          {removing === rule.id ? (
+            <div className="flex flex-wrap gap-2">
+              <p className="w-full text-sm text-[var(--red)]">Remove protection? Direct pushes to this branch will be allowed again.</p>
+              <button className={button} disabled={remove.isPending} onClick={() => remove.mutate(rule.id)}>Confirm removal</button>
+              <button className={button} disabled={remove.isPending} onClick={() => setRemoving(null)}>Cancel</button>
+            </div>
+          ) : (
+            <div className="flex flex-wrap gap-2">
+              <button className={button} onClick={() => { setBranch(rule.branch); setReviewer(rule.reviewer.username) }}>Edit reviewer</button>
+              <button className={button} onClick={() => setRemoving(rule.id)}>Remove protection</button>
+            </div>
+          )}
+        </article>
+      ))}
+    </Panel>
+  )
+}
+
 export function RepositoryBranches({
   repository,
   isOwner,
@@ -179,6 +283,7 @@ export function RepositoryBranches({
   onBrowse: (branch: string) => void
 }) {
   const branches = useBranches(repository),
+    protections = useProtectionRules(repository),
     refresh = useRefreshRepository(repository)
   const [search, setSearch] = useState(''),
     [name, setName] = useState(''),
@@ -248,7 +353,7 @@ export function RepositoryBranches({
         />
       </label>
       <ErrorMessage
-        error={branches.error || create.error || setDefault.error}
+        error={branches.error || protections.error || create.error || setDefault.error}
       />
       {branches.isPending && <p role="status">Loading branches…</p>}
       {isOwner && creating && (
@@ -298,6 +403,9 @@ export function RepositoryBranches({
               <div className="flex flex-wrap items-center gap-2">
                 <GitBranch className="text-[var(--accent)]" size={17} />
                 <h3 className="break-all font-medium">{branch.name}</h3>
+                {protections.data?.data?.some((rule) => rule.branch === branch.name) && (
+                  <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/10 px-2 py-1 text-xs text-[var(--emerald)]"><ShieldCheck size={14} aria-hidden="true" /> Protected</span>
+                )}
                 {branch.name === branches.data?.default_branch && (
                   <span className="rounded-full bg-blue-500/10 px-2 py-1 text-xs text-[var(--accent)]">
                     Default
@@ -598,6 +706,7 @@ function PullRequestDetail({
     queryKey: ['repository', repository.id, 'pull', pullId],
     queryFn: async () =>
       (await apiClient.get<PullDetail>(path, { timeout: 60000 })).data,
+    refetchInterval: (context) => context.state.data?.protection?.protected && ['open', 'merging'].includes(context.state.data.data.status) ? 5000 : false,
     retry: false,
   })
   const comments = useQuery({
@@ -636,8 +745,28 @@ function PullRequestDetail({
       await refresh()
     },
   })
-  const pull = query.data?.data,
-    comparison = query.data?.comparison
+  const review = useMutation({
+    mutationFn: (decision: 'approved' | 'changes_requested' | 'withdrawn') => {
+      const protection = query.data?.protection
+      return apiClient.post(path + '/reviews', {
+        decision,
+        expected_head: query.data?.comparison?.head_commit,
+        expected_generation: protection?.protected ? protection.head_generation : null,
+      })
+    },
+    onSuccess: async () => {
+      setConfirmMerge(false)
+      await refresh()
+    },
+  })
+  const runRequiredChecks = useMutation({
+    mutationFn: () => apiClient.post('/repositories/' + repository.id + '/actions', { branch: query.data?.data.head_branch }),
+    onSuccess: refresh,
+  })
+  const pull = query.isError ? undefined : query.data?.data,
+    comparison = query.isError ? undefined : query.data?.comparison,
+    protection = query.isError ? undefined : query.data?.protection,
+    mergeAllowed = protection?.merge_allowed !== false
   return (
     <Panel
       title={pull ? '#' + pull.number + ' ' + pull.title : 'Pull request'}
@@ -647,7 +776,7 @@ function PullRequestDetail({
           : 'Loading the proposed change…'
       }
       tools={
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
           <button className={button} onClick={onBack}>
             <ArrowLeft size={16} />
             Back to pull requests
@@ -671,7 +800,9 @@ function PullRequestDetail({
           comments.error ||
           comment.error ||
           change.error ||
-          merge.error
+          merge.error ||
+          review.error ||
+          runRequiredChecks.error
         }
       />
       {query.isPending && <p role="status">Loading comparison…</p>}
@@ -713,9 +844,29 @@ function PullRequestDetail({
               )}
             </details>
           )}
+          {protection?.protected && ['open', 'merging'].includes(pull.status) && (
+            <section className="space-y-3 rounded-lg border border-[var(--border)] p-4" aria-label="Protected branch requirements">
+              <h3 className="flex items-center gap-2 font-semibold"><ShieldCheck size={18} aria-hidden="true" /> Protected branch requirements</h3>
+              <p className="text-sm text-[var(--muted)]">Both gates must pass for the current source commit. New source pushes dismiss earlier reviews and checks.</p>
+              <div className="flex flex-wrap items-center gap-2 text-sm"><span>Review by @{protection.reviewer.username}:</span><Status value={protection.review_status} /></div>
+              <div className="flex flex-wrap items-center gap-2 text-sm"><span>Built-in Actions:</span><Status value={protection.check_status} />{protection.check_run_id !== null && <span className="text-xs text-[var(--muted)]">Run #{protection.check_run_id}</span>}</div>
+              <p role="status" className="text-sm font-medium">{mergeAllowed ? 'Requirements satisfied.' : 'Merge blocked until both requirements pass.'}</p>
+              {canContribute && protection.can_review && comparison && (
+                <div className="flex flex-wrap gap-2">
+                  <button className={primary} disabled={review.isPending} onClick={() => review.mutate('approved')}>Approve current commit</button>
+                  <button className={button} disabled={review.isPending} onClick={() => review.mutate('changes_requested')}>Request changes</button>
+                  <button className={button} disabled={review.isPending} onClick={() => review.mutate('withdrawn')}>Withdraw review</button>
+                </div>
+              )}
+              {canContribute && query.data?.can_merge && comparison && (
+                <button className={button} disabled={runRequiredChecks.isPending || active(protection.check_status)} onClick={() => runRequiredChecks.mutate()}>Run required checks</button>
+              )}
+            </section>
+          )}
           {pull.merge_commit && pull.status === 'merged' && (
             <p className="break-all text-sm text-[var(--muted)]">
               Merge commit: <code>{pull.merge_commit}</code>
+              {pull.merge_policy && <span className="block mt-1">Protected merge: review and successful Actions run #{pull.merge_policy.check_run_id} recorded for the reviewed head.</span>}
             </p>
           )}
           {canContribute &&
@@ -748,7 +899,7 @@ function PullRequestDetail({
                   <div className="flex gap-2">
                     <button
                       className={primary}
-                      disabled={merge.isPending || change.isPending}
+                      disabled={merge.isPending || change.isPending || !mergeAllowed}
                       onClick={() => merge.mutate()}
                     >
                       {merge.isPending ? 'Merging…' : 'Confirm merge'}
@@ -764,7 +915,7 @@ function PullRequestDetail({
                 ) : (
                   <button
                     className={primary}
-                    disabled={change.isPending}
+                    disabled={change.isPending || !mergeAllowed}
                     onClick={() => setConfirmMerge(true)}
                   >
                     {pull.status === 'merging'

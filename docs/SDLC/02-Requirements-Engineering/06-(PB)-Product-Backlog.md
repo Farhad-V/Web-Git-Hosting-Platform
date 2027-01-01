@@ -13,7 +13,7 @@ The following is the original 2026-10-11 snapshot with actual proposed priority 
 | PB-03 | Reduce the main frontend bundle | Improvement opportunity | Medium | [Bundle optimization](../01-Project-Planning/Evidence/Project-Management/backlog-items/PB-03-frontend-bundle.md) |
 | PB-04 | Fresh visual/accessibility verification | Latest read-only visual pass blocked by tooling | High | [Visual QA](../01-Project-Planning/Evidence/Project-Management/backlog-items/PB-04-visual-qa.md) |
 | PB-05 | Execute Windows-skipped symlink coverage on a supporting platform | Platform coverage limitation | Medium | Existing backend CI and relevant symlink checks |
-| PB-06 | Advanced GitHub-style capabilities | Outside current implementation | Unprioritized | [Future scope](../01-Project-Planning/Evidence/Project-Management/future-scope.md) |
+| PB-06 | Protected branches, independent PR reviews and required built-in checks | Owner-selected implementation candidate | Selected | [Protection scope](../05-Implementation/Evidence/Features/protected-branches-and-reviews.md) |
 
 ## Refinement and prioritization gates
 
@@ -24,7 +24,7 @@ The following is the original 2026-10-11 snapshot with actual proposed priority 
 | PB-03 | Record actual main bundle baseline, agreed budget, compare after optimization and test route loading. | Improvement opportunity; no fabricated size threshold or speed gain. |
 | PB-04 | Candidate-specific light/dark, keyboard/focus, narrow layout, PDF fallback and actual app journeys. | Historical tooling limitation not automatically a current blocker; obtain current evidence. |
 | PB-05 | Execute skipped symlink coverage on supporting platform and record exact environment/result. | Environment limitation, not universal security proof. |
-| PB-06 | Propose new requirements/actor rules, risks and source tests before expanding. | No forks, protected grades, organizations, arbitrary runner/SSH implied. |
+| PB-06 | Exact protected targets, non-author nominated reviewer, current successful built-in checks, native/API enforcement and race/recovery tests. | No forks, organizations, arbitrary runner, SSH or distributed storage implied. |
 
 ## Backlog refinement workflow
 

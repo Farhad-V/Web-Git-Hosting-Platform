@@ -3,3 +3,6 @@
 *.puml text eol=lf
 *.svg text eol=lf
 docs/SDLC/04-System-Design/Diagrams/Catalog/manifest.json text eol=lf
+
+# Native Git executes this trusted shell hook on both Linux and Windows.
+backend/resources/git/pre-receive text eol=lf

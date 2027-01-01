@@ -6,12 +6,17 @@ use App\Exceptions\GitCommandException;
 use App\Models\PullRequest;
 use App\Models\Repository;
 use App\Models\User;
-use Illuminate\Support\Facades\Cache;
 use Illuminate\Validation\ValidationException;
 
 class RepositoryWorkflowService
 {
-    public function __construct(private readonly GitCommandRunner $git, private readonly RepositoryStorageService $storage) {}
+    public function __construct(
+        private readonly GitCommandRunner $git,
+        private readonly RepositoryStorageService $storage,
+        private readonly RepositoryMutationLock $mutationLock,
+        private readonly BranchProtectionService $protections,
+        private readonly RepositoryRefGeneration $generations,
+    ) {}
 
     public function branchCommit(Repository $repository, string $name): string
     {
@@ -37,19 +42,25 @@ class RepositoryWorkflowService
 
     public function createBranch(Repository $repository, string $name, string $source): void
     {
-        $this->validateBranch($name);
-        $hash = $this->branchCommit($repository, $source);
-        try {
-            $this->command($repository, ['update-ref', 'refs/heads/'.$name, $hash, str_repeat('0', strlen($hash))]);
-        } catch (GitCommandException) {
-            abort(409, 'The branch already exists or changed. Refresh and try again.');
-        }
+        $this->mutationLock->run($repository, function () use ($repository, $name, $source): void {
+            $this->validateBranch($name);
+            abort_if($this->protections->rule($repository, $name) !== null, 409, 'A protected branch cannot be created directly.');
+            $hash = $this->branchCommit($repository, $source);
+            try {
+                $this->generations->rotate($repository, $name);
+                $this->command($repository, ['update-ref', 'refs/heads/'.$name, $hash, str_repeat('0', strlen($hash))]);
+            } catch (GitCommandException) {
+                abort(409, 'The branch already exists or changed. Refresh and try again.');
+            }
+        });
     }
 
     public function setDefaultBranch(Repository $repository, string $name): void
     {
-        $this->branchCommit($repository, $name);
-        $this->command($repository, ['symbolic-ref', 'HEAD', 'refs/heads/'.$name]);
+        $this->mutationLock->run($repository, function () use ($repository, $name): void {
+            $this->branchCommit($repository, $name);
+            $this->command($repository, ['symbolic-ref', 'HEAD', 'refs/heads/'.$name]);
+        });
     }
 
     public function comparison(Repository $repository, string $baseBranch, string $headBranch): array
@@ -96,7 +107,7 @@ class RepositoryWorkflowService
 
     public function merge(Repository $repository, PullRequest $pull, User $actor, string $expectedBase, string $expectedHead): PullRequest
     {
-        return Cache::lock('repository-merge-'.$repository->id, 120)->block(5, function () use ($repository, $pull, $actor, $expectedBase, $expectedHead): PullRequest {
+        return $this->mutationLock->run($repository, function () use ($repository, $pull, $actor, $expectedBase, $expectedHead): PullRequest {
             $pull = $this->reconcile($repository, $pull->fresh());
             if ($pull->status === 'merged') {
                 return $pull;
@@ -107,6 +118,7 @@ class RepositoryWorkflowService
             abort_if($base !== $expectedBase || $head !== $expectedHead, 409, 'A branch changed since you reviewed it. Refresh the comparison before merging.');
             abort_if($base === $head, 422, 'There are no changes to merge.');
             abort_if((int) $this->command($repository, ['rev-list', '--count', $base.'..'.$head]) === 0, 422, 'The source commits are already in the base branch.');
+            $policy = $this->protections->mergeEvidence($repository, $pull, $head);
             try {
                 $this->command($repository, ['merge-base', $base, $head]);
             } catch (GitCommandException $exception) {
@@ -128,10 +140,15 @@ class RepositoryWorkflowService
                 }
                 abort_unless(preg_match('/\A[0-9a-f]{40,64}\z/', $tree), 503, 'Unable to prepare the merge.');
                 $commit = $this->command($repository, ['-c', 'user.name='.$actor->username, '-c', 'user.email='.$actor->id.'@users.gitforge.local', 'commit-tree', $tree, '-p', $base, '-p', $head], 'Merge pull request #'.$pull->number.': '.$pull->title."\n");
-                $claimed = PullRequest::whereKey($pull->id)->where('status', $pull->status)->update(['status' => 'merging', 'merge_commit' => $commit, 'merge_base' => $base, 'merge_head' => $head]);
+                $claimed = PullRequest::whereKey($pull->id)->where('status', $pull->status)->update(['status' => 'merging', 'merge_commit' => $commit, 'merge_base' => $base, 'merge_head' => $head, 'merge_policy' => $policy === null ? null : json_encode($policy, JSON_THROW_ON_ERROR)]);
                 abort_unless($claimed, 409, 'The pull request changed during merging. Refresh and try again.');
                 $pull->refresh();
             }
+            // Re-evaluate the gate before committing a prepared/retried merge.
+            // New checks and policy/review mutations share this repository lock.
+            $policy = $this->protections->mergeEvidence($repository, $pull, $head);
+            $pull->update(['merge_policy' => $policy]);
+            $this->generations->rotate($repository, $pull->base_branch);
             try {
                 // Lock and verify both refs, including the head, in one Git
                 // transaction. Concurrent pushes must never merge unseen code.
@@ -152,7 +169,7 @@ class RepositoryWorkflowService
                 } catch (ValidationException) {
                     abort(503, 'The merge outcome could not be verified. Refresh before retrying.');
                 }
-                $pull->update(['status' => 'open', 'merge_commit' => null, 'merge_base' => null, 'merge_head' => null]);
+                $pull->update(['status' => 'open', 'merge_commit' => null, 'merge_base' => null, 'merge_head' => null, 'merge_policy' => null]);
                 abort(409, 'A branch changed during merging. Refresh and try again.');
             }
             $pull->update(['status' => 'merged', 'merged_at' => now()]);

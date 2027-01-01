@@ -126,7 +126,7 @@ The complete software-engineering lifecycle is documented in `../docs/`, includi
 
 ## PDF repository previews
 
-The repository browser displays PDF files through a dedicated, policy-controlled `GET /api/v1/repositories/{repository}/pdf?branch=main&path=document.pdf` endpoint. Public repositories allow anonymous reading; private repositories allow only their owner. Git paths are validated and the extracted file must have a PDF signature. Output goes directly to a temporary file, then is served inline with private/no-store caching and removed after sending.
+The repository browser displays PDF files through a dedicated, policy-controlled `GET /api/v1/repositories/{repository}/pdf?branch=main&path=document.pdf` endpoint. Public repositories allow anonymous reading; private repositories allow their owner and explicitly nominated read-only reviewers. Git paths are validated and the extracted file must have a PDF signature. Output goes directly to a temporary file, then is served inline with private/no-store caching and removed after sending.
 
 `GIT_BROWSER_MAX_PDF_BYTES` controls the PDF size limit (100 MiB by default). The separate 1 MiB text preview limit is unchanged. Extraction needs sufficient temporary disk space. Embedded previews use the browser PDF viewer and include a download option for browsers without inline PDF support.
 
@@ -134,7 +134,7 @@ The repository browser displays PDF files through a dedicated, policy-controlled
 
 Owners may rename a repository or change its visibility through PATCH /api/v1/repositories/{repository}. Either name or visibility is required. Names follow the same normalization, path safety, and namespace uniqueness rules as creation. Repository storage remains identified by its numeric ID, preserving Git objects and refs after a rename. Existing clone URLs must be updated; old names do not redirect.
 
-The web repository page provides Code, Commits, Tags, and owner-only Settings navigation. GET /api/v1/repositories/{repository}/tags lists annotated and lightweight tags in descending Git version order, including their target commits. Commit and tag lists accept page (1–1000) and limit (1–100) and return has_more. Private repositories retain owner-only reading; public repositories support anonymous reading. Tags are created and pushed using the Git CLI.
+The web repository page provides Code, Commits, Tags, and owner-only Settings navigation. GET /api/v1/repositories/{repository}/tags lists annotated and lightweight tags in descending Git version order, including their target commits. Commit and tag lists accept page (1–1000) and limit (1–100) and return has_more. Private repositories allow owners and explicit read-only reviewer assignments; public repositories support anonymous reading. Tags are created and pushed using the Git CLI.
 
 ## Repository collaboration
 
@@ -143,3 +143,7 @@ Branches, pull requests, discussions, merge comparisons, and built-in Actions ch
 ### Supervised local stack
 
 After Composer/NPM dependencies and database migrations are ready, run `composer dev` from the backend. The foreground launcher binds the API and frontend to loopback, starts the dedicated Actions worker, and stops its own processes on interruption or unexpected exit. No OS service is installed. See the collaboration guide above for worker-only mode and lock recovery.
+
+### Protected branches and independent reviews
+
+Owners configure exact branches in Repository Settings and nominate one existing account. Protected targets reject native Git pushes/deletions and require that non-author review plus current successful built-in Actions checks before the owner can merge. Reviewer access is read-only and revoked when no nomination remains. The [protection specification](../docs/SDLC/05-Implementation/Evidence/Features/protected-branches-and-reviews.md) describes the API, generation markers, merge recovery and limitations.

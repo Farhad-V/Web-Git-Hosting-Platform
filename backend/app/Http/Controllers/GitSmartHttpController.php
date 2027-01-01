@@ -5,10 +5,14 @@ namespace App\Http\Controllers;
 use App\Enums\RepositoryVisibility;
 use App\Exceptions\GitAuthenticationException;
 use App\Exceptions\GitTransportException;
+use App\Exceptions\RepositoryStorageException;
 use App\Models\Repository;
 use App\Models\User;
+use App\Services\Git\BranchProtectionService;
 use App\Services\Git\GitCredentialAuthenticator;
 use App\Services\Git\GitSmartHttpService;
+use App\Services\Git\RepositoryMutationLock;
+use Illuminate\Contracts\Cache\LockTimeoutException;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Symfony\Component\HttpFoundation\Response;
@@ -18,6 +22,8 @@ class GitSmartHttpController extends Controller
     public function __construct(
         private readonly GitSmartHttpService $git,
         private readonly GitCredentialAuthenticator $credentials,
+        private readonly RepositoryMutationLock $mutationLock,
+        private readonly BranchProtectionService $protections,
     ) {}
 
     /**
@@ -151,15 +157,21 @@ class GitSmartHttpController extends Controller
         );
 
         try {
-            $body = $this->git->rpc(
-                repository: $model,
-                service: 'receive-pack',
-                requestBody: $request->getContent(asResource: true),
-            );
+            $body = $this->mutationLock->run($model, fn () => $this->protections->withPushPolicy(
+                $model,
+                fn (?string $hooksPath) => $this->git->rpc(
+                    repository: $model,
+                    service: 'receive-pack',
+                    requestBody: $request->getContent(asResource: true),
+                    hooksPath: $hooksPath,
+                ),
+            ));
         } catch (GitTransportException $exception) {
-            return $this->transportErrorResponse(
-                $exception,
-            );
+            return $this->transportErrorResponse($exception);
+        } catch (RepositoryStorageException $exception) {
+            return $this->transportErrorResponse(new GitTransportException('resolve-repository', 500, 'Managed Git storage unavailable.', $exception));
+        } catch (LockTimeoutException) {
+            return response('Repository mutation in progress. Retry the push.', 503, ['Content-Type' => 'text/plain; charset=UTF-8']);
         }
 
         return response(
@@ -226,7 +238,7 @@ class GitSmartHttpController extends Controller
         );
 
         abort_unless(
-            $repository->owner_id === $user->id,
+            $repository->owner_id === $user->id || $repository->reviewerCanRead($user),
             Response::HTTP_FORBIDDEN,
         );
     }

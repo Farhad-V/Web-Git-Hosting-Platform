@@ -273,7 +273,7 @@ describe(
       vi.mocked(updateRepository).mockResolvedValue({message:'Repository settings updated successfully.',repository:{...repository,name:'renamed-project',full_name:'farhad-dev/renamed-project'}})
       renderRepositoryDetail(owner)
       fireEvent.click(await screen.findByRole('button',{name:'Settings'}))
-      fireEvent.change(screen.getByRole('textbox',{name:'Repository name'}),{target:{value:'Renamed-Project'}})
+      fireEvent.change(await screen.findByRole('textbox',{name:'Repository name'}),{target:{value:'Renamed-Project'}})
       fireEvent.click(screen.getByRole('button',{name:'Save settings'}))
       await waitFor(()=>expect(updateRepository).toHaveBeenCalledWith(repository.id,{name:'renamed-project',visibility:'public'}))
       expect(await screen.findByRole('heading',{name:'farhad-dev/renamed-project'})).toBeInTheDocument()

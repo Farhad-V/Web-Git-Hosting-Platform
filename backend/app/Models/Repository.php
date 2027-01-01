@@ -7,6 +7,7 @@ use Database\Factories\RepositoryFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Repository extends Model
 {
@@ -35,6 +36,16 @@ class Repository extends Model
             User::class,
             'owner_id',
         );
+    }
+
+    public function protectionRules(): HasMany
+    {
+        return $this->hasMany(RepositoryBranchProtection::class);
+    }
+
+    public function reviewerCanRead(User $user): bool
+    {
+        return $this->protectionRules()->where('reviewer_id', $user->id)->exists();
     }
 
     /**

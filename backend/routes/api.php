@@ -3,6 +3,7 @@
 use App\Http\Controllers\Api\V1\AuthController;
 use App\Http\Controllers\Api\V1\Observability\HealthController;
 use App\Http\Controllers\Api\V1\PersonalAccessTokenController;
+use App\Http\Controllers\Api\V1\RepositoryBranchProtectionController;
 use App\Http\Controllers\Api\V1\RepositoryBrowserController;
 use App\Http\Controllers\Api\V1\RepositoryCollaborationController;
 use App\Http\Controllers\Api\V1\RepositoryController;
@@ -49,7 +50,7 @@ Route::middleware('web')
          * Repository read endpoints are policy-controlled.
          *
          * Public repositories may be read anonymously.
-         * Private repositories remain owner-only.
+         * Private repositories allow owners and explicit read-only reviewer assignments.
          */
         Route::middleware('throttle:60,1')
             ->group(function (): void {
@@ -62,6 +63,7 @@ Route::middleware('web')
                     '/repositories/{repository}/branches',
                     [RepositoryBrowserController::class, 'branches'],
                 )->name('repositories.branches');
+                Route::get('/repositories/{repository}/branch-protections', [RepositoryBranchProtectionController::class, 'index'])->name('repositories.branch-protections');
                 Route::get('/repositories/{repository}/pulls', [RepositoryCollaborationController::class, 'pulls'])->name('repositories.pulls');
                 Route::get('/repositories/{repository}/pulls/{pull}', [RepositoryCollaborationController::class, 'pull'])->whereNumber('pull')->name('repositories.pulls.show');
                 Route::get('/repositories/{repository}/pulls/{pull}/comments', [RepositoryCollaborationController::class, 'comments'])->whereNumber('pull')->name('repositories.pulls.comments');
@@ -95,6 +97,9 @@ Route::middleware('web')
             'auth',
             'throttle:60,1',
         ])->group(function (): void {
+            Route::put('/repositories/{repository}/branch-protections', [RepositoryBranchProtectionController::class, 'save'])->name('repositories.branch-protections.save');
+            Route::delete('/repositories/{repository}/branch-protections/{rule}', [RepositoryBranchProtectionController::class, 'destroy'])->whereNumber('rule')->name('repositories.branch-protections.destroy');
+            Route::post('/repositories/{repository}/pulls/{pull}/reviews', [RepositoryBranchProtectionController::class, 'review'])->whereNumber('pull')->name('repositories.pulls.reviews.store');
             Route::post('/repositories/{repository}/branches', [RepositoryCollaborationController::class, 'createBranch'])->name('repositories.branches.store');
             Route::patch('/repositories/{repository}/default-branch', [RepositoryCollaborationController::class, 'defaultBranch'])->name('repositories.branches.default');
             Route::post('/repositories/{repository}/pulls', [RepositoryCollaborationController::class, 'createPull'])->name('repositories.pulls.store');

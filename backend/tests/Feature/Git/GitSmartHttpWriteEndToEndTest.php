@@ -5,8 +5,10 @@ namespace Tests\Feature\Git;
 use App\Enums\RepositoryVisibility;
 use App\Models\PersonalAccessToken;
 use App\Models\Repository;
+use App\Models\RepositoryBranchProtection;
 use App\Models\User;
 use App\Services\Git\GitCommandRunner;
+use App\Services\Git\RepositoryRefGeneration;
 use App\Services\Git\RepositoryStorageService;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\DB;
@@ -590,6 +592,85 @@ class GitSmartHttpWriteEndToEndTest extends TestCase
         );
     }
 
+    public function test_native_push_enforces_exact_protected_refs_and_invalidates_head_generation(): void
+    {
+        [$repository, $owner] = $this->createManagedRepository();
+        $path = app(RepositoryStorageService::class)->resolveExisting($repository);
+        $initial = $this->commitToMain($path, "Initial fixture\n", 'Initial');
+        $workspace = $this->clonePublicRepository($repository, 'protected-branches');
+        $head = $this->commitInWorkspace($workspace, "Proposed fixture\n", 'Proposed');
+        $reviewer = User::factory()->create(['username' => 'reviewer']);
+        RepositoryBranchProtection::create(['repository_id' => $repository->id, 'branch' => 'main', 'reviewer_id' => $reviewer->id]);
+        app(GitCommandRunner::class)->run('seed-protected-release', ['--git-dir='.$path, 'update-ref', 'refs/heads/release', $initial]);
+        RepositoryBranchProtection::create(['repository_id' => $repository->id, 'branch' => 'release', 'reviewer_id' => $reviewer->id]);
+        [$token] = $this->createGitToken($owner);
+        $auth = $this->authorizationConfig($owner->username, $token);
+        $push = fn (array $refspecs) => $this->runGit(['-C', $workspace, '-c', 'credential.helper=', '-c', $auth, 'push', 'origin', ...$refspecs]);
+
+        $before = $this->showRefs($path);
+        foreach ([
+            ['HEAD:refs/heads/main'],
+            ['+HEAD:refs/heads/main'],
+            [':refs/heads/release'],
+            ['HEAD:refs/heads/main', 'HEAD:refs/heads/main-preview'],
+        ] as $specs) {
+            $result = $push($specs);
+            $this->assertFalse($result->isSuccessful());
+            $this->assertStringContainsString('Protected branch', $result->getErrorOutput());
+            $this->assertSame($before, $this->showRefs($path));
+        }
+
+        // Exact target only: main-preview is not protected; Windows aliases fail closed.
+        $caseAlias = $push(['HEAD:refs/heads/MAIN']);
+        $this->assertSame(PHP_OS_FAMILY !== 'Windows', $caseAlias->isSuccessful());
+        $this->assertProcessSucceeded($push(['HEAD:refs/heads/main-preview']), 'Unprotected prefix-sharing branch should be writable.');
+        $this->assertProcessSucceeded($push(['HEAD:refs/heads/feature']), 'Unprotected PR source branch should be writable.');
+        $generations = app(RepositoryRefGeneration::class);
+        $first = $generations->current($repository, 'feature');
+        $this->assertNotNull($first);
+        $this->assertProcessSucceeded($push(['+'.$initial.':refs/heads/feature']), 'Force update of unprotected source should succeed.');
+        $away = $generations->current($repository, 'feature');
+        $this->assertNotSame($first, $away);
+        $this->assertProcessSucceeded($push(['+'.$head.':refs/heads/feature']), 'Force return of unprotected source should succeed.');
+        $this->assertNotSame($first, $generations->current($repository, 'feature'));
+        $this->assertNotSame($away, $generations->current($repository, 'feature'));
+        $this->assertSame($initial, $this->remoteMain($path));
+
+        // Independent HTTP process must contend on the durable local mutation lock.
+        $lock = fopen($path.DIRECTORY_SEPARATOR.'gitforge-mutation.lock', 'c+b');
+        $this->assertTrue(flock($lock, LOCK_EX));
+        $before = $this->showRefs($path);
+        try {
+            $this->assertFalse($push(['HEAD:refs/heads/contending'])->isSuccessful());
+            $this->assertSame($before, $this->showRefs($path));
+        } finally {
+            flock($lock, LOCK_UN);
+            fclose($lock);
+        }
+        $this->assertProcessSucceeded($push(['HEAD:refs/heads/contending']), 'Retry after releasing lock should succeed.');
+    }
+
+    public function test_nominated_private_reviewer_can_clone_but_cannot_push_and_loses_access_on_removal(): void
+    {
+        [$repository, $owner] = $this->createManagedRepository();
+        $path = app(RepositoryStorageService::class)->resolveExisting($repository);
+        $this->commitToMain($path, "Private review fixture\n", 'Initial');
+        $repository->update(['visibility' => RepositoryVisibility::PrivateAccess]);
+        $reviewer = User::factory()->create(['username' => 'reviewer']);
+        [$token] = $this->createGitToken($reviewer);
+        $auth = $this->authorizationConfig($reviewer->username, $token);
+        $clone = fn (string $destination) => $this->runGit(['-c', 'credential.helper=', '-c', $auth, 'clone', $this->repositoryUrl($repository), $destination]);
+        $this->assertFalse($clone($this->temporaryWorkspaceRoot.DIRECTORY_SEPARATOR.'before-nomination')->isSuccessful());
+        $rule = RepositoryBranchProtection::create(['repository_id' => $repository->id, 'branch' => 'main', 'reviewer_id' => $reviewer->id]);
+        $workspace = $this->temporaryWorkspaceRoot.DIRECTORY_SEPARATOR.'reviewer-clone';
+        $this->assertProcessSucceeded($clone($workspace), 'Designated reviewer should be able to clone private content.');
+        $this->commitInWorkspace($workspace, "Reviewer local fixture\n", 'Local proposal');
+        $push = $this->runGit(['-C', $workspace, '-c', 'credential.helper=', '-c', $auth, 'push', 'origin', 'HEAD:refs/heads/reviewer-write']);
+        $this->assertFalse($push->isSuccessful(), 'Reviewer access must never grant Git writes.');
+        $rule->delete();
+        $this->assertFalse($clone($this->temporaryWorkspaceRoot.DIRECTORY_SEPARATOR.'after-revocation')->isSuccessful());
+    }
+
     /**
      * Create repository metadata and initialize real managed bare storage.
      *
@@ -1049,6 +1130,7 @@ class GitSmartHttpWriteEndToEndTest extends TestCase
                 PHP_BINARY,
                 'artisan',
                 'serve',
+                '--no-reload',
                 '--host=127.0.0.1',
                 '--port='.$this->serverPort,
             ],
